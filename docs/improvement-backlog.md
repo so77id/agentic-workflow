@@ -39,6 +39,7 @@ relevant section.
       status), so the human sees it in the PR UI and decides whether to loop back
       into corrections. Complements the in-development pipeline: this one audits
       from outside. Next step for this repo after the pipeline v0.
+- [ ] **Periodic repo audit**: run the review pipeline over main (not a diff) as a scheduled health check — future use case of /review-pipeline.
 - [ ] **Type D spec review**: panel reviewing refine-idea output (verifiable ACs,
       well-cut slices, self-contained body) before an issue enters Backlog.
 - [ ] **Per-language protocol packs**: reusable per-commit/pre-PR protocol

@@ -89,9 +89,18 @@ gate → panel A (∥ lenses+tools)         panel B (∥ lenses) over post-fix s
 
 **Section 3 status: CLOSED.**
 
-## Section 4 — Puntos de invocación (open)
+## Section 4 — Puntos de invocación
 
-To decide: where the pipeline fires (develop-task phase, standalone command,
-light modes for small/docs-only changes) and who decides the mode.
+| # | Decision | Date |
+|---|---|---|
+| P14 | **Invocation points**: (1) integrated in develop-task — the pipeline IS the pre-PR phase (replaces old Tiers 2/3/4.1; AC-evidence + manual checklist stay after Round B); (2) standalone command **`/review-pipeline [range\|PR]`** — report + final table, fix-loop optional; (3) old Tier-3 conditionals become conditional lenses inside panel A. Periodic full-repo audit noted in backlog as future use case. | 2026-08-06 |
+| P15 | **Mode selection = skill proposes, human decides (option 3)**: the skill inspects the diff mechanically (paths/extensions) and announces its proposed mode with reasoning — full (A+B) / docs-only (B) / gate-only (yolo-class) — before running anything. Never silently skips; the human can always override. | 2026-08-06 |
+
+**Section 4 status: CLOSED.**
+
+## Section 5 — Plugin mechanics: bindings & releases (open)
+
+To decide: bindings file format/location, plugin defaults vs per-repo overrides,
+bootstrap of new consumer repos, release flow.
 
 *(sections 3–6 open)*
