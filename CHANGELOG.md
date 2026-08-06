@@ -1,6 +1,8 @@
 # Changelog
 
-## [Unreleased]
+## [0.1.1] — 2026-08-06
+
+First complete release of v0 content (WP-A/B/C + P23/P24 coherence fixes).
 
 ### Added
 - WP-A (#1): bindings contract template (`workflow-bindings.template.md`), plugin
