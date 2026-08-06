@@ -58,9 +58,16 @@ The human decides; nothing is auto-dropped (P4).
 
 Not designed yet — captured in the improvement backlog.
 
-## Section 2 — Forma de los agentes (open)
+## Section 2 — Forma de los agentes
 
-To decide: plugin-shipped agent definitions vs prompts inline in skills; shared
-finding format contract; how lenses receive bindings/tools; model/effort per lens.
+| # | Decision | Date |
+|---|---|---|
+| P6 | **Agents are plugin-shipped agent files** (`agents/`, one per lens + verifier), each with frontmatter restricting tools (reviewers read + run verification commands; they NEVER edit). Skills orchestrate them by name; each lens is also invocable standalone. **Meta-rule**: these agents are themselves improved with AI assistance over time — the workflow applies its own design patterns to itself. | 2026-08-06 |
+| P7 | **Model tiering documented for later** (not implemented now): the idea — lenses on a mid-tier model (bounded tasks with answer keys), verifier on the strong session model (fine judgment). For now all agents inherit the session model. Revisit when cost data from real runs exists. | 2026-08-06 |
+| P8 | **Shared finding contract**: every lens emits findings as structured JSON — `{id, severity: critical\|important\|suggestion, lens, file, line, claim, evidence, suggested_fix}`. `evidence` is mandatory (quote or executed command); findings without evidence reach the verifier downgraded. JSON is the inter-agent channel; the human-readable report still exists. | 2026-08-06 |
+
+**Open in this section**: whether reviewers emit a "what's done well" output (under
+discussion — candidate: a `pattern` finding type feeding a learnings log instead of
+politeness prose).
 
 *(sections 3–6 open)*
