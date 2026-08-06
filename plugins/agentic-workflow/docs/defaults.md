@@ -123,6 +123,15 @@ from the diff and decided by the human. Findings use the JSON contract
 (`{id, severity, lens, file, line, claim, evidence, suggested_fix}`; severity
 includes `pattern` → learnings lane).
 
+## Consumer `.claude/` admission rule
+
+A consumer repo's `.claude/` keeps ONLY what the workflow actually uses or what
+is irreducibly repo-specific: `workflow-bindings.md`, `settings.json` (plugin
+declarations, hooks, permissions), and repo-specific hooks. **If the workflow
+doesn't use it, delete it** — vendored skills and generic agents are heritage;
+their live versions belong to this plugin or the agent-skills set. (Rule coined
+during the Nalanda migration, learning L2.)
+
 ## Language
 
 All repo artifacts (code, comments, commits, issues, PRs, ADRs, docs) in

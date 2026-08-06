@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.2.0] — 2026-08-06
+
+Closes WP-D (#4): first full dogfood complete (Nalanda PR #67 — see
+`docs/learnings.md` L2), Nalanda migrated as first consumer.
+
+### Added
+- `docs/learnings.md` L2: full dogfood record (26→21 findings, 29/29 rechecks,
+  verifier deflations, cross-lens confirmations).
+- defaults.md: consumer `.claude/` admission rule ("if the workflow doesn't use
+  it, delete it").
+- review-pipeline: spawn lenses without a `name` parameter (teammates/pane trap).
+
 ## [0.1.1] — 2026-08-06
 
 First complete release of v0 content (WP-A/B/C + P23/P24 coherence fixes).
