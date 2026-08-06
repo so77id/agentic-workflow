@@ -71,9 +71,27 @@ Not designed yet — captured in the improvement backlog.
 
 **Section 2 status: CLOSED.**
 
-## Section 3 — Pipeline (open)
+## Section 3 — Pipeline
 
-To decide: stage order, parallelism/barriers, where the tool registry runs, what
-the verifier sees, re-run policy after fixes.
+| # | Decision | Date |
+|---|---|---|
+| P11 | **Two-round pipeline — code first, docs last** (Miguel's call over simultaneous panels): the documentation panel reviews the FINAL state, not one that's about to change. Round A: mechanical gate → Type A panel (parallel lenses + tool registry) → merge/dedup → verifier → human decision → code fixes. Round B: same flow with the Type B panel over the post-fix state → docs fixes. Final re-gate. | 2026-08-06 |
+| P12 | **Verifier sees only critical/important** findings. `suggestion` and `pattern` go straight to the final table (cheap lane — fine judgment is spent where being wrong is expensive). | 2026-08-06 |
+| P13 | **Re-verification by originating lens**: after fixes, the mechanical gate ALWAYS re-runs, and **each accepted-and-fixed finding is re-checked by the lens agent that reported it**, confirming the fix actually resolves it. Full panels are not re-run unless the human asks (big fixes). | 2026-08-06 |
+
+```
+ROUND A (code)                          ROUND B (docs)
+gate → panel A (∥ lenses+tools)         panel B (∥ lenses) over post-fix state
+     → merge/dedup → verifier                → merge/dedup → verifier
+     → human table → fixes                   → human table → docs fixes
+     → re-gate + per-fix lens recheck        → re-gate + per-fix lens recheck
+```
+
+**Section 3 status: CLOSED.**
+
+## Section 4 — Puntos de invocación (open)
+
+To decide: where the pipeline fires (develop-task phase, standalone command,
+light modes for small/docs-only changes) and who decides the mode.
 
 *(sections 3–6 open)*
