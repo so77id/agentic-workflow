@@ -1,0 +1,19 @@
+{
+  "name": "agentic-workflow",
+  "description": "so77id's agentic development workflow — skills, review pipeline, and agents shared across repos",
+  "owner": {
+    "name": "Miguel Rodriguez",
+    "email": "m.rodriguezs1990@gmail.com"
+  },
+  "plugins": [
+    {
+      "name": "agentic-workflow",
+      "source": "./plugins/agentic-workflow",
+      "description": "Idea → issue → develop → multi-agent review → PR lifecycle, parameterized per consumer repo",
+      "version": "0.1.0",
+      "author": {
+        "name": "Miguel Rodriguez"
+      }
+    }
+  ]
+}

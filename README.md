@@ -24,6 +24,19 @@ of the process, released by version, auto-updatable in every consumer.
 | `so77id/nalanda` | to migrate (currently vendored skills in `.claude/skills/`) |
 | `so77id/DocumentBuddy` | to migrate (original source of the methodology) |
 
+## Install (consumer repos)
+
+```bash
+# requires gh auth (private repo)
+/plugin marketplace add so77id/agentic-workflow
+/plugin install agentic-workflow@agentic-workflow
+```
+
+Updates propagate when `version` is bumped in `plugin.json` + `marketplace.json`
+(kept in sync). Consumers with auto-update enabled for this marketplace receive
+them automatically; otherwise `/plugin marketplace update agentic-workflow` +
+reinstall.
+
 ## Core design principle
 
 **Process vs bindings.** The plugin ships the process (skills, review pipeline,

@@ -1,0 +1,12 @@
+{
+  "name": "agentic-workflow",
+  "displayName": "Agentic Workflow",
+  "version": "0.1.0",
+  "description": "Idea → issue → develop → multi-agent review → PR lifecycle, parameterized per consumer repo",
+  "author": {
+    "name": "Miguel Rodriguez",
+    "email": "m.rodriguezs1990@gmail.com"
+  },
+  "repository": "https://github.com/so77id/agentic-workflow",
+  "keywords": ["workflow", "review", "multi-agent", "skills"]
+}
