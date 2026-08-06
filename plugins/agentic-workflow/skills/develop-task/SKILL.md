@@ -24,8 +24,9 @@ format, PR template, worktree, slice=commit): `${CLAUDE_PLUGIN_ROOT}/docs/defaul
    points at external files, STOP and offer to re-refine.
 2. **Kanban → In Progress** (option ID from bindings).
 3. **Branch**: `<type>/issue-<N>-<slug>` (type mapping in defaults.md).
-4. **Context**: root + relevant app `CLAUDE.md`s, related ADRs/standards (answer
-   keys), related code, adjacent PRs.
+4. **Context** — invoke `context-engineering` (agent-skills guidance): root +
+   relevant app `CLAUDE.md`s, related ADRs/standards (answer keys), related
+   code, adjacent PRs.
 5. **Worktree**: `git worktree add -b <branch> ../<repo>-issue-<N> main`; install
    deps; copy `.env` if the repo uses one.
 6. **Comment on the issue**: started + branch + worktree.
@@ -35,12 +36,15 @@ format, PR template, worktree, slice=commit): `${CLAUDE_PLUGIN_ROOT}/docs/defaul
 For each unchecked slice, in order:
 
 1. Announce `Starting S<n>`.
-2. **Red**: for user-observable behavior, invoke the `tdd` skill — smallest
-   failing test at the lowest level per the repo's testing document. Internal
-   refactors lean on the existing suite.
-3. **Green**: minimal implementation; run the app's **per-commit protocol**
-   (testing document) — all green before continuing. Unrelated breakage → pause
-   and consult the user.
+2. **Red** — invoke `test-driven-development` (agent-skills guidance): for
+   user-observable behavior, write the smallest failing test at the lowest
+   level per the repo's testing document; confirm RED. Internal refactors lean
+   on the existing suite. (The repo's manual `/tdd` command encapsulates the
+   same strict cycle for standalone use — it is NOT invoked by this process.)
+3. **Green** — invoke `incremental-implementation` (agent-skills guidance):
+   minimal implementation; run the app's **per-commit protocol** (testing
+   document) — all green before continuing. Unrelated breakage → pause and
+   consult the user.
 4. **Refactor** only the code just written, if obviously beneficial.
 5. **Commit** per defaults.md format (`<type>(issue-<N>): S<n> ...`).
 6. **Flip the checkbox** in the issue body (`gh issue edit --body-file`).

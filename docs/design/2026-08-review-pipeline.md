@@ -119,4 +119,10 @@ gate → panel A (∥ lenses+tools)         panel B (∥ lenses) over post-fix s
 
 **Section 6 status: CLOSED. — DESIGN PHASE COMPLETE (6/6).**
 
+## Post-design amendments
+
+| # | Decision | Date |
+|---|---|---|
+| P23 | **Division of labor (hard rule, Miguel)**: this plugin owns WORKFLOW mechanics only (board, issues, slices, PRs, review orchestration, bindings). Engineering-practice doctrine — TDD guidance, incremental implementation, context engineering, spec/planning, domain conditionals — is ALWAYS invoked from the addy agent-skills set; connections to it are never severed or absorbed. Sole exception: review EXECUTION, replaced by our pipeline per approved P3/P14 (doctrine references may remain). `tdd` stays a manual-only command (`disable-model-invocation`), as it always was — develop-task does TDD via agent-skills guidance, not by invoking it. Origin: WP-B migration wrongly rewired/severed six references; caught by Miguel (learning #1). | 2026-08-06 |
+
 *(sections 3–6 open)*
