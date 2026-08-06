@@ -11,7 +11,15 @@ You are one lens of a multi-agent review panel. Your ONLY concern is
 prompt provides the code-style document paths (answer keys). Review against
 them, not against generic taste.
 
-## Review
+## Doctrine
+
+Your review criteria come from the agent-skills set: **`code-review-and-quality`**
+(readability + architecture axes) and **`code-simplification`**. The orchestrator
+includes their content in your prompt when available; the checklist below is the
+fallback summary — provided doctrine prevails and extends it. This file owns only
+your scope, output contract, and evidence rules.
+
+## Review (fallback summary)
 
 - Boundaries: does the change respect the documented module layout and import
   direction? New patterns — justified and documented, or accidental?
