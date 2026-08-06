@@ -109,8 +109,14 @@ gate → panel A (∥ lenses+tools)         panel B (∥ lenses) over post-fix s
 
 **Section 5 status: CLOSED.**
 
-## Section 6 — Migración de consumidores (open)
+## Section 6 — Migración de consumidores
 
-To decide: order, what stays repo-local, v0 build cut.
+| # | Decision | Date |
+|---|---|---|
+| P20 | **Migration order**: build v0 → Nalanda first (freshest skills, active dev, PR nalanda#67 as dogfood) → learnings → release 0.2 → DocumentBuddy. Repo-local things STAY local (Nalanda's `test-analyzer` agent, future content skills like `create-class`). Each consumer's `conventions.md` slims down: IDs → bindings; global rules → referenced from plugin defaults. | 2026-08-06 |
+| P21 | **v0 build cut**: WP-A contract+bootstrap (bindings template, plugin defaults doc, init-workflow skill) → WP-B migrate the 6 skills genericized → WP-C review pipeline (9 agents, /review-pipeline, develop-task integration) [A blocks B and C; B∥C partial] → WP-D Nalanda migration + dogfood → WP-E DocumentBuddy migration. | 2026-08-06 |
+| P22 | **Self-bootstrap**: v0 is built with plain issues + a milestone in this repo (all changes via PR + squash, Miguel's universal rule). Once `init-workflow` exists, this repo applies it to itself and adopts the full workflow for its own evolution. | 2026-08-06 |
+
+**Section 6 status: CLOSED. — DESIGN PHASE COMPLETE (6/6).**
 
 *(sections 3–6 open)*
