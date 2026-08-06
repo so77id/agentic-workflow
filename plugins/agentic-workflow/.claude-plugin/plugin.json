@@ -1,7 +1,7 @@
 {
   "name": "agentic-workflow",
   "displayName": "Agentic Workflow",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Idea → issue → develop → multi-agent review → PR lifecycle, parameterized per consumer repo",
   "author": {
     "name": "Miguel Rodriguez",
