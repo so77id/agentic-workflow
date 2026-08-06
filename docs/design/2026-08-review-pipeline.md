@@ -66,8 +66,14 @@ Not designed yet — captured in the improvement backlog.
 | P7 | **Model tiering documented for later** (not implemented now): the idea — lenses on a mid-tier model (bounded tasks with answer keys), verifier on the strong session model (fine judgment). For now all agents inherit the session model. Revisit when cost data from real runs exists. | 2026-08-06 |
 | P8 | **Shared finding contract**: every lens emits findings as structured JSON — `{id, severity: critical\|important\|suggestion, lens, file, line, claim, evidence, suggested_fix}`. `evidence` is mandatory (quote or executed command); findings without evidence reach the verifier downgraded. JSON is the inter-agent channel; the human-readable report still exists. | 2026-08-06 |
 
-**Open in this section**: whether reviewers emit a "what's done well" output (under
-discussion — candidate: a `pattern` finding type feeding a learnings log instead of
-politeness prose).
+| P9 | **`pattern` finding type — both panels (A and B)**: any lens may emit `{severity: "pattern"}` findings ONLY when it sees something genuinely reusable, with the same evidence requirement. Destination: a learnings lane in the final table ("candidate for standard/catalog: yes/no"), never the fix list. Filler praise is forbidden — praise becomes actionable knowledge or doesn't exist. Feeds the consumers' standards growth-rule. | 2026-08-06 |
+| P10 | **Dependency on addy-agent-skills accepted for now**: consumer repos install both plugins; our skills may keep referencing its guidance skills (spec, incremental-implementation, context-engineering...). The new pipeline naturally replaces the review-related references (code-review-and-quality, documentation-and-adrs, Tier-3 conditionals → lenses). Full self-containment stays in the improvement backlog for later. | 2026-08-06 |
+
+**Section 2 status: CLOSED.**
+
+## Section 3 — Pipeline (open)
+
+To decide: stage order, parallelism/barriers, where the tool registry runs, what
+the verifier sees, re-run policy after fixes.
 
 *(sections 3–6 open)*
