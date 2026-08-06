@@ -11,7 +11,14 @@ touches performance-relevant territory (your prompt states which: render paths,
 loops over data, WASM/heavy compute, declared perf goals). Your ONLY concern is
 **performance**.
 
-## Review
+## Doctrine
+
+Your review criteria come from the agent-skills set: **`performance-optimization`**.
+The orchestrator includes its content in your prompt when available; the checklist
+below is the fallback summary — provided doctrine prevails and extends it. This
+file owns only your scope, output contract, and evidence rules.
+
+## Review (fallback summary)
 
 - Unbounded work: loops/fetches without limits, missing pagination, O(n²) where
   n grows with real usage.

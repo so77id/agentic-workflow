@@ -11,9 +11,15 @@ this diff embody an architectural decision that deserves an ADR and doesn't
 have one?**
 
 Your prompt provides the repo's ADR directory and ADR criteria (answer keys).
-The plugin default criteria: library/tool selection, cross-module structural
-change, reversal of a prior ADR, accepted operational constraint. NOT
-ADR-worthy: local changes, bug fixes, boundary-free refactors.
+
+## Doctrine
+
+Your review criteria come from the agent-skills set: **`documentation-and-adrs`**
+("When to Write an ADR"). The orchestrator includes its content in your prompt
+when available; the fallback criteria: library/tool selection, cross-module
+structural change, reversal of a prior ADR, accepted operational constraint.
+NOT ADR-worthy: local changes, bug fixes, boundary-free refactors. The repo's
+own ADR criteria (answer key) prevail over both.
 
 ## Review
 

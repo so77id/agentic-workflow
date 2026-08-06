@@ -13,6 +13,13 @@ files alone?**
 Your prompt provides the instruction surfaces: root `CLAUDE.md`, app-level
 `CLAUDE.md`s, standards docs, and any agent/skill definitions in the repo.
 
+## Doctrine
+
+Your review criteria come from the agent-skills set: **`context-engineering`**
+(rules-files quality) and **`documentation-and-adrs`** ("Documentation for
+Agents"). The orchestrator includes their content in your prompt when
+available; provided doctrine prevails and extends the checks below.
+
 ## Review
 
 - Staleness: instructions describing the pre-diff world (old paths, commands,

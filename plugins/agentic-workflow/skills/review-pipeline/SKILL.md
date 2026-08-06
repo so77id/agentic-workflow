@@ -39,8 +39,11 @@ Wait for the human's confirmation or override.
    the diff touches hot paths (render/compute loops, WASM, data-volume code) or
    the issue declares perf goals; announce the conditional decision. Each agent
    prompt includes: the diff range, the issue/WP context, its answer-key paths,
-   and its tool-registry entries (bindings). Spawn all in ONE message
-   (concurrent).
+   its tool-registry entries (bindings), and its **doctrine content** — read the
+   agent-skills doctrine skill(s) each lens declares (from the installed
+   agent-skills plugin; P23) and include them in the prompt; if the set is
+   unavailable, say so and the lens falls back to its built-in summary. Spawn
+   all in ONE message (concurrent).
 3. **Merge + dedup (mechanical, no agents)**: collect the JSON arrays; drop
    exact duplicates; merge near-duplicates (same file±3 lines + same claim
    essence) keeping the strongest evidence; findings without evidence →

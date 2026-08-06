@@ -119,4 +119,11 @@ gate → panel A (∥ lenses+tools)         panel B (∥ lenses) over post-fix s
 
 **Section 6 status: CLOSED. — DESIGN PHASE COMPLETE (6/6).**
 
+## Post-design amendments
+
+| # | Decision | Date |
+|---|---|---|
+| P23 | **Division of labor (hard rule, Miguel)**: this plugin owns WORKFLOW mechanics only (board, issues, slices, PRs, review orchestration, bindings). Engineering-practice doctrine — TDD guidance, incremental implementation, context engineering, spec/planning, domain conditionals — is ALWAYS invoked from the addy agent-skills set; connections to it are never severed or absorbed. Sole exception: review EXECUTION, replaced by our pipeline per approved P3/P14 (doctrine references may remain). Consequence: the plugin ships NO engineering-doctrine skills — the migrated `tdd` and `review` were removed (develop-task does TDD via agent-skills guidance inline; manual TDD/review runs use addy's `test`/`review` commands). Origin: WP-B migration wrongly rewired/severed six references and carried two doctrine skills; caught by Miguel (learning #1). | 2026-08-06 |
+| P24 | **Lenses: machinery ours, doctrine from agent-skills.** Each lens file declares its doctrine source in the addy set (security → security-and-hardening; correctness → code-review-and-quality + test-driven-development; arch → +code-simplification; performance → performance-optimization; docs lenses → documentation-and-adrs; agent-readability → context-engineering). The orchestrator injects the doctrine content into each lens prompt when the set is installed; lens files keep only scope, output contract, evidence rules, and a fallback summary. Addy improves doctrine → our lenses review better for free; we control the contract → nothing breaks. | 2026-08-06 |
+
 *(sections 3–6 open)*

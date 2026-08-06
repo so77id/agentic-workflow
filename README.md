@@ -37,10 +37,18 @@ Updates propagate when `version` is bumped in `plugin.json` + `marketplace.json`
 them automatically; otherwise `/plugin marketplace update agentic-workflow` +
 reinstall.
 
-## Core design principle
+## Core design principles
 
 **Process vs bindings.** The plugin ships the process (skills, review pipeline,
 agent definitions, conventions templates). Each consumer repo declares its
 bindings in a config file the skills read at start: GitHub project/board IDs,
 labels, per-app testing protocols, and the **tool registry** (repo-specific
 analysis tools pluggable into review lenses).
+
+**Workflow here, engineering doctrine from agent-skills (P23).** This plugin
+owns only workflow mechanics. Engineering-practice guidance (TDD,
+incremental implementation, context engineering, spec/planning, domain
+conditionals) is always invoked from the
+[addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) plugin —
+consumer repos install BOTH. The sole exception is review *execution*, which our
+multi-agent pipeline implements (design P3/P14).

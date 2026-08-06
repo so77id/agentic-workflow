@@ -27,6 +27,8 @@ format, label taxonomy): `${CLAUDE_PLUGIN_ROOT}/docs/defaults.md`.
 
 ## Step 2 — Load context
 
+Invoke `context-engineering` (agent-skills guidance):
+
 - Root `CLAUDE.md` + any app/subdir `CLAUDE.md` matching the idea's area.
 - Related ADRs (dir per bindings answer keys) and standards docs.
 - Related code areas mentioned by the idea.
@@ -39,12 +41,13 @@ approaches). Be transparent about invoking it; the user can skip.
 
 ## Step 4 — Spec (always)
 
-Produce a standard-depth spec conversationally (draft → user edits):
+Invoke the `spec` skill (agent-skills / spec-driven-development) at standard
+depth, conversationally (draft → user edits):
 **Problem** (one paragraph, why now) · **Goals** · **Non-goals** · **Design**
 (components touched, key decisions, tradeoffs). ≤300 lines. Deeper needs → flag
 for an ADR during develop.
 
-## Step 5 — Conditional skills
+## Step 5 — Conditional skills (agent-skills set)
 
 Judge from the spec content and justify each invocation ("I'll also run <skill>
 because <reason>" — user can skip): api-and-interface-design (public contracts),
@@ -54,6 +57,7 @@ deprecation-and-migration (removals), frontend-ui-engineering (significant UI).
 
 ## Step 6 — Plan (always)
 
+Invoke the `plan` skill (agent-skills / planning-and-task-breakdown).
 Slices: each = one commit, one checkbox-able outcome, dependency-ordered,
 `S<n>: <verb-led description>`. Show the user before finalizing.
 

@@ -5,9 +5,24 @@
 ### Added
 - WP-A (#1): bindings contract template (`workflow-bindings.template.md`), plugin
   defaults document (`docs/defaults.md`), `init-workflow` bootstrap skill.
-- WP-B (#2): the six workflow skills (capture-idea, refine-idea, groom-backlog,
-  develop-task, review, tdd) migrated and genericized against bindings;
-  develop-task pre-PR phase targets the review pipeline.
+- WP-B (#2): the workflow skills (capture-idea, refine-idea, groom-backlog,
+  develop-task) migrated and genericized against bindings; develop-task pre-PR
+  phase targets the review pipeline.
+
+### Removed
+- The `review` and `tdd` skills — engineering doctrine belongs to the
+  agent-skills set (P23): review execution is `review-pipeline`; TDD lives
+  inside develop-task via `test-driven-development` guidance; manual runs use
+  addy's `test`/`review` commands (Miguel, 2026-08-06).
+
+### Fixed
+- Restored the six agent-skills references severed in the WP-B migration (P23,
+  learning L1).
+
+### Changed
+- Review lenses now declare their doctrine source in the agent-skills set; the
+  orchestrator injects doctrine content into lens prompts (P24) — lens files
+  keep only scope, output contract, evidence rules, and a fallback summary.
 - WP-C (#3): nine review agents (8 lenses + adversarial verifier-advisor) and the
   `review-pipeline` orchestrator skill (two rounds code→docs, mode
   auto-propose, JSON finding contract with `pattern` lane, per-fix lens

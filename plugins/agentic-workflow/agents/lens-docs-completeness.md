@@ -15,7 +15,14 @@ Your prompt provides the repo's documentation-standard path — its
 declares component-catalog rules, a component change without its catalog entry
 is a finding.
 
-## Review
+## Doctrine
+
+Your review criteria come from the agent-skills set: **`documentation-and-adrs`**.
+The orchestrator includes its content in your prompt when available; provided
+doctrine prevails and extends the summary below. This file owns only your scope,
+output contract, and evidence rules.
+
+## Review (fallback summary)
 
 Walk the diff asking, per change: which row of the answer-key table does this
 trigger? New commands → app README/CLAUDE.md updated? New extension point →
