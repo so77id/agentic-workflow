@@ -98,9 +98,19 @@ gate → panel A (∥ lenses+tools)         panel B (∥ lenses) over post-fix s
 
 **Section 4 status: CLOSED.**
 
-## Section 5 — Plugin mechanics: bindings & releases (open)
+## Section 5 — Plugin mechanics: bindings & releases
 
-To decide: bindings file format/location, plugin defaults vs per-repo overrides,
-bootstrap of new consumer repos, release flow.
+| # | Decision | Date |
+|---|---|---|
+| P16 | **Bindings file**: each consumer repo has `.claude/workflow-bindings.md` — the machine-readable contract plugin skills read as their FIRST step. Fixed sections: repo identity, project board IDs, discussions category, labels, testing-protocol pointers, review answer-key paths, tool registry (per lens: name, command, when), optional overrides. `conventions.md` stays as human narrative and may reference it. | 2026-08-06 |
+| P17 | **What matters is global — defaults live in the plugin** (Miguel): the workflow owns everything that should be uniform across repos (commit format, branch naming, PR template, squash rule, yolo rule, kanban semantics). The consumer repo declares only its irreducible particulars and explicit overrides in its bindings. Small bindings = low friction for the next repo. | 2026-08-06 |
+| P18 | **`init-workflow` bootstrap skill — in v0 scope**: shows/proposes the whole setup for a new consumer repo, fetches board IDs via `gh`, creates labels, configures the plugin for the repo, and writes the initial `workflow-bindings.md`. Consumer migrations are its first real test. | 2026-08-06 |
+| P19 | **Release flow**: changes enter by PR (squash); a release = commit bumping `version` in both JSONs + `CHANGELOG.md` line; bump on behavior change, not per typo. | 2026-08-06 |
+
+**Section 5 status: CLOSED.**
+
+## Section 6 — Migración de consumidores (open)
+
+To decide: order, what stays repo-local, v0 build cut.
 
 *(sections 3–6 open)*
