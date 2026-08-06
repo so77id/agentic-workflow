@@ -43,7 +43,8 @@ Wait for the human's confirmation or override.
    agent-skills doctrine skill(s) each lens declares (from the installed
    agent-skills plugin; P23) and include them in the prompt; if the set is
    unavailable, say so and the lens falls back to its built-in summary. Spawn
-   all in ONE message (concurrent).
+   all in ONE message (concurrent), and **WITHOUT a `name` parameter** — named
+   agents become teammates requiring terminal-pane setup (learning L2).
 3. **Merge + dedup (mechanical, no agents)**: collect the JSON arrays; drop
    exact duplicates; merge near-duplicates (same file±3 lines + same claim
    essence) keeping the strongest evidence; findings without evidence →
