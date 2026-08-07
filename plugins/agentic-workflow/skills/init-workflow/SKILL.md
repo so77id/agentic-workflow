@@ -73,9 +73,12 @@ Fill the template with everything gathered → write
 
 ## Step 9 — Plugin enablement & verification
 
-1. Ensure the repo's `.claude/settings.json` declares the marketplace and plugin
-   (`extraKnownMarketplaces` / `enabledPlugins`) so any machine reproduces the
-   setup; show the diff before writing (settings changes require confirmation).
+1. Ensure the repo's `.claude/settings.json` declares BOTH marketplaces and
+   plugins (`extraKnownMarketplaces` / `enabledPlugins`): `agentic-workflow`
+   (this workflow) AND `agent-skills` from `addyosmani/agent-skills` (the
+   engineering doctrine the workflow invokes — P10/P23; a repo declaring only
+   the workflow loses doctrine on fresh clones, learning L3). Show the diff
+   before writing (settings changes require confirmation).
 2. Verify end-to-end: re-read the bindings file and dry-run one skill's first
    step (e.g., groom-backlog listing the board) to prove the IDs work.
 3. Report a final checklist: what was created, what was found, what was left

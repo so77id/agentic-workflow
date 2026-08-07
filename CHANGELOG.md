@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.2.1] — 2026-08-06
+
+### Fixed
+- init-workflow Step 9: consumer settings must declare BOTH plugins
+  (`agentic-workflow` + `agent-skills`) — declaring only the workflow loses
+  doctrine on fresh clones (learning L3, found dogfooding the DocumentBuddy
+  migration; both consumers patched).
+
+### Added
+- `docs/learnings.md` L3: user-scope plugin installs mask missing repo
+  declarations; template errors replicate across consumers.
+
 ## [0.2.0] — 2026-08-06
 
 Closes WP-D (#4): first full dogfood complete (Nalanda PR #67 — see
