@@ -1,0 +1,51 @@
+# WP-M2 (#23): weekly deterministic aggregation of the metrics sink.
+# Division of labor (design S3): this Action computes numbers — no LLM here;
+# interpretation is WP-M3. Cost: the sweep runs in seconds, far below the
+# private-repo free tier (2,000 min/month).
+name: metrics-aggregate
+
+on:
+  schedule:
+    - cron: "0 9 * * 1" # Mondays 09:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: read # sweep reads the sink issues (S3 raises this to write for alerts)
+
+jobs:
+  aggregate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Run unit tests (gate)
+        run: python3 -m unittest discover scripts/metrics
+
+      - name: Sweep sink + aggregate
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p docs/metrics
+          python3 scripts/metrics/aggregate.py --fetch \
+            --repo "${{ github.repository }}" \
+            --out docs/metrics/aggregate.json
+
+      - name: Render digest
+        run: |
+          python3 scripts/metrics/digest.py \
+            --agg docs/metrics/aggregate.json \
+            --out docs/metrics/latest.md
+
+      - name: Commit aggregate + digest
+        run: |
+          git config user.name "metrics-bot"
+          git config user.email "actions@github.com"
+          git add docs/metrics/aggregate.json docs/metrics/latest.md
+          if git diff --cached --quiet; then
+            echo "no changes"
+          else
+            git commit -m "chore(metrics): weekly aggregate + digest [skip ci]"
+            git push
+          fi
+
