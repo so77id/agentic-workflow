@@ -132,6 +132,14 @@ doesn't use it, delete it** — vendored skills and generic agents are heritage;
 their live versions belong to this plugin or the agent-skills set. (Rule coined
 during the Nalanda migration, learning L2.)
 
+## Pipeline metrics
+
+Every review-pipeline run emits one structured record (schema + sinks:
+`metrics-schema.md`). Global rules: emission is BEST-EFFORT and never blocks a
+review; records never contain diff/code content; consent is explicit per repo
+via the bindings `Metrics` section (init-workflow proposes it, never silently
+enables telemetry for third parties).
+
 ## Language
 
 All repo artifacts (code, comments, commits, issues, PRs, ADRs, docs) in

@@ -76,9 +76,17 @@ Then, still before the PR:
 2. `gh pr create` with the defaults.md PR template (Closes #N, Summary, Slices,
    AC+evidence, Tests, Reviews run — pipeline rounds + findings counts +
    verifier table reference —, Manual verification, Notes).
-3. Kanban → Review.
-4. Comment on the issue: PR opened.
-5. Hand back: PR URL + issue URL + "your turn: review, manual checks, squash
+3. **Metrics emission** (when the pipeline handed over a metrics record —
+   bindings `Metrics` enabled): develop-task is the SOLE emitter in
+   integrated mode. First complete the record — set `pr` and rebuild
+   `run_id` from the new PR number — then emit per the sink contract in
+   `${CLAUDE_PLUGIN_ROOT}/docs/metrics-schema.md`: the marker block as a PR
+   comment first, then the central `github-sink` monthly-issue comment (with
+   `--repo`). Best-effort: sink failures never block the PR; report the sink
+   status in the hand-back.
+4. Kanban → Review.
+5. Comment on the issue: PR opened.
+6. Hand back: PR URL + issue URL + "your turn: review, manual checks, squash
    merge".
 
 ## Phase 5 — Post-merge cleanup

@@ -88,6 +88,16 @@ Repo-specific tools the review lenses run and fold into findings. Empty is valid
 (empty)
 ```
 
+## Metrics
+
+```
+enabled: true
+sinks:
+  - pr-comment
+  - github-sink: so77id/agentic-workflow
+anonymize: false
+```
+
 ## Overrides
 
 Optional deviations from plugin defaults (empty is the norm). Examples:
