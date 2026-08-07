@@ -11,7 +11,7 @@ on:
 
 permissions:
   contents: write
-  issues: read # sweep reads the sink issues (S3 raises this to write for alerts)
+  issues: write # sweep reads the sink issues; alert breaches open/comment `alert: metrics`
 
 jobs:
   aggregate:
@@ -36,6 +36,18 @@ jobs:
           python3 scripts/metrics/digest.py \
             --agg docs/metrics/aggregate.json \
             --out docs/metrics/latest.md
+
+      - name: Evaluate alerts (best-effort)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 scripts/metrics/alerts.py \
+            --agg docs/metrics/aggregate.json \
+            --rules metrics/alerts.yaml \
+            --plugin-json plugins/agentic-workflow/.claude-plugin/plugin.json \
+            --changelog CHANGELOG.md \
+            --repo "${{ github.repository }}" \
+            --emit
 
       - name: Commit aggregate + digest
         run: |

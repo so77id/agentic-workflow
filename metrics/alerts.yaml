@@ -1,0 +1,23 @@
+# Alert rules for the weekly metrics aggregation (WP-M2 #23).
+# Flat yaml subset — scalars and one-level string lists only (parsed by
+# scripts/metrics/alerts.py, stdlib). Thresholds start PERMISSIVE on purpose:
+# tighten as the series grows (runbook: docs/metrics/latest.md + README).
+
+# A lens whose human-acceptance precision drops below this over enough
+# findings is over-reporting — candidate for tuning or pruning.
+lens_precision_min: 0.4
+lens_precision_min_reported: 8
+
+# A single run burning more than this many tokens deserves a look.
+cost_per_run_max_tokens: 600000
+
+# Consumers expected to emit; silent beyond the window = sink may be broken
+# (records can't report their own delivery failure — this is the proxy).
+silent_consumer_days: 21
+expected_consumers:
+  - so77id/agentic-workflow
+  - so77id/nalanda
+  - so77id/DocumentBuddy
+
+# Consumer running a plugin more than this many releases behind current.
+version_behind_releases: 1
