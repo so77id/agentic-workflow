@@ -99,7 +99,7 @@ enabled: true
 sinks:
   - pr-comment                          # always local truth, on the reviewed PR
   - github-sink: so77id/agentic-workflow  # central monthly issue; remove if this repo shouldn't write there
-anonymize: false                        # true → repo/gh_login as stable hashes
+anonymize: false                        # RESERVED (unimplemented): true → treat as enabled: false
 ```
 
 ## Overrides

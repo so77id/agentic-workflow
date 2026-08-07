@@ -108,16 +108,23 @@ parses as JSON before emission.
    body ("Reviews run" section).
 3. **Metrics emission** (when enabled): per the sink contract in
    `${CLAUDE_PLUGIN_ROOT}/docs/metrics-schema.md` —
-   - `pr-comment`: post the marker block on the reviewed PR. Integrated mode:
-     the PR does not exist yet — hand the assembled record to develop-task,
-     which posts it right after `gh pr create`. Standalone on an existing PR:
-     post it now; no PR: print the record and offer to save it locally.
+   - **Integrated mode: emit NOTHING here.** Hand the assembled record to
+     develop-task, the SOLE emitter of ALL sinks — it completes `pr` +
+     `run_id` and posts right after `gh pr create` (local first, central
+     last). The bullets below apply to standalone runs only.
+   - `pr-comment`: post the marker block on the reviewed PR if one exists;
+     no PR → print the record and offer to save it locally.
    - `github-sink: <owner/repo>`: comment the same marker block on the monthly
-     issue `📊 metrics YYYY-MM` (UTC), creating it idempotently
-     (search-by-exact-title first, label `type:chore`).
+     issue `📊 metrics YYYY-MM` (UTC) IN THAT repo — every gh command carries
+     `--repo <owner/repo>` (the emitter usually runs from a consumer
+     worktree); create it idempotently (search-by-exact-title first, label
+     `type:chore`).
    - **Best-effort, hard rule**: a sink failure never blocks the review — skip
      it, no more than one retry, and end the summary with the sink status
      (e.g., `metrics: pr-comment + github-sink` / `metrics: local only`).
+   - **Early-stopped runs still emit**: a red gate or a gate-only run
+     assembles and emits its truncated record (gate result, empty lens rows) —
+     "nothing else runs" never includes skipping metrics.
 
 ## Rules
 

@@ -79,6 +79,9 @@ Top-level object, versioned by `schema`:
 ## Field rules
 
 - `run_id`: `<repo-name>-<pr|issue>-<date>` — stable, human-greppable.
+  Integrated mode: empty before develop-task fills it from the new PR. No pr
+  AND no issue (standalone over a raw range): `<repo-name>-<short-sha>-<date>`
+  using the diff head's short SHA.
 - `mode`: `full` | `docs-only` | `gate-only`. `invocation`: `integrated` | `standalone`.
 - `gate` (per round): `pass` | `fail` | `n/a` (no protocols or no app touched).
 - `lenses[].model`: the model the agent ran on. `shadow`: reserved for WP-M4
@@ -88,6 +91,8 @@ Top-level object, versioned by `schema`:
   exact billing figure.
 - `findings[]`: one row per UNIQUE (post-dedup) finding, plus one row per
   merged-away duplicate ONLY as `cross_lens` credit on the surviving row.
+  - `dedup_group`: id of the dedup group the row survived from (equals `id`
+    when the finding had no duplicates).
   - `area`: derived mechanically from `file` via the consumer bindings
     area-label map (`area:*` path descriptions). Best-effort; `"unknown"` valid.
   - `has_evidence`: false ⇒ the finding was downgraded per P8.
@@ -98,8 +103,17 @@ Top-level object, versioned by `schema`:
     decision), not stored.
 - `pattern` findings count in `lenses[].findings` and get `findings[]` rows
   (severity `pattern`) — they are the learnings lane.
-- `totals.sinks`: which sinks succeeded. A run whose central sink failed
-  reports `["pr-comment"]` (or `["local"]` in standalone) — see best-effort.
+- `totals.sinks`: the sinks this run emits to per bindings (INTENT, not
+  observed success — the record is written before the last sink posts).
+  Observed sink status is reported only in the run summary line
+  (`metrics: local only`).
+
+### Runs that stop early
+
+A red mechanical gate or a `gate-only` run STILL emits its record (that is the
+only way `gate: fail` data can exist): mode + invocation + the round with its
+gate result, empty lens rows, totals so far. "Nothing else runs" refers to
+panels and fixes — never to metrics emission (best-effort as always).
 
 ## Metric families served (S1, closed)
 
@@ -119,33 +133,40 @@ local first, central last. Marker on every emitted comment (first line):
 <!-- review-pipeline-metrics v1 -->
 ```
 
-followed by the JSON inside a collapsed block:
+followed by the JSON inside a collapsed block (fences are plain ASCII
+backticks — never insert invisible characters):
 
-```markdown
+````markdown
 <!-- review-pipeline-metrics v1 -->
 <details><summary>📊 pipeline metrics — <run_id></summary>
 
-​```json
+```json
 { ...the record... }
-​```
+```
 
 </details>
-```
+````
+
+In **integrated mode** develop-task is the SOLE emitter: it completes the
+record (`pr` field + pr-based `run_id` — both empty before that point) and
+performs the full emission right after `gh pr create`, local first, central
+last. Standalone runs emit at Closing in the same order.
 
 ### `pr-comment` (always on)
 
-One comment on the reviewed PR, posted when the PR exists (integrated mode:
-right after `gh pr create`). Standalone runs with no PR: print the record and
-offer to save it locally; nothing is posted.
+One comment on the reviewed PR. Standalone runs with no PR: print the record
+and offer to save it locally; nothing is posted.
 
 ### `github-sink` (central, monthly-rotated — S2 decision b)
 
 - Target repo: `so77id/agentic-workflow`.
 - Issue title, exact: `📊 metrics YYYY-MM` (UTC month of the run).
-- Idempotent creation: search by exact title first
-  (`gh issue list --search 'in:title "📊 metrics YYYY-MM"'`); create with label
-  `type:chore` and a one-line body pointing at this doc if absent. Never
-  create duplicates; on race, comment on the oldest.
+- ALL commands target the sink repo explicitly — the emitter usually runs
+  from a consumer worktree, so `--repo <github-sink value>` is mandatory:
+  - check: `gh issue list --repo so77id/agentic-workflow --search 'in:title "📊 metrics YYYY-MM"'`
+  - create (only if absent): `gh issue create --repo so77id/agentic-workflow --title "📊 metrics YYYY-MM" --label type:chore --body "Metrics sink — see the plugin's docs/metrics-schema.md"`
+  - emit: `gh issue comment <n> --repo so77id/agentic-workflow --body-file <record>`
+  Never create duplicates; on race, comment on the oldest.
 - One comment per run (the marker block above).
 
 ### Best-effort rule (hard)
@@ -160,16 +181,17 @@ beyond one.
 ```
 ## Metrics
 
+enabled: true         # false → no emission at all
 sinks:
   - pr-comment
   - github-sink: so77id/agentic-workflow
-anonymize: false      # true → repo/gh_login replaced by stable hashes
-enabled: true         # false → no emission at all
+anonymize: false      # RESERVED (unimplemented): true → treat as enabled: false, tell the human
 ```
 
 `init-workflow` proposes this section explicitly when bootstrapping a repo —
 consent is per consumer, never silent. Published aggregates use real repo
-names (decision S4b); `anonymize` exists for future external consumers.
+names (decision S4b); `anonymize` is RESERVED for future external consumers —
+unimplemented today, so `true` must degrade to `enabled: false` (announce it).
 
 ## Next step — migration to an HTTP sink
 

@@ -18,7 +18,7 @@ Closes WP-M1 (#22): pipeline metrics v1.
 ## [0.2.1] — 2026-08-06
 
 ### Fixed
-- init-workflow Step 9: consumer settings must declare BOTH plugins
+- init-workflow Step 9 (renumbered to Step 10 in 0.3.0): consumer settings must declare BOTH plugins
   (`agentic-workflow` + `agent-skills`) — declaring only the workflow loses
   doctrine on fresh clones (learning L3, found dogfooding the DocumentBuddy
   migration; both consumers patched).
