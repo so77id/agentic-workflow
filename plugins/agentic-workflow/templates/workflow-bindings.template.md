@@ -88,6 +88,20 @@ Repo-specific tools the review lenses run and fold into findings. Empty is valid
   when: <mechanical condition, e.g. "diff touches *.go">
 ```
 
+## Metrics
+
+Pipeline metrics emission (schema + sink contract:
+plugin `docs/metrics-schema.md`). Consent is per repo — say no by setting
+`enabled: false`.
+
+```
+enabled: true
+sinks:
+  - pr-comment                          # always local truth, on the reviewed PR
+  - github-sink: so77id/agentic-workflow  # central monthly issue; remove if this repo shouldn't write there
+anonymize: false                        # RESERVED (unimplemented): true → treat as enabled: false
+```
+
 ## Overrides
 
 Optional deviations from plugin defaults (empty is the norm). Examples:

@@ -71,7 +71,8 @@ the root cause: `agent-skills` was installed at USER scope on the dev machine,
 so everything worked locally and the false claim went undetected — a fresh
 clone or CI agent would get no doctrine (P10/P23 require BOTH). Nalanda had the
 identical gap and the identical sentence: a systemic, templated error, traced
-to `init-workflow` Step 9 declaring only the workflow plugin.
+to `init-workflow`'s plugin-enablement step (Step 9 at the time; Step 10
+since 0.3.0) declaring only the workflow plugin.
 
 **What it taught**: (1) "works on the author's machine" hides scope bugs in
 plugin declarations — verification must ask what a FRESH clone gets, not what
@@ -81,6 +82,7 @@ a strong signal — same triple-confirmation effect as L2. (3) Consumer-repo
 defects can be plugin defects: always ask "did the template/bootstrap produce
 this?" before fixing only the instance.
 
-**What changed**: init-workflow Step 9 now requires declaring BOTH plugins;
+**What changed**: init-workflow's plugin-enablement step (Step 10 since
+0.3.0) now requires declaring BOTH plugins;
 DocumentBuddy fixed in its migration PR (F3); Nalanda fixed by yolo commit
 063b2f1; release 0.2.1.
