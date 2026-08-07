@@ -60,3 +60,27 @@ incl. a new consumer ADR → 16/16 rechecks. Total: 26 raw → 21 unique finding
 
 **What changed**: this entry; defaults.md consumer-migration rule;
 review-pipeline spawn note; release 0.2.0 closing WP-D (#4).
+
+## L3 — 2026-08-06 · Both consumers shipped without the agent-skills declaration
+
+**What happened**: during the DocumentBuddy migration (WP-E, DocumentBuddy#246)
+the docs panel double-confirmed (agent-readability + accuracy, independently)
+that CLAUDE.md claimed "both install from the settings declaration" while
+`.claude/settings.json` declared only `agentic-workflow`. The verifier found
+the root cause: `agent-skills` was installed at USER scope on the dev machine,
+so everything worked locally and the false claim went undetected — a fresh
+clone or CI agent would get no doctrine (P10/P23 require BOTH). Nalanda had the
+identical gap and the identical sentence: a systemic, templated error, traced
+to `init-workflow` Step 9 declaring only the workflow plugin.
+
+**What it taught**: (1) "works on the author's machine" hides scope bugs in
+plugin declarations — verification must ask what a FRESH clone gets, not what
+the current session sees. (2) A finding confirmed independently by two lenses
+with different methods (instruction-contradiction vs executed verification) is
+a strong signal — same triple-confirmation effect as L2. (3) Consumer-repo
+defects can be plugin defects: always ask "did the template/bootstrap produce
+this?" before fixing only the instance.
+
+**What changed**: init-workflow Step 9 now requires declaring BOTH plugins;
+DocumentBuddy fixed in its migration PR (F3); Nalanda fixed by yolo commit
+063b2f1; release 0.2.1.
