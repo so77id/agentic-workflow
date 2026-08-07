@@ -1,0 +1,212 @@
+"""Metrics sweep + aggregation for the review pipeline (WP-M2 #23).
+
+Pure stdlib. Consumes marker comments per the plugin's docs/metrics-schema.md
+(schema v1) and produces the aggregate consumed by the digest, the alerts
+evaluation, and the public dashboard. Deterministic — no LLM anywhere.
+
+CLI:
+  python3 aggregate.py --input-dir <dir-of-comment-bodies> --out aggregate.json
+  python3 aggregate.py --fetch --repo so77id/agentic-workflow --out aggregate.json
+"""
+import argparse
+import datetime
+import json
+import os
+import re
+import subprocess
+import sys
+
+MARKER = "<!-- review-pipeline-metrics v1 -->"
+FENCE_RE = re.compile(r"```json\s*\n(.*?)\n```", re.S)
+
+
+def parse_marker_comments(bodies):
+    """Return (records, skipped): schema-1 records from marker comments.
+
+    Non-marker bodies are ignored; marker bodies that fail to parse or have
+    the wrong schema count as skipped (the sweep must never crash on one bad
+    comment).
+    """
+    records, skipped = [], 0
+    for body in bodies:
+        if MARKER not in (body or ""):
+            continue
+        m = FENCE_RE.search(body)
+        if not m:
+            skipped += 1
+            continue
+        try:
+            rec = json.loads(m.group(1))
+        except json.JSONDecodeError:
+            skipped += 1
+            continue
+        if rec.get("schema") != 1 or "run_id" not in rec:
+            skipped += 1
+            continue
+        records.append(rec)
+    return records, skipped
+
+
+def _lens_bucket(table, name):
+    return table.setdefault(name, {
+        "runs": 0, "tokens": 0, "tool_uses": 0, "duration_ms": 0,
+        "findings": {"critical": 0, "important": 0, "suggestion": 0, "pattern": 0},
+        "findings_reported": 0, "acted": 0, "deferred": 0, "dismissed": 0,
+        "deflated": 0, "with_evidence": 0, "cross_lens_credits": 0,
+        "rechecks_resolved": 0, "rechecks_total": 0,
+    })
+
+
+def aggregate(records, generated_at):
+    totals = {"runs": len(records), "tokens": 0, "duration_ms": 0, "date_range": None}
+    repos, modes, versions, areas = {}, {}, {}, {}
+    lenses = {}
+    verifier = {"in": 0, "confirmed": 0, "disputed": 0, "deflated": 0, "tokens": 0,
+                "agree": 0, "judged": 0}
+    series = []
+
+    for rec in sorted(records, key=lambda r: (r.get("date", ""), r.get("run_id", ""))):
+        t = rec.get("totals", {})
+        totals["tokens"] += t.get("tokens", 0)
+        totals["duration_ms"] += t.get("duration_ms", 0)
+
+        repo = rec.get("repo", "unknown")
+        r = repos.setdefault(repo, {"runs": 0, "tokens": 0, "last_date": None,
+                                    "last_plugin_version": None})
+        r["runs"] += 1
+        r["tokens"] += t.get("tokens", 0)
+        r["last_date"] = rec.get("date")
+        r["last_plugin_version"] = rec.get("plugin_version")
+
+        modes[rec.get("mode", "unknown")] = modes.get(rec.get("mode", "unknown"), 0) + 1
+        v = rec.get("plugin_version", "unknown")
+        versions[v] = versions.get(v, 0) + 1
+
+        series.append({
+            "run_id": rec.get("run_id"), "date": rec.get("date"), "repo": repo,
+            "pr": rec.get("pr"), "mode": rec.get("mode"),
+            "tokens": t.get("tokens", 0),
+            "findings_unique": len(rec.get("findings", [])),
+            "plugin_version": v, "session_model": rec.get("session_model"),
+        })
+
+        for rnd in rec.get("rounds", []):
+            for lens in rnd.get("lenses", []):
+                b = _lens_bucket(lenses, lens.get("lens", "unknown"))
+                b["runs"] += 1
+                b["tokens"] += lens.get("tokens", 0)
+                b["tool_uses"] += lens.get("tool_uses", 0)
+                b["duration_ms"] += lens.get("duration_ms", 0)
+                for sev, n in lens.get("findings", {}).items():
+                    if sev in b["findings"]:
+                        b["findings"][sev] += n
+            vr = rnd.get("verifier", {})
+            for k in ("in", "confirmed", "disputed", "deflated"):
+                verifier[k] += vr.get(k, 0)
+            verifier["tokens"] += vr.get("tokens", 0)
+
+        for f in rec.get("findings", []):
+            b = _lens_bucket(lenses, f.get("lens", "unknown"))
+            b["findings_reported"] += 1
+            decision = f.get("human_decision")
+            if decision == "act":
+                b["acted"] += 1
+            elif decision == "defer":
+                b["deferred"] += 1
+            elif decision == "dismiss":
+                b["dismissed"] += 1
+            if f.get("verifier_verdict") == "deflated":
+                b["deflated"] += 1
+            if f.get("has_evidence"):
+                b["with_evidence"] += 1
+            b["cross_lens_credits"] += len(f.get("cross_lens", []))
+            if "recheck_resolved" in f:
+                b["rechecks_total"] += 1
+                if f["recheck_resolved"]:
+                    b["rechecks_resolved"] += 1
+            area = f.get("area", "unknown")
+            areas[area] = areas.get(area, 0) + 1
+            rec_v = f.get("verifier_recommendation")
+            if rec_v is not None and decision is not None:
+                verifier["judged"] += 1
+                if (rec_v == "act" and decision == "act") or \
+                   (rec_v != "act" and decision in ("defer", "dismiss")):
+                    verifier["agree"] += 1
+
+    dates = [s["date"] for s in series if s["date"]]
+    totals["date_range"] = [min(dates), max(dates)] if dates else None
+
+    for b in lenses.values():
+        reported = b["findings_reported"]
+        b["precision"] = round(b["acted"] / reported, 4) if reported else None
+        b["evidence_rate"] = round(b["with_evidence"] / reported, 4) if reported else None
+        b["tokens_per_accepted"] = round(b["tokens"] / b["acted"], 1) if b["acted"] else None
+        b["recheck_resolution"] = (round(b["rechecks_resolved"] / b["rechecks_total"], 4)
+                                   if b["rechecks_total"] else None)
+
+    verifier["agreement"] = (round(verifier["agree"] / verifier["judged"], 4)
+                             if verifier["judged"] else None)
+
+    return {
+        "schema": 1,
+        "generated_at": generated_at,
+        "totals": totals,
+        "repos": repos,
+        "modes": modes,
+        "plugin_versions": versions,
+        "lenses": lenses,
+        "verifier": verifier,
+        "areas": areas,
+        "series": series,
+    }
+
+
+def fetch_sink_bodies(repo):
+    """Fetch every comment body from the monthly sink issues via gh (read-only)."""
+    out = subprocess.run(
+        ["gh", "issue", "list", "--repo", repo, "--state", "all", "--limit", "100",
+         "--search", 'in:title "📊 metrics"', "--json", "number,title"],
+        capture_output=True, text=True, check=True).stdout
+    bodies = []
+    for issue in json.loads(out):
+        if not re.match(r"📊 metrics \d{4}-\d{2}$", issue["title"]):
+            continue
+        comments = subprocess.run(
+            ["gh", "issue", "view", str(issue["number"]), "--repo", repo,
+             "--json", "comments", "-q", "[.comments[].body]"],
+            capture_output=True, text=True, check=True).stdout
+        bodies.extend(json.loads(comments))
+    return bodies
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--input-dir", help="directory of files, each one comment body")
+    ap.add_argument("--fetch", action="store_true", help="sweep the sink issues via gh")
+    ap.add_argument("--repo", default="so77id/agentic-workflow")
+    ap.add_argument("--out", required=True)
+    args = ap.parse_args(argv)
+
+    if args.input_dir:
+        bodies = []
+        for name in sorted(os.listdir(args.input_dir)):
+            with open(os.path.join(args.input_dir, name), encoding="utf-8") as f:
+                bodies.append(f.read())
+    elif args.fetch:
+        bodies = fetch_sink_bodies(args.repo)
+    else:
+        ap.error("one of --input-dir / --fetch is required")
+
+    records, skipped = parse_marker_comments(bodies)
+    agg = aggregate(records, generated_at=datetime.datetime.now(
+        datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"))
+    agg["skipped_comments"] = skipped
+    with open(args.out, "w", encoding="utf-8") as f:
+        json.dump(agg, f, indent=2, sort_keys=True)
+        f.write("\n")
+    print(f"aggregate: {len(records)} records ({skipped} skipped) -> {args.out}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
