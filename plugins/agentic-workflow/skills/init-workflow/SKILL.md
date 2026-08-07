@@ -66,12 +66,19 @@ are recorded as `(none — lens degrades gracefully)` and reported.
 Ask: any repo-specific analysis tools to plug into review lenses? (race
 detectors, memory analyzers, extra linters). Default: empty — valid.
 
-## Step 8 — Write bindings
+## Step 8 — Metrics consent
+
+Propose the `Metrics` section (template default: enabled, `pr-comment` +
+central `github-sink`). Explain in one line what is emitted (usage numbers +
+finding lifecycle, never diff/code content — see plugin `docs/metrics-schema.md`)
+and that `enabled: false` opts out entirely. Record the human's choice.
+
+## Step 9 — Write bindings
 
 Fill the template with everything gathered → write
 `.claude/workflow-bindings.md`. Show the full file to the human before saving.
 
-## Step 9 — Plugin enablement & verification
+## Step 10 — Plugin enablement & verification
 
 1. Ensure the repo's `.claude/settings.json` declares BOTH marketplaces and
    plugins (`extraKnownMarketplaces` / `enabledPlugins`): `agentic-workflow`
