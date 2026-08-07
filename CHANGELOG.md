@@ -1,5 +1,20 @@
 # Changelog
 
+## [0.3.0] — 2026-08-07
+
+Closes WP-M1 (#22): pipeline metrics v1.
+
+### Added
+- `docs/metrics-schema.md`: schema v1 (per-agent usage + finding lifecycle with
+  area facet), sink contract (pr-comment + monthly-rotated central github-sink,
+  best-effort), privacy invariant (no diff/code content), and the documented
+  migration path to an HTTP sink with its trigger.
+- review-pipeline: mechanical metrics collection + emission; develop-task posts
+  the record once the PR exists.
+- Bindings `Metrics` section (template + defaults) with explicit consent via
+  init-workflow's new Step 8; all three consumer repos enabled.
+
+
 ## [0.2.1] — 2026-08-06
 
 ### Fixed
