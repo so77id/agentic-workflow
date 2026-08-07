@@ -47,13 +47,16 @@ relevant section.
       two-protocol rule in `testing-strategy.md`).
 - [x] **Learnings log**: established as `docs/learnings.md` (L1–L3); every
       dogfood/real run feeds it, and entries have already changed the plugin
-      (P23, spawn note, init-workflow Step 9).
+      (P23, spawn note, init-workflow's plugin-enablement step — Step 10 since 0.3.0).
 - [ ] **Upstream sync**: periodically review addyosmani/agent-skills updates for
       ideas worth absorbing (that set stays as generic guidance; this plugin is
       the executable process).
 - [ ] Evaluate extracting DocumentBuddy-only conveniences (e.g., stub-mode parity
       checklist) as optional binding-driven PR-template sections. (Interim: they
       live as Overrides in DocumentBuddy's bindings.)
+- [ ] **Metrics series — in flight** (#22 done → #23 aggregation/dashboard →
+      #24 interpretation ∥ #25 shadow mode): every pipeline run now emits a
+      schema-v1 record (P25–P27); the series exists to resolve P7 with data.
 - [ ] **Model tiering** (design P7): lenses on a mid-tier model, verifier on the
       strong one — revisit when cost data from real runs exists.
 - [ ] **Version pinning decision**: consumers run the plugin unpinned (recorded
