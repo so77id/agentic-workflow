@@ -12,7 +12,9 @@ Run the full review pipeline over a diff. Design source: agentic-workflow
 ## Step 0 — Load bindings & scope
 
 1. Read `.claude/workflow-bindings.md` (STOP + suggest `/init-workflow` if
-   missing). Take: testing document path, review answer keys, tool registry.
+   missing). Take: testing document path, review answer keys, tool registry,
+   and the `Metrics` section (`enabled`, `sinks`, `anonymize`; missing section
+   = metrics disabled, announce it once).
 2. Resolve the diff range: argument (`range` or PR number → fetch its branch),
    else `main...HEAD` of the current worktree. Empty diff → report and stop.
 3. Note the invocation mode: **integrated** (called by develop-task — fix loop
@@ -76,6 +78,26 @@ Skipped entirely in docs-only mode? No — docs-only mode IS Round B (the gate
 still runs first if the repo defines protocols for doc files; otherwise it's a
 no-op).
 
+## Metrics collection (throughout the run — when enabled in bindings)
+
+Collect mechanically as the pipeline advances; never spawn an agent for this:
+
+- **Per agent completion** (every lens, verifier, recheck): copy `tokens`,
+  `tool_uses`, `duration_ms` from the completion's usage block, plus the model
+  it ran on. Failed/relaunched agents: count only the completed attempt.
+- **Pipeline state**: mode + invocation; per round: gate result, raw/unique/
+  cross-lens dedup counts, verifier in/confirmed/disputed/deflated, human
+  act/defer/dismiss, recheck count/resolved.
+- **Per unique finding**: lens, severity, file, `has_evidence`, cross-lens
+  credits, verifier verdict+recommendation, human decision, recheck result.
+  Derive `area` from the file path via the bindings area-label map
+  (best-effort; `unknown` valid). NEVER copy claim or evidence text into the
+  record — privacy invariant.
+
+At Closing, assemble ONE record per
+`${CLAUDE_PLUGIN_ROOT}/docs/metrics-schema.md` (schema v1) and validate it
+parses as JSON before emission.
+
 ## Closing
 
 1. **Patterns lane**: list accepted `pattern` findings and where each was
@@ -84,6 +106,18 @@ no-op).
 2. **Summary**: rounds run, findings per severity, accepted/deferred/dismissed,
    commits produced, patterns recorded. In integrated mode this feeds the PR
    body ("Reviews run" section).
+3. **Metrics emission** (when enabled): per the sink contract in
+   `${CLAUDE_PLUGIN_ROOT}/docs/metrics-schema.md` —
+   - `pr-comment`: post the marker block on the reviewed PR. Integrated mode:
+     the PR does not exist yet — hand the assembled record to develop-task,
+     which posts it right after `gh pr create`. Standalone on an existing PR:
+     post it now; no PR: print the record and offer to save it locally.
+   - `github-sink: <owner/repo>`: comment the same marker block on the monthly
+     issue `📊 metrics YYYY-MM` (UTC), creating it idempotently
+     (search-by-exact-title first, label `type:chore`).
+   - **Best-effort, hard rule**: a sink failure never blocks the review — skip
+     it, no more than one retry, and end the summary with the sink status
+     (e.g., `metrics: pr-comment + github-sink` / `metrics: local only`).
 
 ## Rules
 
