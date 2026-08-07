@@ -61,3 +61,24 @@ jobs:
             git push
           fi
 
+      - name: Publish dashboard data (best-effort)
+        env:
+          DASHBOARD_TOKEN: ${{ secrets.METRICS_DASHBOARD_TOKEN }}
+        run: |
+          if [ -z "$DASHBOARD_TOKEN" ]; then
+            echo "::warning::METRICS_DASHBOARD_TOKEN not set - dashboard not updated (best-effort; see docs/metrics runbook)"
+            exit 0
+          fi
+          git clone --depth 1 \
+            "https://x-access-token:${DASHBOARD_TOKEN}@github.com/so77id/agentic-workflow-metrics.git" /tmp/dash
+          cp docs/metrics/aggregate.json /tmp/dash/data/aggregate.json
+          cd /tmp/dash
+          git config user.name "metrics-bot"
+          git config user.email "actions@github.com"
+          git add data/aggregate.json
+          if git diff --cached --quiet; then
+            echo "dashboard unchanged"
+          else
+            git commit -m "data: weekly aggregate from agentic-workflow"
+            git push
+          fi
