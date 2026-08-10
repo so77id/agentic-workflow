@@ -147,6 +147,23 @@ class TestAggregate(unittest.TestCase):
         self.assertNotIn("claim", s)
         self.assertNotIn("evidence_text", s)
 
+    def test_users_grouping(self):  # issue #31
+        users = self.agg["users"]
+        self.assertEqual(set(users), {"so77id"})  # both fixtures run by so77id
+        self.assertEqual(users["so77id"]["runs"], 2)
+        self.assertEqual(users["so77id"]["tokens"], 206776 + 251000)
+        self.assertEqual(users["so77id"]["findings"], 16 + 9)  # unique findings both runs
+        self.assertEqual(users["so77id"]["last_date"], "2026-08-14")
+
+    def test_series_carries_gh_login(self):  # issue #31
+        self.assertEqual({s["gh_login"] for s in self.agg["series"]}, {"so77id"})
+
+    def test_users_unknown_fallback(self):  # issue #31
+        rec = {"schema": 1, "run_id": "x", "date": "2026-09-01",
+               "findings": [], "totals": {"tokens": 5}}  # no gh_login
+        agg = aggregate([rec], generated_at="t")
+        self.assertEqual(agg["users"]["unknown"]["runs"], 1)
+
 
 if __name__ == "__main__":
     unittest.main()
