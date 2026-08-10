@@ -21,18 +21,24 @@ ALERT_ISSUE_TITLE = "alert: metrics"
 
 
 def parse_rules(text):
-    """Parse the flat yaml subset: `key: scalar` and `key:\n  - item` lists."""
+    """Parse the flat yaml subset: `key: scalar` and `key:\n  - item` lists.
+
+    Loud by design: a non-blank line matching neither shape raises ValueError
+    (unit tests gate the workflow, so a malformed rules file fails the run
+    before the sweep instead of silently disabling an alert).
+    """
     rules, current_list = {}, None
     for raw in text.splitlines():
         line = raw.split("#", 1)[0].rstrip()
         if not line.strip():
             continue
-        if line.startswith("  - ") and current_list is not None:
-            rules[current_list].append(line.strip()[2:].strip())
+        item = re.match(r"^\s+-\s+(.*)$", line)  # any indent, tolerant
+        if item is not None and current_list is not None:
+            rules[current_list].append(item.group(1).strip())
             continue
         m = re.match(r"^([A-Za-z_][A-Za-z0-9_]*):\s*(.*)$", line)
         if not m:
-            continue
+            raise ValueError(f"alerts.yaml: unparseable line: {line!r}")
         key, val = m.group(1), m.group(2).strip()
         if val == "":
             rules[key] = []
@@ -88,12 +94,12 @@ def evaluate_alerts(agg, rules, current_version, releases, as_of):
         for expected in rules.get("expected_consumers", []):
             r = repos.get(expected)
             if r is None or (r.get("last_date") or "") < cutoff:
-                last = r["last_date"] if r else "never"
+                last = (r or {}).get("last_date") or "never"
                 alerts.append(f"consumer `{expected}` has no metrics run since "
                               f"{last} (window {silent_days}d)")
 
     behind_max = rules.get("version_behind_releases")
-    if behind_max is not None and releases:
+    if behind_max is not None and releases and current_version in releases:
         for name in sorted(agg.get("repos", {})):
             v = agg["repos"][name].get("last_plugin_version")
             if v in (None, current_version) or v not in releases:

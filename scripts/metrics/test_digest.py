@@ -1,21 +1,26 @@
 """Tests for the digest renderer (WP-M2 #23, S2)."""
-import os
 import unittest
 
-from aggregate import parse_marker_comments, aggregate
-from digest import render_digest
-
-HERE = os.path.dirname(os.path.abspath(__file__))
-FIXTURES = os.path.join(HERE, "fixtures")
+from aggregate import aggregate
+from digest import render_digest, _cell
+from testutil import build_agg
 
 
-def build_agg():
-    bodies = []
-    for name in sorted(os.listdir(FIXTURES)):
-        with open(os.path.join(FIXTURES, name), encoding="utf-8") as f:
-            bodies.append(f.read())
-    records, _ = parse_marker_comments(bodies)
-    return aggregate(records, generated_at="2026-08-15T00:00:00Z")
+class TestDigestEdge(unittest.TestCase):
+    def test_empty_aggregate_renders(self):  # COR-6
+        md = render_digest(aggregate([], generated_at="t"))
+        self.assertIn("**0 runs**", md)
+        self.assertNotIn("None", md)
+
+    def test_untrusted_cell_escaped(self):  # SEC-3
+        rec = {"schema": 1, "run_id": "a|b\nc", "date": "d", "repo": "so77id/x",
+               "mode": "full", "findings": [{"lens": "l|x", "area": "a"}],
+               "rounds": [{"round": "A", "lenses": [{"lens": "l|x"}], "verifier": {}}],
+               "totals": {"tokens": 1}}
+        md = render_digest(aggregate([rec], generated_at="t"))
+        self.assertIn(r"a\|b", md)         # run_id pipe escaped
+        self.assertNotIn("a|b\nc", md)     # raw newline never in a cell
+        self.assertEqual(_cell("x|y\nz"), r"x\|y z")
 
 
 class TestDigest(unittest.TestCase):

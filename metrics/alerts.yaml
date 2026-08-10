@@ -21,3 +21,7 @@ expected_consumers:
 
 # Consumer running a plugin more than this many releases behind current.
 version_behind_releases: 1
+
+# NOTE: one alert is always-on and not keyed here — unresolved rechecks
+# (a lens whose accepted fixes did not all re-verify). It is an invariant of
+# the pipeline, not a tunable threshold, so it has no yaml switch by design.

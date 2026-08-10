@@ -9,6 +9,13 @@ import json
 import sys
 
 
+def _cell(x):
+    """Escape a value for a markdown table cell — untrusted strings (lens/repo/
+    run_id/area) may contain `|` or newlines that would break table structure
+    or spoof content (WP-M2 review finding SEC-3)."""
+    return str(x).replace("\\", "\\\\").replace("|", "\\|").replace("\n", " ").replace("\r", " ")
+
+
 def _n(x):
     return f"{x:,}"
 
@@ -33,14 +40,14 @@ def render_digest(agg):
 
     lines.append("## Lenses")
     lines.append("")
-    lines.append("| lens | runs | tokens | reported | acted | precision | evidence | deflated | cross-lens | rechecks | tokens/accepted |")
+    lines.append("| lens | rounds | tokens | reported | acted | precision | evidence | deflated | cross-lens | rechecks | tokens/accepted |")
     lines.append("|---|---|---|---|---|---|---|---|---|---|---|")
     for name in sorted(agg["lenses"]):
         b = agg["lenses"][name]
         rechecks = (f"{b['rechecks_resolved']}/{b['rechecks_total']}"
                     if b["rechecks_total"] else "—")
         lines.append(
-            f"| {name} | {b['runs']} | {_n(b['tokens'])} | {b['findings_reported']} "
+            f"| {_cell(name)} | {b['rounds']} | {_n(b['tokens'])} | {b['findings_reported']} "
             f"| {b['acted']} | {_pct(b['precision'])} | {_pct(b['evidence_rate'])} "
             f"| {b['deflated']} | {b['cross_lens_credits']} | {rechecks} "
             f"| {_num(b['tokens_per_accepted'])} |")
@@ -58,12 +65,12 @@ def render_digest(agg):
     lines.append("|---|---|---|---|---|")
     for name in sorted(agg["repos"]):
         r = agg["repos"][name]
-        lines.append(f"| {name} | {r['runs']} | {_n(r['tokens'])} "
+        lines.append(f"| {_cell(name)} | {r['runs']} | {_n(r['tokens'])} "
                      f"| {r['last_date']} | {r['last_plugin_version']} |")
     lines.append("")
 
-    modes = " · ".join(f"{k}: {v}" for k, v in sorted(agg["modes"].items()))
-    areas = " · ".join(f"{k}: {v}" for k, v in
+    modes = " · ".join(f"{_cell(k)}: {v}" for k, v in sorted(agg["modes"].items()))
+    areas = " · ".join(f"{_cell(k)}: {v}" for k, v in
                        sorted(agg["areas"].items(), key=lambda kv: -kv[1]))
     lines.append(f"**Modes**: {modes}")
     lines.append(f"**Findings by area**: {areas}")
@@ -74,7 +81,7 @@ def render_digest(agg):
     lines.append("| run | date | mode | tokens | findings |")
     lines.append("|---|---|---|---|---|")
     for s in agg["series"][-10:]:
-        lines.append(f"| {s['run_id']} | {s['date']} | {s['mode']} "
+        lines.append(f"| {_cell(s['run_id'])} | {_cell(s['date'])} | {_cell(s['mode'])} "
                      f"| {_n(s['tokens'])} | {s['findings_unique']} |")
     lines.append("")
     if agg.get("skipped_comments"):

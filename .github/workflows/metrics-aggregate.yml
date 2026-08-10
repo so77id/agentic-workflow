@@ -13,6 +13,11 @@ permissions:
   contents: write
   issues: write # sweep reads the sink issues; alert breaches open/comment `alert: metrics`
 
+# One run at a time so the commit push never races another dispatch.
+concurrency:
+  group: metrics-aggregate
+  cancel-in-progress: false
+
 jobs:
   aggregate:
     runs-on: ubuntu-latest
@@ -37,7 +42,23 @@ jobs:
             --agg docs/metrics/aggregate.json \
             --out docs/metrics/latest.md
 
+      # Commit BEFORE the best-effort alert/publish steps so a failure in
+      # either never discards the already-computed aggregate + digest (COR-3).
+      - name: Commit aggregate + digest
+        run: |
+          git config user.name "metrics-bot"
+          git config user.email "actions@github.com"
+          git add docs/metrics/aggregate.json docs/metrics/latest.md
+          if git diff --cached --quiet; then
+            echo "no changes"
+          else
+            git commit -m "chore(metrics): weekly aggregate + digest [skip ci]"
+            git pull --rebase origin "${GITHUB_REF_NAME}"
+            git push
+          fi
+
       - name: Evaluate alerts (best-effort)
+        continue-on-error: true
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -49,19 +70,8 @@ jobs:
             --repo "${{ github.repository }}" \
             --emit
 
-      - name: Commit aggregate + digest
-        run: |
-          git config user.name "metrics-bot"
-          git config user.email "actions@github.com"
-          git add docs/metrics/aggregate.json docs/metrics/latest.md
-          if git diff --cached --quiet; then
-            echo "no changes"
-          else
-            git commit -m "chore(metrics): weekly aggregate + digest [skip ci]"
-            git push
-          fi
-
       - name: Publish dashboard data (best-effort)
+        continue-on-error: true
         env:
           DASHBOARD_TOKEN: ${{ secrets.METRICS_DASHBOARD_TOKEN }}
         run: |
@@ -69,8 +79,10 @@ jobs:
             echo "::warning::METRICS_DASHBOARD_TOKEN not set - dashboard not updated (best-effort; see docs/metrics runbook)"
             exit 0
           fi
-          git clone --depth 1 \
-            "https://x-access-token:${DASHBOARD_TOKEN}@github.com/so77id/agentic-workflow-metrics.git" /tmp/dash
+          AUTH="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$DASHBOARD_TOKEN" | base64 | tr -d '\n')"
+          git -c http.extraheader="$AUTH" clone --depth 1 \
+            "https://github.com/so77id/agentic-workflow-metrics.git" /tmp/dash
+          mkdir -p /tmp/dash/data
           cp docs/metrics/aggregate.json /tmp/dash/data/aggregate.json
           cd /tmp/dash
           git config user.name "metrics-bot"
@@ -80,5 +92,5 @@ jobs:
             echo "dashboard unchanged"
           else
             git commit -m "data: weekly aggregate from agentic-workflow"
-            git push
+            git -c http.extraheader="$AUTH" push
           fi

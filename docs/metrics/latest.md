@@ -1,10 +1,10 @@
 # Pipeline Metrics — digest
 
-Generated `2026-08-07T22:20:56Z` · **1 runs** (2026-08-07 → 2026-08-07) · 206,776 tokens total
+Generated `2026-08-10T19:24:53Z` · **1 runs** (2026-08-07 → 2026-08-07) · 206,776 tokens total
 
 ## Lenses
 
-| lens | runs | tokens | reported | acted | precision | evidence | deflated | cross-lens | rechecks | tokens/accepted |
+| lens | rounds | tokens | reported | acted | precision | evidence | deflated | cross-lens | rechecks | tokens/accepted |
 |---|---|---|---|---|---|---|---|---|---|---|
 | adr-hunter | 1 | 26,311 | 2 | 2 | 100% | 100% | 0 | 1 | 2/2 | 13,155 |
 | agent-readability | 1 | 34,876 | 7 | 7 | 100% | 100% | 0 | 1 | 7/7 | 4,982 |

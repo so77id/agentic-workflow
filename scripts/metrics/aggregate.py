@@ -23,33 +23,42 @@ FENCE_RE = re.compile(r"```json\s*\n(.*?)\n```", re.S)
 def parse_marker_comments(bodies):
     """Return (records, skipped): schema-1 records from marker comments.
 
-    Non-marker bodies are ignored; marker bodies that fail to parse or have
-    the wrong schema count as skipped (the sweep must never crash on one bad
-    comment).
+    Non-marker bodies are ignored. A marker body may contain more than one
+    ```json fence — every fence that parses to a schema-1 record with a
+    run_id is accepted; a marker body that yields no valid record counts as
+    one skip. The sweep must never crash on one bad comment.
     """
     records, skipped = [], 0
     for body in bodies:
         if MARKER not in (body or ""):
             continue
-        m = FENCE_RE.search(body)
-        if not m:
+        found = 0
+        for m in FENCE_RE.finditer(body):
+            try:
+                rec = json.loads(m.group(1))
+            except json.JSONDecodeError:
+                continue
+            if rec.get("schema") != 1 or "run_id" not in rec:
+                continue
+            records.append(rec)
+            found += 1
+        if not found:
             skipped += 1
-            continue
-        try:
-            rec = json.loads(m.group(1))
-        except json.JSONDecodeError:
-            skipped += 1
-            continue
-        if rec.get("schema") != 1 or "run_id" not in rec:
-            skipped += 1
-            continue
-        records.append(rec)
     return records, skipped
+
+
+def _int(x):
+    """Best-effort non-negative int; hostile/malformed values become 0."""
+    try:
+        v = int(x)
+        return v if v >= 0 else 0
+    except (TypeError, ValueError):
+        return 0
 
 
 def _lens_bucket(table, name):
     return table.setdefault(name, {
-        "runs": 0, "tokens": 0, "tool_uses": 0, "duration_ms": 0,
+        "rounds": 0, "tokens": 0, "tool_uses": 0, "duration_ms": 0,
         "findings": {"critical": 0, "important": 0, "suggestion": 0, "pattern": 0},
         "findings_reported": 0, "acted": 0, "deferred": 0, "dismissed": 0,
         "deflated": 0, "with_evidence": 0, "cross_lens_credits": 0,
@@ -67,14 +76,14 @@ def aggregate(records, generated_at):
 
     for rec in sorted(records, key=lambda r: (r.get("date", ""), r.get("run_id", ""))):
         t = rec.get("totals", {})
-        totals["tokens"] += t.get("tokens", 0)
-        totals["duration_ms"] += t.get("duration_ms", 0)
+        totals["tokens"] += _int(t.get("tokens"))
+        totals["duration_ms"] += _int(t.get("duration_ms"))
 
         repo = rec.get("repo", "unknown")
         r = repos.setdefault(repo, {"runs": 0, "tokens": 0, "last_date": None,
                                     "last_plugin_version": None})
         r["runs"] += 1
-        r["tokens"] += t.get("tokens", 0)
+        r["tokens"] += _int(t.get("tokens"))
         r["last_date"] = rec.get("date")
         r["last_plugin_version"] = rec.get("plugin_version")
 
@@ -85,7 +94,7 @@ def aggregate(records, generated_at):
         series.append({
             "run_id": rec.get("run_id"), "date": rec.get("date"), "repo": repo,
             "pr": rec.get("pr"), "mode": rec.get("mode"),
-            "tokens": t.get("tokens", 0),
+            "tokens": _int(t.get("tokens")),
             "findings_unique": len(rec.get("findings", [])),
             "plugin_version": v, "session_model": rec.get("session_model"),
         })
@@ -93,17 +102,17 @@ def aggregate(records, generated_at):
         for rnd in rec.get("rounds", []):
             for lens in rnd.get("lenses", []):
                 b = _lens_bucket(lenses, lens.get("lens", "unknown"))
-                b["runs"] += 1
-                b["tokens"] += lens.get("tokens", 0)
-                b["tool_uses"] += lens.get("tool_uses", 0)
-                b["duration_ms"] += lens.get("duration_ms", 0)
+                b["rounds"] += 1
+                b["tokens"] += _int(lens.get("tokens"))
+                b["tool_uses"] += _int(lens.get("tool_uses"))
+                b["duration_ms"] += _int(lens.get("duration_ms"))
                 for sev, n in lens.get("findings", {}).items():
                     if sev in b["findings"]:
-                        b["findings"][sev] += n
+                        b["findings"][sev] += _int(n)
             vr = rnd.get("verifier", {})
             for k in ("in", "confirmed", "disputed", "deflated"):
-                verifier[k] += vr.get(k, 0)
-            verifier["tokens"] += vr.get("tokens", 0)
+                verifier[k] += _int(vr.get(k))
+            verifier["tokens"] += _int(vr.get("tokens"))
 
         for f in rec.get("findings", []):
             b = _lens_bucket(lenses, f.get("lens", "unknown"))

@@ -2,11 +2,8 @@
 import os
 import unittest
 
-from aggregate import parse_marker_comments, aggregate
 from alerts import evaluate_alerts, parse_rules, releases_from_changelog
-
-HERE = os.path.dirname(os.path.abspath(__file__))
-FIXTURES = os.path.join(HERE, "fixtures")
+from testutil import build_agg, REPO_ROOT
 
 CHANGELOG = """# Changelog
 
@@ -35,15 +32,6 @@ version_behind_releases: 1
 """
 
 
-def build_agg():
-    bodies = []
-    for name in sorted(os.listdir(FIXTURES)):
-        with open(os.path.join(FIXTURES, name), encoding="utf-8") as f:
-            bodies.append(f.read())
-    records, _ = parse_marker_comments(bodies)
-    return aggregate(records, generated_at="2026-08-15T00:00:00Z")
-
-
 class TestRulesParsing(unittest.TestCase):
     def test_parse_rules(self):
         r = parse_rules(RULES_YAML)
@@ -55,6 +43,23 @@ class TestRulesParsing(unittest.TestCase):
         rel = releases_from_changelog(CHANGELOG)
         self.assertEqual(rel[0], "0.3.0")
         self.assertEqual(rel[-1], "0.1.0")
+
+    def test_real_alerts_yaml_parses(self):  # COR-5/G2: guard file<->parser drift
+        with open(os.path.join(REPO_ROOT, "metrics", "alerts.yaml"), encoding="utf-8") as f:
+            r = parse_rules(f.read())
+        for key in ("lens_precision_min", "lens_precision_min_reported",
+                    "cost_per_run_max_tokens", "silent_consumer_days",
+                    "expected_consumers", "version_behind_releases"):
+            self.assertIn(key, r)
+        self.assertEqual(len(r["expected_consumers"]), 3)
+
+    def test_parse_rules_is_loud_on_garbage(self):  # G2
+        with self.assertRaises(ValueError):
+            parse_rules("this is not a rule line\n")
+
+    def test_parse_rules_tolerates_4space_list(self):  # G2
+        r = parse_rules("expected_consumers:\n    - so77id/a\n    - so77id/b\n")
+        self.assertEqual(r["expected_consumers"], ["so77id/a", "so77id/b"])
 
 
 class TestEvaluate(unittest.TestCase):
@@ -89,6 +94,10 @@ class TestEvaluate(unittest.TestCase):
     def test_silent_consumer(self):
         alerts = self.run_eval()
         self.assertTrue(any("so77id/nalanda" in a and "no metrics" in a for a in alerts))
+
+    def test_current_version_missing_from_changelog_does_not_crash(self):  # COR-1
+        alerts = self.run_eval(current_version="9.9.9")  # not in releases
+        self.assertFalse(any("behind" in a for a in alerts))  # rule skipped, no crash
 
     def test_version_behind(self):
         # DocumentBuddy ran 0.3.0 → no alert; simulate an old consumer at 0.2.0 (2 behind)

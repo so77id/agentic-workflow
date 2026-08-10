@@ -6,21 +6,10 @@ payload that must be skipped, not crash the sweep.
 Run: python3 -m unittest discover scripts/metrics
 """
 import json
-import os
 import unittest
 
 from aggregate import parse_marker_comments, aggregate
-
-HERE = os.path.dirname(os.path.abspath(__file__))
-FIXTURES = os.path.join(HERE, "fixtures")
-
-
-def load_fixture_bodies():
-    bodies = []
-    for name in sorted(os.listdir(FIXTURES)):
-        with open(os.path.join(FIXTURES, name), encoding="utf-8") as f:
-            bodies.append(f.read())
-    return bodies
+from testutil import load_fixture_bodies
 
 
 class TestParse(unittest.TestCase):
@@ -42,6 +31,41 @@ class TestParse(unittest.TestCase):
         records, skipped = parse_marker_comments([body])
         self.assertEqual(records, [])
         self.assertEqual(skipped, 1)
+
+    def test_multiple_fences_in_one_body(self):  # COR-2
+        r1 = json.dumps({"schema": 1, "run_id": "a"})
+        r2 = json.dumps({"schema": 1, "run_id": "b"})
+        body = f"<!-- review-pipeline-metrics v1 -->\n```json\n{r1}\n```\ntext\n```json\n{r2}\n```\n"
+        records, skipped = parse_marker_comments([body])
+        self.assertEqual({r["run_id"] for r in records}, {"a", "b"})
+        self.assertEqual(skipped, 0)
+
+    def test_decoy_fence_before_record(self):  # COR-2
+        rec = json.dumps({"schema": 1, "run_id": "real"})
+        body = f'<!-- review-pipeline-metrics v1 -->\n```json\n{{"note":"context"}}\n```\n```json\n{rec}\n```\n'
+        records, skipped = parse_marker_comments([body])
+        self.assertEqual([r["run_id"] for r in records], ["real"])
+
+    def test_hostile_numeric_type_confusion_does_not_crash(self):  # SEC-2
+        rec = {"schema": 1, "run_id": "evil", "totals": {"tokens": "<img src=x>"},
+               "rounds": [{"round": "A", "lenses": [{"lens": "x", "tokens": "NaN"}],
+                           "verifier": {"in": "?"}}]}
+        body = "<!-- review-pipeline-metrics v1 -->\n```json\n" + json.dumps(rec) + "\n```\n"
+        records, _ = parse_marker_comments([body])
+        agg = aggregate(records, generated_at="t")  # must not raise
+        self.assertEqual(agg["totals"]["tokens"], 0)
+        self.assertEqual(agg["lenses"]["x"]["tokens"], 0)
+
+    def test_gate_only_truncated_record(self):  # COR-6 / schema "Runs that stop early"
+        rec = {"schema": 1, "run_id": "gated", "date": "2026-09-01", "repo": "so77id/x",
+               "pr": None, "mode": "gate-only",
+               "rounds": [{"round": "A", "gate": "fail", "lenses": [],
+                           "verifier": {"in": 0}}],
+               "findings": [], "totals": {"tokens": 1200}}
+        agg = aggregate([rec], generated_at="t")
+        self.assertEqual(agg["totals"]["runs"], 1)
+        self.assertEqual(agg["lenses"], {})
+        self.assertEqual(agg["modes"], {"gate-only": 1})
 
 
 class TestAggregate(unittest.TestCase):
@@ -72,9 +96,9 @@ class TestAggregate(unittest.TestCase):
         self.assertEqual(series[1]["findings_unique"], 9)
 
     def test_lens_table_docs_accuracy(self):
-        # docs-accuracy appears in both runs: tokens 30982 + 22000
+        # docs-accuracy appears in one round of each run: tokens 30982 + 22000
         lens = self.agg["lenses"]["docs-accuracy"]
-        self.assertEqual(lens["runs"], 2)
+        self.assertEqual(lens["rounds"], 2)
         self.assertEqual(lens["tokens"], 30982 + 22000)
         # unique findings reported by docs-accuracy: run1 F8,S-f,S-g,S-h (4) + run2 B1 (1)
         self.assertEqual(lens["findings_reported"], 5)
