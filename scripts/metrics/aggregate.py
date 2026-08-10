@@ -88,8 +88,9 @@ def aggregate(records, generated_at):
         r["last_plugin_version"] = rec.get("plugin_version")
 
         # Per-user grouping keyed by the record's self-reported gh_login (#31);
-        # authenticated-author attribution is the follow-up (#30).
-        gh_login = rec.get("gh_login") or "unknown"
+        # authenticated-author attribution is the follow-up (#30). Normalize:
+        # blank/whitespace-only (attacker-influenceable, #30) collapses to unknown.
+        gh_login = (rec.get("gh_login") or "").strip() or "unknown"
         u = users.setdefault(gh_login, {"runs": 0, "tokens": 0, "findings": 0,
                                         "last_date": None})
         u["runs"] += 1
@@ -102,6 +103,8 @@ def aggregate(records, generated_at):
         versions[v] = versions.get(v, 0) + 1
 
         series.append({
+            # gh_login is consumed by the public dashboard (per-run labelling)
+            # and by follow-up #30; the in-repo digest groups via the users map.
             "run_id": rec.get("run_id"), "date": rec.get("date"), "repo": repo,
             "gh_login": gh_login, "pr": rec.get("pr"), "mode": rec.get("mode"),
             "tokens": _int(t.get("tokens")),

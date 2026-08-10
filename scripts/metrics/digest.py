@@ -73,7 +73,7 @@ def render_digest(agg):
     lines.append("")
     lines.append("| user | runs | tokens | findings | last run |")
     lines.append("|---|---|---|---|---|")
-    for name in sorted(agg.get("users", {}), key=lambda k: -agg["users"][k]["runs"]):
+    for name in sorted(agg["users"], key=lambda k: (-agg["users"][k]["runs"], k)):
         u = agg["users"][name]
         lines.append(f"| {_cell(name)} | {u['runs']} | {_n(u['tokens'])} "
                      f"| {u['findings']} | {u['last_date']} |")

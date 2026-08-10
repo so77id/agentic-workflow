@@ -164,6 +164,13 @@ class TestAggregate(unittest.TestCase):
         agg = aggregate([rec], generated_at="t")
         self.assertEqual(agg["users"]["unknown"]["runs"], 1)
 
+    def test_users_blank_gh_login_collapses_to_unknown(self):  # issue #31, COR-1/COR-2
+        for blank in ("", "   ", None):
+            rec = {"schema": 1, "run_id": "x", "date": "2026-09-01",
+                   "gh_login": blank, "findings": [], "totals": {"tokens": 1}}
+            agg = aggregate([rec], generated_at="t")
+            self.assertEqual(list(agg["users"]), ["unknown"], f"blank={blank!r}")
+
 
 if __name__ == "__main__":
     unittest.main()
