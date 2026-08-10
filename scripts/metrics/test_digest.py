@@ -50,6 +50,20 @@ class TestDigest(unittest.TestCase):
         self.assertIn("12 in", self.md)
         self.assertIn("agreement 100%", self.md)
 
+    def test_contributors_table(self):  # issue #31
+        self.assertIn("## Contributors", self.md)
+        # so77id ran both fixtures: 2 runs, summed tokens
+        self.assertIn("so77id", self.md)
+        self.assertIn("457,776", self.md)
+
+    def test_contributors_tie_broken_by_name(self):  # issue #31, COR-3
+        recs = [{"schema": 1, "run_id": "r", "date": "2026-09-02", "gh_login": "zed",
+                 "findings": [], "totals": {"tokens": 1}},
+                {"schema": 1, "run_id": "r2", "date": "2026-09-01", "gh_login": "amy",
+                 "findings": [], "totals": {"tokens": 1}}]
+        md = render_digest(aggregate(recs, generated_at="t"))
+        self.assertLess(md.index("| amy |"), md.index("| zed |"))  # equal runs → name order
+
     def test_series_tail_present(self):
         self.assertIn("agentic-workflow-26-2026-08-07", self.md)
         self.assertIn("DocumentBuddy-250-2026-08-14", self.md)

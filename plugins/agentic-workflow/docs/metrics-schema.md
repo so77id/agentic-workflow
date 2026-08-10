@@ -82,6 +82,10 @@ Top-level object, versioned by `schema`:
   Integrated mode: empty before develop-task fills it from the new PR. No pr
   AND no issue (standalone over a raw range): `<repo-name>-<short-sha>-<date>`
   using the diff head's short SHA.
+- `gh_login`: GitHub handle of the session that ran the pipeline. SELF-REPORTED
+  by the emitter — the grouping key for the aggregate `users` map / digest
+  Contributors table (blank/whitespace collapses to `unknown`). Not an
+  authenticated identity; authenticated-author attribution is follow-up #30.
 - `mode`: `full` | `docs-only` | `gate-only`. `invocation`: `integrated` | `standalone`.
 - `gate` (per round): `pass` | `fail` | `n/a` (no protocols or no app touched).
 - `lenses[].model`: the model the agent ran on. `shadow`: reserved for WP-M4

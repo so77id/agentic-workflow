@@ -68,7 +68,7 @@ def _lens_bucket(table, name):
 
 def aggregate(records, generated_at):
     totals = {"runs": len(records), "tokens": 0, "duration_ms": 0, "date_range": None}
-    repos, modes, versions, areas = {}, {}, {}, {}
+    repos, users, modes, versions, areas = {}, {}, {}, {}, {}
     lenses = {}
     verifier = {"in": 0, "confirmed": 0, "disputed": 0, "deflated": 0, "tokens": 0,
                 "agree": 0, "judged": 0}
@@ -87,13 +87,26 @@ def aggregate(records, generated_at):
         r["last_date"] = rec.get("date")
         r["last_plugin_version"] = rec.get("plugin_version")
 
+        # Per-user grouping keyed by the record's self-reported gh_login (#31);
+        # authenticated-author attribution is the follow-up (#30). Normalize:
+        # blank/whitespace-only (attacker-influenceable, #30) collapses to unknown.
+        gh_login = (rec.get("gh_login") or "").strip() or "unknown"
+        u = users.setdefault(gh_login, {"runs": 0, "tokens": 0, "findings": 0,
+                                        "last_date": None})
+        u["runs"] += 1
+        u["tokens"] += _int(t.get("tokens"))
+        u["findings"] += len(rec.get("findings", []))
+        u["last_date"] = rec.get("date")
+
         modes[rec.get("mode", "unknown")] = modes.get(rec.get("mode", "unknown"), 0) + 1
         v = rec.get("plugin_version", "unknown")
         versions[v] = versions.get(v, 0) + 1
 
         series.append({
+            # gh_login is consumed by the public dashboard (per-run labelling)
+            # and by follow-up #30; the in-repo digest groups via the users map.
             "run_id": rec.get("run_id"), "date": rec.get("date"), "repo": repo,
-            "pr": rec.get("pr"), "mode": rec.get("mode"),
+            "gh_login": gh_login, "pr": rec.get("pr"), "mode": rec.get("mode"),
             "tokens": _int(t.get("tokens")),
             "findings_unique": len(rec.get("findings", [])),
             "plugin_version": v, "session_model": rec.get("session_model"),
@@ -161,6 +174,7 @@ def aggregate(records, generated_at):
         "generated_at": generated_at,
         "totals": totals,
         "repos": repos,
+        "users": users,
         "modes": modes,
         "plugin_versions": versions,
         "lenses": lenses,
