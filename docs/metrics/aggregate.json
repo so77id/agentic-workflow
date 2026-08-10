@@ -1,25 +1,75 @@
 {
   "areas": {
-    "docs": 11,
-    "infra": 1,
+    "docs": 14,
+    "infra": 10,
     "skills": 3,
     "templates": 1
   },
-  "generated_at": "2026-08-10T19:24:53Z",
+  "generated_at": "2026-08-10T20:02:21Z",
   "lenses": {
     "adr-hunter": {
-      "acted": 2,
+      "acted": 3,
       "cross_lens_credits": 1,
       "deferred": 0,
       "deflated": 0,
       "dismissed": 0,
-      "duration_ms": 106647,
+      "duration_ms": 192610,
       "evidence_rate": 1.0,
       "findings": {
         "critical": 0,
-        "important": 1,
+        "important": 2,
         "pattern": 0,
         "suggestion": 1
+      },
+      "findings_reported": 3,
+      "precision": 1.0,
+      "recheck_resolution": 1.0,
+      "rechecks_resolved": 3,
+      "rechecks_total": 3,
+      "rounds": 2,
+      "tokens": 44671,
+      "tokens_per_accepted": 14890.3,
+      "tool_uses": 14,
+      "with_evidence": 3
+    },
+    "agent-readability": {
+      "acted": 8,
+      "cross_lens_credits": 2,
+      "deferred": 0,
+      "deflated": 0,
+      "dismissed": 0,
+      "duration_ms": 352428,
+      "evidence_rate": 1.0,
+      "findings": {
+        "critical": 1,
+        "important": 5,
+        "pattern": 0,
+        "suggestion": 6
+      },
+      "findings_reported": 8,
+      "precision": 1.0,
+      "recheck_resolution": 1.0,
+      "rechecks_resolved": 8,
+      "rechecks_total": 8,
+      "rounds": 2,
+      "tokens": 73769,
+      "tokens_per_accepted": 9221.1,
+      "tool_uses": 24,
+      "with_evidence": 8
+    },
+    "arch-simplicity": {
+      "acted": 2,
+      "cross_lens_credits": 2,
+      "deferred": 0,
+      "deflated": 0,
+      "dismissed": 0,
+      "duration_ms": 133036,
+      "evidence_rate": 1.0,
+      "findings": {
+        "critical": 0,
+        "important": 2,
+        "pattern": 0,
+        "suggestion": 5
       },
       "findings_reported": 2,
       "precision": 1.0,
@@ -27,35 +77,35 @@
       "rechecks_resolved": 2,
       "rechecks_total": 2,
       "rounds": 1,
-      "tokens": 26311,
-      "tokens_per_accepted": 13155.5,
-      "tool_uses": 7,
+      "tokens": 39763,
+      "tokens_per_accepted": 19881.5,
+      "tool_uses": 14,
       "with_evidence": 2
     },
-    "agent-readability": {
-      "acted": 7,
-      "cross_lens_credits": 1,
+    "correctness-tests": {
+      "acted": 5,
+      "cross_lens_credits": 0,
       "deferred": 0,
       "deflated": 0,
       "dismissed": 0,
-      "duration_ms": 176535,
+      "duration_ms": 289304,
       "evidence_rate": 1.0,
       "findings": {
-        "critical": 1,
-        "important": 4,
-        "pattern": 0,
-        "suggestion": 3
+        "critical": 0,
+        "important": 5,
+        "pattern": 1,
+        "suggestion": 4
       },
-      "findings_reported": 7,
+      "findings_reported": 5,
       "precision": 1.0,
       "recheck_resolution": 1.0,
-      "rechecks_resolved": 7,
-      "rechecks_total": 7,
+      "rechecks_resolved": 5,
+      "rechecks_total": 5,
       "rounds": 1,
-      "tokens": 34876,
-      "tokens_per_accepted": 4982.3,
-      "tool_uses": 10,
-      "with_evidence": 7
+      "tokens": 55169,
+      "tokens_per_accepted": 11033.8,
+      "tool_uses": 21,
+      "with_evidence": 5
     },
     "docs-accuracy": {
       "acted": 4,
@@ -63,63 +113,90 @@
       "deferred": 0,
       "deflated": 0,
       "dismissed": 0,
-      "duration_ms": 179634,
+      "duration_ms": 339848,
       "evidence_rate": 1.0,
       "findings": {
         "critical": 0,
         "important": 2,
         "pattern": 0,
-        "suggestion": 3
+        "suggestion": 5
       },
       "findings_reported": 4,
       "precision": 1.0,
       "recheck_resolution": 1.0,
       "rechecks_resolved": 4,
       "rechecks_total": 4,
-      "rounds": 1,
-      "tokens": 30982,
-      "tokens_per_accepted": 7745.5,
-      "tool_uses": 13,
+      "rounds": 2,
+      "tokens": 65245,
+      "tokens_per_accepted": 16311.2,
+      "tool_uses": 31,
       "with_evidence": 4
     },
     "docs-completeness": {
-      "acted": 2,
+      "acted": 3,
       "cross_lens_credits": 1,
       "deferred": 1,
       "deflated": 0,
       "dismissed": 0,
-      "duration_ms": 132408,
+      "duration_ms": 278225,
       "evidence_rate": 1.0,
       "findings": {
         "critical": 0,
         "important": 3,
-        "pattern": 0,
-        "suggestion": 1
+        "pattern": 1,
+        "suggestion": 2
       },
-      "findings_reported": 3,
-      "precision": 0.6667,
+      "findings_reported": 4,
+      "precision": 0.75,
+      "recheck_resolution": 1.0,
+      "rechecks_resolved": 3,
+      "rechecks_total": 3,
+      "rounds": 2,
+      "tokens": 53868,
+      "tokens_per_accepted": 17956.0,
+      "tool_uses": 21,
+      "with_evidence": 4
+    },
+    "security": {
+      "acted": 2,
+      "cross_lens_credits": 0,
+      "deferred": 0,
+      "deflated": 1,
+      "dismissed": 0,
+      "duration_ms": 155751,
+      "evidence_rate": 1.0,
+      "findings": {
+        "critical": 1,
+        "important": 1,
+        "pattern": 0,
+        "suggestion": 2
+      },
+      "findings_reported": 2,
+      "precision": 1.0,
       "recheck_resolution": 1.0,
       "rechecks_resolved": 2,
       "rechecks_total": 2,
       "rounds": 1,
-      "tokens": 32938,
-      "tokens_per_accepted": 16469.0,
-      "tool_uses": 12,
-      "with_evidence": 3
+      "tokens": 29637,
+      "tokens_per_accepted": 14818.5,
+      "tool_uses": 10,
+      "with_evidence": 2
     }
   },
   "modes": {
-    "docs-only": 1
+    "docs-only": 1,
+    "full": 1
   },
   "plugin_versions": {
-    "0.3.0": 1
+    "0.3.0": 1,
+    "0.4.0": 1
   },
   "repos": {
     "so77id/agentic-workflow": {
-      "last_date": "2026-08-07",
-      "last_plugin_version": "0.3.0",
-      "runs": 1,
-      "tokens": 206776
+      "last_date": "2026-08-10",
+      "last_plugin_version": "0.4.0",
+      "runs": 2,
+      "tokens": 865776
     }
   },
   "schema": 1,
@@ -134,26 +211,37 @@
       "run_id": "agentic-workflow-26-2026-08-07",
       "session_model": "claude-fable-5",
       "tokens": 206776
+    },
+    {
+      "date": "2026-08-10",
+      "findings_unique": 12,
+      "mode": "full",
+      "plugin_version": "0.4.0",
+      "pr": 28,
+      "repo": "so77id/agentic-workflow",
+      "run_id": "agentic-workflow-28-2026-08-10",
+      "session_model": "claude-fable-5",
+      "tokens": 659000
     }
   ],
   "skipped_comments": 0,
   "totals": {
     "date_range": [
       "2026-08-07",
-      "2026-08-07"
+      "2026-08-10"
     ],
-    "duration_ms": 1004973,
-    "runs": 1,
-    "tokens": 206776
+    "duration_ms": 2819973,
+    "runs": 2,
+    "tokens": 865776
   },
   "verifier": {
-    "agree": 8,
+    "agree": 18,
     "agreement": 1.0,
-    "confirmed": 8,
+    "confirmed": 18,
     "deflated": 0,
     "disputed": 0,
-    "in": 8,
-    "judged": 8,
-    "tokens": 29307
+    "in": 18,
+    "judged": 18,
+    "tokens": 77975
   }
 }
