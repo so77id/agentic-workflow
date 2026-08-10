@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.4.1] — 2026-08-10
+
+### Added
+- Per-user (`gh_login`) grouping in the metrics aggregate, digest
+  ("Contributors" table), and public dashboard; `gh_login` added to series
+  rows (#31). Self-reported basis; authenticated-author attribution is the
+  follow-up (#30).
+
+
 ## [0.4.0] — 2026-08-10
 
 Closes WP-M2 (#23): weekly metrics aggregation, alerts, and day-1 dashboard.
