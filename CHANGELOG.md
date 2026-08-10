@@ -12,8 +12,9 @@ Closes WP-M3 (#24): metrics interpretation.
   (P4 advisor principle). Sample-size rule guards the P7 decision from
   small-sample overfitting.
 - First real report (2026-08-10): 2 runs / 1 repo / 1 model → verdict "too
-  early", tiering not assessable. Drove one dashboard improvement: a "models"
-  stat tile (distinct session_models; <2 = tiering N/A).
+  early", tiering not assessable. Added a distinct-session-models (`models`) map
+  to the aggregate so /metrics-report and the dashboard can show model diversity
+  (the companion-repo dashboard gained a matching "models" tile).
 - Runbook: interpretation section + optional monthly-routine scheduling.
 
 

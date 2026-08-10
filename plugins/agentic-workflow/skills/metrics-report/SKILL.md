@@ -8,7 +8,7 @@ argument-hint: "[optional: path to aggregate.json, defaults to docs/metrics/aggr
 # metrics-report — interpret the metrics (WP-M3 #24)
 
 The aggregation Action (WP-M2 #23) produces NUMBERS. This skill produces
-JUDGMENT over them. Hard division of labor (design S3): scripts compute,
+JUDGMENT over them. Hard division of labor (design P29): scripts compute,
 Claude interprets — the two never mix. This skill runs no aggregation and
 sweeps no sink; it reads only committed artifacts.
 
@@ -18,7 +18,9 @@ sweeps no sink; it reads only committed artifacts.
   argument). Fields: `totals`, `repos`, `users`, `modes`, `plugin_versions`,
   `models` (`{session_model: count}`), `lenses` (per-lens precision /
   evidence_rate / deflated / tokens_per_accepted / recheck_resolution),
-  `verifier` (agreement), `areas`, `series`. Schema and field meaning:
+  `verifier` (agreement), `areas`, `series`. These aggregate-output fields are
+  produced by `scripts/metrics/aggregate.py`; the per-run RECORD schema they are
+  derived from (and metric-family meanings) is
   `${CLAUDE_PLUGIN_ROOT}/docs/metrics-schema.md`.
 - `docs/metrics/latest.md` — the rendered digest (human-readable numbers).
 - The previous report in `docs/metrics/reports/` (newest by filename), if any —
@@ -35,8 +37,11 @@ poisons that decision. Therefore:
 
 - State `totals.runs` and the date range up front, in the first line.
 - A per-lens claim about precision/ROI needs a **denominator you name**: a lens
-  with < ~8 reported findings across the series is NOT ranked or judged — list
-  it under "insufficient data" with its count. Never call 2/2 "100% precision".
+  with fewer reported findings than `lens_precision_min_reported` in
+  `metrics/alerts.yaml` (read the current value — 8 today) is NOT ranked or
+  judged — list it under "insufficient data" with its count. Cite the source,
+  don't hardcode the number (an operator may raise it, per the runbook's
+  threshold-tuning section). Never call 2/2 "100% precision".
 - Models: cite the aggregate's `models` map (`{model: count}`, symmetric with
   `modes`/`plugin_versions` — the aggregate computes it, you read it; never
   recompute from `series`). One entry means **tiering cannot be assessed yet**;
@@ -69,9 +74,11 @@ aggregate's `generated_at`; never fabricate a date). Sections:
    L-format (`## L<n> — <date> · <title>` + What happened / What it taught /
    What changed), each citing the metric evidence that motivates it, ready to
    paste. These are PROPOSALS.
-6. **Snapshot footer** — a fenced block with the key totals this report was
-   based on (`runs`, `tokens`, per-lens `{reported, acted}`, `verifier.agreement`,
-   `plugin_versions`), so the next report can diff against it deterministically.
+6. **Snapshot footer** — a fenced ```json block (JSON exactly, so the next
+   report can diff it deterministically) with these keys: `runs`, `tokens`,
+   `models`, `verifier` (`{confirmed, deflated, disputed, agreement}`),
+   `plugin_versions`, and `lenses_reported_acted` (`{lens: [reported, acted]}`).
+   Add `cost_breaches` when any run exceeded the cost threshold.
 
 ## Hard rules
 
