@@ -1,6 +1,6 @@
 # Pipeline Metrics — digest
 
-Generated `2026-08-10T20:48:40Z` · **2 runs** (2026-08-07 → 2026-08-10) · 865,776 tokens total
+Generated `2026-08-10T21:54:24Z` · **2 runs** (2026-08-07 → 2026-08-10) · 865,776 tokens total
 
 ## Lenses
 
@@ -14,7 +14,7 @@ Generated `2026-08-10T20:48:40Z` · **2 runs** (2026-08-07 → 2026-08-10) · 86
 | docs-completeness | 2 | 53,868 | 4 | 3 | 75% | 100% | 0 | 1 | 3/3 | 17,956 |
 | security | 1 | 29,637 | 2 | 2 | 100% | 100% | 1 | 0 | 2/2 | 14,818 |
 
-**Verifier**: 18 in · 18 confirmed · 0 disputed · 0 deflated · 77,975 tokens · agreement 100%
+**Verifier**: 18 in · 17 confirmed · 0 disputed · 1 deflated · 77,975 tokens · agreement 100%
 
 ## Repos
 

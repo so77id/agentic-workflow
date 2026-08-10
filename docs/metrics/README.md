@@ -56,31 +56,27 @@ pushing. Current rules start permissive on purpose; tighten as the series grows:
 
 ## Interpreting the numbers (`/metrics-report`)
 
-On demand, run **`/metrics-report`** — it reads `docs/metrics/aggregate.json`
-+ `docs/metrics/latest.md` and writes a dated judgment report to
-`docs/metrics/reports/<YYYY-MM-DD>.md`: header verdict, what changed since the
-last report, lens ROI (only for lenses past the sample floor), number-backed
-anomalies, and candidate learnings in `docs/learnings.md` L-format. It proposes;
-it never edits `learnings.md` — you accept and paste.
+On demand, run **`/metrics-report`** — the interpretation skill. It reads the
+committed aggregate + digest and writes a dated judgment report to
+`docs/metrics/reports/<YYYY-MM-DD>.md`, proposing (never writing) candidate
+learnings. Its full contract — inputs, report structure, the sample-size rule,
+the never-edit-`learnings.md` rule — lives in the skill itself
+(`plugins/agentic-workflow/skills/metrics-report/SKILL.md`); this runbook does
+not restate it.
 
-Read reports with the sample size in mind: until the series has enough runs
-across enough repos/models, most conclusions are "too early to tell", and the
-report says so by design (that honesty is what protects the P7 tiering decision
-from small-sample overfitting).
+Operational note: until the series has enough runs across enough repos/models,
+most conclusions are "too early to tell", and the report says so by design —
+that honesty is what protects the P7 tiering decision from small-sample
+overfitting.
 
 ### Scheduling the monthly report (optional)
 
 Interpretation needs an LLM, so it cannot run in the plain aggregation Action.
-To automate it, arm a **scheduled cloud routine** (Claude Code cloud agent) that
-runs monthly:
-
-- Command: `/metrics-report`
-- Cadence: monthly (e.g. the 1st, after the weekly aggregates have landed)
-- The routine writes the dated report under `docs/metrics/reports/` and posts a
-  comment linking it; it still writes nothing to `learnings.md`.
-
-Arming it is a one-time user action (like the dashboard token) — see the
-`/schedule` skill. Un-armed is the default; the skill is fully usable on demand.
+To automate it, arm a monthly **scheduled cloud routine** (Claude Code's
+built-in `/schedule` — not a plugin skill) that runs `/metrics-report` on the
+1st, after the weekly aggregates have landed. Arming it is a one-time user
+action (like the dashboard token); un-armed is the default. The routine writes
+the dated report and posts a linking comment — still nothing to `learnings.md`.
 
 ## Troubleshooting
 

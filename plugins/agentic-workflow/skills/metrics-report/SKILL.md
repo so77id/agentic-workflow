@@ -16,9 +16,10 @@ sweeps no sink; it reads only committed artifacts.
 
 - `docs/metrics/aggregate.json` — the structured aggregate (or the path in the
   argument). Fields: `totals`, `repos`, `users`, `modes`, `plugin_versions`,
-  `lenses` (per-lens precision / evidence_rate / deflated / tokens_per_accepted
-  / recheck_resolution), `verifier` (agreement), `areas`, `series`. Schema and
-  field meaning: `${CLAUDE_PLUGIN_ROOT}/docs/metrics-schema.md`.
+  `models` (`{session_model: count}`), `lenses` (per-lens precision /
+  evidence_rate / deflated / tokens_per_accepted / recheck_resolution),
+  `verifier` (agreement), `areas`, `series`. Schema and field meaning:
+  `${CLAUDE_PLUGIN_ROOT}/docs/metrics-schema.md`.
 - `docs/metrics/latest.md` — the rendered digest (human-readable numbers).
 - The previous report in `docs/metrics/reports/` (newest by filename), if any —
   the baseline for "what changed". If none, this is the first report.
@@ -36,9 +37,12 @@ poisons that decision. Therefore:
 - A per-lens claim about precision/ROI needs a **denominator you name**: a lens
   with < ~8 reported findings across the series is NOT ranked or judged — list
   it under "insufficient data" with its count. Never call 2/2 "100% precision".
-- The `model` column: if every run used one `session_model` and no `shadow`
-  rows exist, say so explicitly — **tiering cannot be assessed yet** and the
-  report must say that in plain words, not imply otherwise.
+- Models: cite the aggregate's `models` map (`{model: count}`, symmetric with
+  `modes`/`plugin_versions` — the aggregate computes it, you read it; never
+  recompute from `series`). One entry means **tiering cannot be assessed yet**;
+  say so in plain words. Shadow-model runs are not in the schema yet (WP-M4
+  #25 adds `shadow` rows) — state their absence as "not exposed yet", not as a
+  count you read.
 - Diversity matters as much as count: note how many distinct repos, modes, and
   models are represented. Two runs of the same repo/model are one data point in
   the ways that matter.
