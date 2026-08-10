@@ -17,20 +17,32 @@ interpretation is WP-M3 (#24).
 
 ## One-time setup (manual)
 
-The dashboard push needs a secret this repo's `GITHUB_TOKEN` cannot provide
-(cross-repo write):
+The Action pushes DATA only — it never scaffolds the dashboard repo or Pages.
+The one-time standup (design P28):
 
-1. Create a **fine-grained PAT**: repo `so77id/agentic-workflow-metrics` only,
-   permission `Contents: Read and write`, long expiry.
-2. Save it as the Action secret **`METRICS_DASHBOARD_TOKEN`** in
-   `so77id/agentic-workflow` (Settings → Secrets → Actions).
+1. Create the public repo **`so77id/agentic-workflow-metrics`**; add the
+   front-end `index.html` that reads `data/aggregate.json` (the current one
+   builds all DOM safely from untrusted aggregate data — see review SEC-1).
+2. Enable **GitHub Pages** on it (Settings → Pages → source: branch `main`,
+   folder `/`). The dashboard serves at
+   `https://so77id.github.io/agentic-workflow-metrics/`.
+3. Create a **fine-grained PAT**: repo `so77id/agentic-workflow-metrics` only,
+   permission `Contents: Read and write`, long expiry (rotate before it
+   lapses — expiry silently stalls the dashboard, P28).
+4. Save it as the Action secret **`METRICS_DASHBOARD_TOKEN`** in
+   `so77id/agentic-workflow` (Settings → Secrets and variables → Actions).
 
-Until it exists the publish step warns and skips — everything else still runs.
+Until the secret exists the publish step warns and skips — everything else
+still runs.
 
 ## Tuning alert thresholds
 
-Edit `metrics/alerts.yaml` (flat yaml subset — scalars + one-level lists).
-Current rules start permissive on purpose; tighten as the series grows:
+Edit `metrics/alerts.yaml` (flat yaml subset — scalars + one-level lists;
+nested maps are NOT supported). After editing, run
+`python3 -m unittest discover scripts/metrics`: a malformed line fails the
+workflow's test gate (`parse_rules` raises, `test_real_alerts_yaml_parses`
+loads the real file) and blocks the whole weekly run, so validate before
+pushing. Current rules start permissive on purpose; tighten as the series grows:
 
 - `lens_precision_min` / `lens_precision_min_reported` — raise the floor once
   lenses have tens of findings; the min-reported guard avoids small-sample noise.
@@ -48,3 +60,6 @@ Current rules start permissive on purpose; tighten as the series grows:
 - **Force a refresh now** — Actions → metrics-aggregate → Run workflow.
 - **Silent-consumer alert firing weekly** — that consumer's pipeline runs are
   not emitting; check its bindings `Metrics` section and plugin version.
+- **A counted run with no Lenses-table contribution** — a gate-fail or
+  gate-only run emits a record with empty lens rows by design (schema §Runs
+  that stop early), not a parse loss.

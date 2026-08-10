@@ -1,7 +1,9 @@
 # Alert rules for the weekly metrics aggregation (WP-M2 #23).
 # Flat yaml subset — scalars and one-level string lists only (parsed by
-# scripts/metrics/alerts.py, stdlib). Thresholds start PERMISSIVE on purpose:
-# tighten as the series grows (runbook: docs/metrics/latest.md + README).
+# scripts/metrics/alerts.py, stdlib; nested maps crash the parser and fail the
+# workflow's test gate — run `python3 -m unittest discover scripts/metrics`
+# after editing). Thresholds start PERMISSIVE on purpose: tighten as the series
+# grows (runbook: docs/metrics/README.md; current numbers: docs/metrics/latest.md).
 
 # A lens whose human-acceptance precision drops below this over enough
 # findings is over-reporting — candidate for tuning or pruning.
