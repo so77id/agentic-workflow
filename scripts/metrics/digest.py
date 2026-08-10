@@ -69,6 +69,16 @@ def render_digest(agg):
                      f"| {r['last_date']} | {r['last_plugin_version']} |")
     lines.append("")
 
+    lines.append("## Contributors")
+    lines.append("")
+    lines.append("| user | runs | tokens | findings | last run |")
+    lines.append("|---|---|---|---|---|")
+    for name in sorted(agg.get("users", {}), key=lambda k: -agg["users"][k]["runs"]):
+        u = agg["users"][name]
+        lines.append(f"| {_cell(name)} | {u['runs']} | {_n(u['tokens'])} "
+                     f"| {u['findings']} | {u['last_date']} |")
+    lines.append("")
+
     modes = " · ".join(f"{_cell(k)}: {v}" for k, v in sorted(agg["modes"].items()))
     areas = " · ".join(f"{_cell(k)}: {v}" for k, v in
                        sorted(agg["areas"].items(), key=lambda kv: -kv[1]))

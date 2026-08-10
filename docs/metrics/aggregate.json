@@ -5,7 +5,7 @@
     "skills": 3,
     "templates": 1
   },
-  "generated_at": "2026-08-10T20:02:21Z",
+  "generated_at": "2026-08-10T20:22:14Z",
   "lenses": {
     "adr-hunter": {
       "acted": 3,
@@ -204,6 +204,7 @@
     {
       "date": "2026-08-07",
       "findings_unique": 16,
+      "gh_login": "so77id",
       "mode": "docs-only",
       "plugin_version": "0.3.0",
       "pr": 26,
@@ -215,6 +216,7 @@
     {
       "date": "2026-08-10",
       "findings_unique": 12,
+      "gh_login": "so77id",
       "mode": "full",
       "plugin_version": "0.4.0",
       "pr": 28,
@@ -233,6 +235,14 @@
     "duration_ms": 2819973,
     "runs": 2,
     "tokens": 865776
+  },
+  "users": {
+    "so77id": {
+      "findings": 28,
+      "last_date": "2026-08-10",
+      "runs": 2,
+      "tokens": 865776
+    }
   },
   "verifier": {
     "agree": 18,

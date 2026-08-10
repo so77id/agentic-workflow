@@ -1,6 +1,6 @@
 # Pipeline Metrics — digest
 
-Generated `2026-08-10T20:02:21Z` · **2 runs** (2026-08-07 → 2026-08-10) · 865,776 tokens total
+Generated `2026-08-10T20:22:14Z` · **2 runs** (2026-08-07 → 2026-08-10) · 865,776 tokens total
 
 ## Lenses
 
@@ -21,6 +21,12 @@ Generated `2026-08-10T20:02:21Z` · **2 runs** (2026-08-07 → 2026-08-10) · 86
 | repo | runs | tokens | last run | plugin |
 |---|---|---|---|---|
 | so77id/agentic-workflow | 2 | 865,776 | 2026-08-10 | 0.4.0 |
+
+## Contributors
+
+| user | runs | tokens | findings | last run |
+|---|---|---|---|---|
+| so77id | 2 | 865,776 | 28 | 2026-08-10 |
 
 **Modes**: docs-only: 1 · full: 1
 **Findings by area**: docs: 14 · infra: 10 · skills: 3 · templates: 1

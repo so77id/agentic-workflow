@@ -50,6 +50,12 @@ class TestDigest(unittest.TestCase):
         self.assertIn("12 in", self.md)
         self.assertIn("agreement 100%", self.md)
 
+    def test_contributors_table(self):  # issue #31
+        self.assertIn("## Contributors", self.md)
+        # so77id ran both fixtures: 2 runs, summed tokens
+        self.assertIn("so77id", self.md)
+        self.assertIn("457,776", self.md)
+
     def test_series_tail_present(self):
         self.assertIn("agentic-workflow-26-2026-08-07", self.md)
         self.assertIn("DocumentBuddy-250-2026-08-14", self.md)
