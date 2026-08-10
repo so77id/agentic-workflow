@@ -1,0 +1,96 @@
+# WP-M2 (#23): weekly deterministic aggregation of the metrics sink.
+# Division of labor (design S3): this Action computes numbers — no LLM here;
+# interpretation is WP-M3. Cost: the sweep runs in seconds, far below the
+# private-repo free tier (2,000 min/month).
+name: metrics-aggregate
+
+on:
+  schedule:
+    - cron: "0 9 * * 1" # Mondays 09:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write # sweep reads the sink issues; alert breaches open/comment `alert: metrics`
+
+# One run at a time so the commit push never races another dispatch.
+concurrency:
+  group: metrics-aggregate
+  cancel-in-progress: false
+
+jobs:
+  aggregate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Run unit tests (gate)
+        run: python3 -m unittest discover scripts/metrics
+
+      - name: Sweep sink + aggregate
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p docs/metrics
+          python3 scripts/metrics/aggregate.py --fetch \
+            --repo "${{ github.repository }}" \
+            --out docs/metrics/aggregate.json
+
+      - name: Render digest
+        run: |
+          python3 scripts/metrics/digest.py \
+            --agg docs/metrics/aggregate.json \
+            --out docs/metrics/latest.md
+
+      # Commit BEFORE the best-effort alert/publish steps so a failure in
+      # either never discards the already-computed aggregate + digest (COR-3).
+      - name: Commit aggregate + digest
+        run: |
+          git config user.name "metrics-bot"
+          git config user.email "actions@github.com"
+          git add docs/metrics/aggregate.json docs/metrics/latest.md
+          if git diff --cached --quiet; then
+            echo "no changes"
+          else
+            git commit -m "chore(metrics): weekly aggregate + digest [skip ci]"
+            git pull --rebase origin "${GITHUB_REF_NAME}"
+            git push
+          fi
+
+      - name: Evaluate alerts (best-effort)
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 scripts/metrics/alerts.py \
+            --agg docs/metrics/aggregate.json \
+            --rules metrics/alerts.yaml \
+            --plugin-json plugins/agentic-workflow/.claude-plugin/plugin.json \
+            --changelog CHANGELOG.md \
+            --repo "${{ github.repository }}" \
+            --emit
+
+      - name: Publish dashboard data (best-effort)
+        continue-on-error: true
+        env:
+          DASHBOARD_TOKEN: ${{ secrets.METRICS_DASHBOARD_TOKEN }}
+        run: |
+          if [ -z "$DASHBOARD_TOKEN" ]; then
+            echo "::warning::METRICS_DASHBOARD_TOKEN not set - dashboard not updated (best-effort; see docs/metrics runbook)"
+            exit 0
+          fi
+          AUTH="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$DASHBOARD_TOKEN" | base64 | tr -d '\n')"
+          git -c http.extraheader="$AUTH" clone --depth 1 \
+            "https://github.com/so77id/agentic-workflow-metrics.git" /tmp/dash
+          mkdir -p /tmp/dash/data
+          cp docs/metrics/aggregate.json /tmp/dash/data/aggregate.json
+          cd /tmp/dash
+          git config user.name "metrics-bot"
+          git config user.email "actions@github.com"
+          git add data/aggregate.json
+          if git diff --cached --quiet; then
+            echo "dashboard unchanged"
+          else
+            git commit -m "data: weekly aggregate from agentic-workflow"
+            git -c http.extraheader="$AUTH" push
+          fi

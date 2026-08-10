@@ -59,7 +59,10 @@ code content — to the reviewed PR and to a central monthly issue in this repo
 (schema + sink contract: plugin `docs/metrics-schema.md`). Consent is per
 consumer: the bindings `Metrics` section, proposed explicitly by
 `init-workflow`; `enabled: false` opts out entirely. The series feeds
-aggregation, dashboards, and the model-tiering decision (#23–#25).
+a weekly deterministic aggregation ([digest](docs/metrics/latest.md), alerts,
+[public dashboard](https://so77id.github.io/agentic-workflow-metrics/) — real
+repo names, P27), and ultimately the model-tiering decision (#24–#25).
+Operations: [docs/metrics/README.md](docs/metrics/README.md).
 
 **Workflow here, engineering doctrine from agent-skills (P23).** This plugin
 owns only workflow mechanics. Engineering-practice guidance (TDD,

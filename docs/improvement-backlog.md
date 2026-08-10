@@ -54,9 +54,10 @@ relevant section.
 - [ ] Evaluate extracting DocumentBuddy-only conveniences (e.g., stub-mode parity
       checklist) as optional binding-driven PR-template sections. (Interim: they
       live as Overrides in DocumentBuddy's bindings.)
-- [ ] **Metrics series — in flight** (#22 done → #23 aggregation/dashboard →
-      #24 interpretation ∥ #25 shadow mode): every pipeline run now emits a
-      schema-v1 record (P25–P27); the series exists to resolve P7 with data.
+- [ ] **Metrics series — in flight** (#22 ✓ → #23 ✓ aggregation/alerts/dashboard
+      → #24 interpretation ∥ #25 shadow mode): every pipeline run emits a
+      schema-v1 record (P25–P28); weekly Action + public dashboard live; the
+      series exists to resolve P7 with data.
 - [ ] **Model tiering** (design P7): lenses on a mid-tier model, verifier on the
       strong one — revisit when cost data from real runs exists.
 - [ ] **Version pinning decision**: consumers run the plugin unpinned (recorded
