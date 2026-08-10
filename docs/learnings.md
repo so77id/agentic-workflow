@@ -86,3 +86,37 @@ this?" before fixing only the instance.
 0.3.0) now requires declaring BOTH plugins;
 DocumentBuddy fixed in its migration PR (F3); Nalanda fixed by yolo commit
 063b2f1; release 0.2.1.
+
+## L4 — 2026-08-10 · WP-M2 (#23) — the pipeline reviewed its own metrics code
+
+**What happened**: the review pipeline ran full mode (A+B) on WP-M2, the
+aggregation/dashboard code, and found 19 unique defects in its own author's
+work — a critical XSS in the public dashboard (untrusted sink comments →
+`innerHTML`), a hostile-record crash that contradicted the parser's own
+"never crash on one bad comment" contract, a version-index crash latent until
+a release window, and a workflow that discarded computed outputs on any
+best-effort failure. Verifier confirmed 8/8 (deflating the XSS to important
+because the sink is private today) then 2/2 in the docs round; 15/15 rechecks
+resolved across both rounds. First `pattern` finding in pipeline history
+(COR-10).
+
+**What it taught**:
+- **Adversarial code review earns its cost on the author's own diff.** None of
+  the four crash/XSS classes were visible to the person who wrote them; the
+  security lens verified the XSS chain by executing a crafted payload, not by
+  reasoning about it.
+- **Canonical fixtures from real production records** (COR-10, the accepted
+  pattern): `scripts/metrics/fixtures/comment1.md` is the actual first emitted
+  record (agentic-workflow-26), not a hand-authored guess — it pins the parser
+  to the real wire format. **Rule: every schema bump adds one real emitted
+  record of the new version to the fixtures before the sweeper changes.**
+- **"Best-effort" must be structural, not intentional.** Labeling a step
+  best-effort in prose did nothing; the fix was ordering (commit before the
+  optional steps) + `continue-on-error` — the machine enforces it, not the
+  comment.
+- **Loud-by-default beats silent-skip for safety configs.** The alert
+  rules parser silently dropped bad lines — the safety net could be disabled
+  by a whitespace edit; now it raises and a test loads the real file.
+
+**What changed**: this entry; the fixture-provenance rule recorded here;
+release 0.4.0 closing WP-M2 (#23).

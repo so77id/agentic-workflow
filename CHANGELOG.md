@@ -1,5 +1,24 @@
 # Changelog
 
+## [0.4.0] — 2026-08-10
+
+Closes WP-M2 (#23): weekly metrics aggregation, alerts, and day-1 dashboard.
+
+### Added
+- `scripts/metrics/` (stdlib): `aggregate.py` (sink sweep + aggregate),
+  `digest.py` (markdown digest), `alerts.py` (rules + best-effort emission),
+  `testutil.py`, and 40 unit tests seeded with the first real emitted record.
+- `.github/workflows/metrics-aggregate.yml`: weekly cron + manual dispatch —
+  test gate → sweep → digest → commit → best-effort alerts → best-effort
+  dashboard publish (real repo names, P27/P28).
+- `metrics/alerts.yaml`: versioned alert rules (precision floor, cost/run,
+  silent-consumer, version-behind, always-on unresolved-recheck).
+- `docs/metrics/`: runbook + seeded `aggregate.json` / `latest.md`.
+- Public dashboard companion repo `so77id/agentic-workflow-metrics` (Pages).
+- Design P28 (dashboard host + cross-repo PAT constraint); learnings L4
+  (pipeline reviewed its own metrics code; canonical-fixture-from-production
+  rule).
+
 ## [0.3.0] — 2026-08-07
 
 Closes WP-M1 (#22): pipeline metrics v1.
