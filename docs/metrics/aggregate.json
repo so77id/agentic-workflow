@@ -5,7 +5,7 @@
     "skills": 3,
     "templates": 1
   },
-  "generated_at": "2026-08-10T20:48:40Z",
+  "generated_at": "2026-08-10T21:54:24Z",
   "lenses": {
     "adr-hunter": {
       "acted": 3,
@@ -183,6 +183,9 @@
       "with_evidence": 2
     }
   },
+  "models": {
+    "claude-fable-5": 2
+  },
   "modes": {
     "docs-only": 1,
     "full": 1
@@ -247,8 +250,8 @@
   "verifier": {
     "agree": 18,
     "agreement": 1.0,
-    "confirmed": 18,
-    "deflated": 0,
+    "confirmed": 17,
+    "deflated": 1,
     "disputed": 0,
     "in": 18,
     "judged": 18,

@@ -158,6 +158,15 @@ class TestAggregate(unittest.TestCase):
     def test_series_carries_gh_login(self):  # issue #31
         self.assertEqual({s["gh_login"] for s in self.agg["series"]}, {"so77id"})
 
+    def test_models_map(self):  # issue #24 — symmetric with modes/plugin_versions
+        self.assertEqual(self.agg["models"], {"claude-fable-5": 2})
+
+    def test_models_unknown_fallback(self):  # issue #24
+        rec = {"schema": 1, "run_id": "x", "date": "2026-09-01",
+               "findings": [], "totals": {"tokens": 1}}  # no session_model
+        agg = aggregate([rec], generated_at="t")
+        self.assertEqual(agg["models"], {"unknown": 1})
+
     def test_users_unknown_fallback(self):  # issue #31
         rec = {"schema": 1, "run_id": "x", "date": "2026-09-01",
                "findings": [], "totals": {"tokens": 5}}  # no gh_login

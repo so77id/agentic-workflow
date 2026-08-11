@@ -68,7 +68,7 @@ def _lens_bucket(table, name):
 
 def aggregate(records, generated_at):
     totals = {"runs": len(records), "tokens": 0, "duration_ms": 0, "date_range": None}
-    repos, users, modes, versions, areas = {}, {}, {}, {}, {}
+    repos, users, modes, versions, models, areas = {}, {}, {}, {}, {}, {}
     lenses = {}
     verifier = {"in": 0, "confirmed": 0, "disputed": 0, "deflated": 0, "tokens": 0,
                 "agree": 0, "judged": 0}
@@ -101,6 +101,12 @@ def aggregate(records, generated_at):
         modes[rec.get("mode", "unknown")] = modes.get(rec.get("mode", "unknown"), 0) + 1
         v = rec.get("plugin_version", "unknown")
         versions[v] = versions.get(v, 0) + 1
+        # Distinct session models — symmetric with modes/plugin_versions so the
+        # interpret layer (metrics-report, dashboard) cites it instead of
+        # recomputing from series (#24 review, division-of-labor S3). A single
+        # model means model tiering (P7) is not yet assessable.
+        m = rec.get("session_model") or "unknown"
+        models[m] = models.get(m, 0) + 1
 
         series.append({
             # gh_login is consumed by the public dashboard (per-run labelling)
@@ -177,6 +183,7 @@ def aggregate(records, generated_at):
         "users": users,
         "modes": modes,
         "plugin_versions": versions,
+        "models": models,
         "lenses": lenses,
         "verifier": verifier,
         "areas": areas,

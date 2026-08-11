@@ -1,5 +1,23 @@
 # Changelog
 
+## [0.5.0] — 2026-08-10
+
+Closes WP-M3 (#24): metrics interpretation.
+
+### Added
+- `/metrics-report` skill: reads the committed aggregate + digest and writes a
+  dated judgment report (`docs/metrics/reports/`) — header verdict, lens ROI
+  (sample-floor gated), number-backed anomalies, tiering-readiness, and
+  candidate learnings in L-format. Proposes only; never writes `learnings.md`
+  (P4 advisor principle). Sample-size rule guards the P7 decision from
+  small-sample overfitting.
+- First real report (2026-08-10): 2 runs / 1 repo / 1 model → verdict "too
+  early", tiering not assessable. Added a distinct-session-models (`models`) map
+  to the aggregate so /metrics-report and the dashboard can show model diversity
+  (the companion-repo dashboard gained a matching "models" tile).
+- Runbook: interpretation section + optional monthly-routine scheduling.
+
+
 ## [0.4.1] — 2026-08-10
 
 ### Added
