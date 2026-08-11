@@ -1,50 +1,100 @@
 {
   "areas": {
-    "docs": 14,
-    "infra": 10,
-    "skills": 3,
+    "docs": 19,
+    "infra": 14,
+    "skills": 6,
     "templates": 1
   },
-  "generated_at": "2026-08-10T21:54:24Z",
+  "generated_at": "2026-08-11T02:03:43Z",
   "lenses": {
     "adr-hunter": {
-      "acted": 3,
-      "cross_lens_credits": 1,
+      "acted": 4,
+      "cross_lens_credits": 2,
       "deferred": 0,
       "deflated": 0,
       "dismissed": 0,
-      "duration_ms": 192610,
+      "duration_ms": 269407,
+      "evidence_rate": 1.0,
+      "findings": {
+        "critical": 0,
+        "important": 3,
+        "pattern": 0,
+        "suggestion": 1
+      },
+      "findings_reported": 4,
+      "precision": 1.0,
+      "recheck_resolution": 1.0,
+      "rechecks_resolved": 4,
+      "rechecks_total": 4,
+      "rounds": 3,
+      "tokens": 67324,
+      "tokens_per_accepted": 16831.0,
+      "tool_uses": 18,
+      "with_evidence": 4
+    },
+    "agent-readability": {
+      "acted": 11,
+      "cross_lens_credits": 3,
+      "deferred": 0,
+      "deflated": 0,
+      "dismissed": 0,
+      "duration_ms": 488431,
+      "evidence_rate": 1.0,
+      "findings": {
+        "critical": 1,
+        "important": 6,
+        "pattern": 0,
+        "suggestion": 8
+      },
+      "findings_reported": 11,
+      "precision": 1.0,
+      "recheck_resolution": 1.0,
+      "rechecks_resolved": 11,
+      "rechecks_total": 11,
+      "rounds": 3,
+      "tokens": 100665,
+      "tokens_per_accepted": 9151.4,
+      "tool_uses": 34,
+      "with_evidence": 11
+    },
+    "arch-simplicity": {
+      "acted": 5,
+      "cross_lens_credits": 2,
+      "deferred": 0,
+      "deflated": 0,
+      "dismissed": 0,
+      "duration_ms": 328376,
       "evidence_rate": 1.0,
       "findings": {
         "critical": 0,
         "important": 2,
         "pattern": 0,
-        "suggestion": 1
+        "suggestion": 8
       },
-      "findings_reported": 3,
+      "findings_reported": 5,
       "precision": 1.0,
       "recheck_resolution": 1.0,
-      "rechecks_resolved": 3,
-      "rechecks_total": 3,
+      "rechecks_resolved": 5,
+      "rechecks_total": 5,
       "rounds": 2,
-      "tokens": 44671,
-      "tokens_per_accepted": 14890.3,
-      "tool_uses": 14,
-      "with_evidence": 3
+      "tokens": 77769,
+      "tokens_per_accepted": 15553.8,
+      "tool_uses": 27,
+      "with_evidence": 5
     },
-    "agent-readability": {
+    "correctness-tests": {
       "acted": 8,
-      "cross_lens_credits": 2,
+      "cross_lens_credits": 0,
       "deferred": 0,
-      "deflated": 0,
+      "deflated": 1,
       "dismissed": 0,
-      "duration_ms": 352428,
+      "duration_ms": 527082,
       "evidence_rate": 1.0,
       "findings": {
         "critical": 1,
-        "important": 5,
-        "pattern": 0,
-        "suggestion": 6
+        "important": 6,
+        "pattern": 1,
+        "suggestion": 5
       },
       "findings_reported": 8,
       "precision": 1.0,
@@ -52,110 +102,60 @@
       "rechecks_resolved": 8,
       "rechecks_total": 8,
       "rounds": 2,
-      "tokens": 73769,
-      "tokens_per_accepted": 9221.1,
-      "tool_uses": 24,
+      "tokens": 93290,
+      "tokens_per_accepted": 11661.2,
+      "tool_uses": 38,
       "with_evidence": 8
     },
-    "arch-simplicity": {
-      "acted": 2,
-      "cross_lens_credits": 2,
-      "deferred": 0,
-      "deflated": 0,
-      "dismissed": 0,
-      "duration_ms": 133036,
-      "evidence_rate": 1.0,
-      "findings": {
-        "critical": 0,
-        "important": 2,
-        "pattern": 0,
-        "suggestion": 5
-      },
-      "findings_reported": 2,
-      "precision": 1.0,
-      "recheck_resolution": 1.0,
-      "rechecks_resolved": 2,
-      "rechecks_total": 2,
-      "rounds": 1,
-      "tokens": 39763,
-      "tokens_per_accepted": 19881.5,
-      "tool_uses": 14,
-      "with_evidence": 2
-    },
-    "correctness-tests": {
+    "docs-accuracy": {
       "acted": 5,
       "cross_lens_credits": 0,
       "deferred": 0,
       "deflated": 0,
       "dismissed": 0,
-      "duration_ms": 289304,
+      "duration_ms": 582531,
       "evidence_rate": 1.0,
       "findings": {
         "critical": 0,
-        "important": 5,
-        "pattern": 1,
-        "suggestion": 4
+        "important": 2,
+        "pattern": 0,
+        "suggestion": 7
       },
       "findings_reported": 5,
       "precision": 1.0,
       "recheck_resolution": 1.0,
       "rechecks_resolved": 5,
       "rechecks_total": 5,
-      "rounds": 1,
-      "tokens": 55169,
-      "tokens_per_accepted": 11033.8,
-      "tool_uses": 21,
+      "rounds": 3,
+      "tokens": 103801,
+      "tokens_per_accepted": 20760.2,
+      "tool_uses": 52,
       "with_evidence": 5
     },
-    "docs-accuracy": {
-      "acted": 4,
-      "cross_lens_credits": 0,
-      "deferred": 0,
-      "deflated": 0,
-      "dismissed": 0,
-      "duration_ms": 339848,
-      "evidence_rate": 1.0,
-      "findings": {
-        "critical": 0,
-        "important": 2,
-        "pattern": 0,
-        "suggestion": 5
-      },
-      "findings_reported": 4,
-      "precision": 1.0,
-      "recheck_resolution": 1.0,
-      "rechecks_resolved": 4,
-      "rechecks_total": 4,
-      "rounds": 2,
-      "tokens": 65245,
-      "tokens_per_accepted": 16311.2,
-      "tool_uses": 31,
-      "with_evidence": 4
-    },
     "docs-completeness": {
-      "acted": 3,
+      "acted": 4,
       "cross_lens_credits": 1,
       "deferred": 1,
       "deflated": 0,
       "dismissed": 0,
-      "duration_ms": 278225,
+      "duration_ms": 442025,
       "evidence_rate": 1.0,
       "findings": {
         "critical": 0,
-        "important": 3,
+        "important": 4,
         "pattern": 1,
-        "suggestion": 2
+        "suggestion": 3
       },
-      "findings_reported": 4,
-      "precision": 0.75,
+      "findings_reported": 5,
+      "precision": 0.8,
       "recheck_resolution": 1.0,
-      "rechecks_resolved": 3,
-      "rechecks_total": 3,
-      "rounds": 2,
-      "tokens": 53868,
-      "tokens_per_accepted": 17956.0,
-      "tool_uses": 21,
-      "with_evidence": 4
+      "rechecks_resolved": 4,
+      "rechecks_total": 4,
+      "rounds": 3,
+      "tokens": 84700,
+      "tokens_per_accepted": 21175.0,
+      "tool_uses": 34,
+      "with_evidence": 5
     },
     "security": {
       "acted": 2,
@@ -163,7 +163,7 @@
       "deferred": 0,
       "deflated": 1,
       "dismissed": 0,
-      "duration_ms": 155751,
+      "duration_ms": 191740,
       "evidence_rate": 1.0,
       "findings": {
         "critical": 1,
@@ -176,30 +176,31 @@
       "recheck_resolution": 1.0,
       "rechecks_resolved": 2,
       "rechecks_total": 2,
-      "rounds": 1,
-      "tokens": 29637,
-      "tokens_per_accepted": 14818.5,
-      "tool_uses": 10,
+      "rounds": 2,
+      "tokens": 43465,
+      "tokens_per_accepted": 21732.5,
+      "tool_uses": 14,
       "with_evidence": 2
     }
   },
   "models": {
-    "claude-fable-5": 2
+    "claude-fable-5": 3
   },
   "modes": {
     "docs-only": 1,
-    "full": 1
+    "full": 2
   },
   "plugin_versions": {
     "0.3.0": 1,
-    "0.4.0": 1
+    "0.4.0": 1,
+    "0.5.0": 1
   },
   "repos": {
     "so77id/agentic-workflow": {
       "last_date": "2026-08-10",
-      "last_plugin_version": "0.4.0",
-      "runs": 2,
-      "tokens": 865776
+      "last_plugin_version": "0.5.0",
+      "runs": 3,
+      "tokens": 1677776
     }
   },
   "schema": 1,
@@ -227,6 +228,18 @@
       "run_id": "agentic-workflow-28-2026-08-10",
       "session_model": "claude-fable-5",
       "tokens": 659000
+    },
+    {
+      "date": "2026-08-10",
+      "findings_unique": 12,
+      "gh_login": "so77id",
+      "mode": "full",
+      "plugin_version": "0.5.0",
+      "pr": 34,
+      "repo": "so77id/agentic-workflow",
+      "run_id": "agentic-workflow-34-2026-08-10",
+      "session_model": "claude-fable-5",
+      "tokens": 812000
     }
   ],
   "skipped_comments": 0,
@@ -235,26 +248,26 @@
       "2026-08-07",
       "2026-08-10"
     ],
-    "duration_ms": 2819973,
-    "runs": 2,
-    "tokens": 865776
+    "duration_ms": 4919973,
+    "runs": 3,
+    "tokens": 1677776
   },
   "users": {
     "so77id": {
-      "findings": 28,
+      "findings": 40,
       "last_date": "2026-08-10",
-      "runs": 2,
-      "tokens": 865776
+      "runs": 3,
+      "tokens": 1677776
     }
   },
   "verifier": {
-    "agree": 18,
+    "agree": 22,
     "agreement": 1.0,
-    "confirmed": 17,
-    "deflated": 1,
+    "confirmed": 20,
+    "deflated": 2,
     "disputed": 0,
-    "in": 18,
-    "judged": 18,
-    "tokens": 77975
+    "in": 22,
+    "judged": 22,
+    "tokens": 112359
   }
 }

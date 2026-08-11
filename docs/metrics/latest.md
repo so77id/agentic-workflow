@@ -1,35 +1,35 @@
 # Pipeline Metrics — digest
 
-Generated `2026-08-10T21:54:24Z` · **2 runs** (2026-08-07 → 2026-08-10) · 865,776 tokens total
+Generated `2026-08-11T02:03:43Z` · **3 runs** (2026-08-07 → 2026-08-10) · 1,677,776 tokens total
 
 ## Lenses
 
 | lens | rounds | tokens | reported | acted | precision | evidence | deflated | cross-lens | rechecks | tokens/accepted |
 |---|---|---|---|---|---|---|---|---|---|---|
-| adr-hunter | 2 | 44,671 | 3 | 3 | 100% | 100% | 0 | 1 | 3/3 | 14,890 |
-| agent-readability | 2 | 73,769 | 8 | 8 | 100% | 100% | 0 | 2 | 8/8 | 9,221 |
-| arch-simplicity | 1 | 39,763 | 2 | 2 | 100% | 100% | 0 | 2 | 2/2 | 19,881 |
-| correctness-tests | 1 | 55,169 | 5 | 5 | 100% | 100% | 0 | 0 | 5/5 | 11,033 |
-| docs-accuracy | 2 | 65,245 | 4 | 4 | 100% | 100% | 0 | 0 | 4/4 | 16,311 |
-| docs-completeness | 2 | 53,868 | 4 | 3 | 75% | 100% | 0 | 1 | 3/3 | 17,956 |
-| security | 1 | 29,637 | 2 | 2 | 100% | 100% | 1 | 0 | 2/2 | 14,818 |
+| adr-hunter | 3 | 67,324 | 4 | 4 | 100% | 100% | 0 | 2 | 4/4 | 16,831 |
+| agent-readability | 3 | 100,665 | 11 | 11 | 100% | 100% | 0 | 3 | 11/11 | 9,151 |
+| arch-simplicity | 2 | 77,769 | 5 | 5 | 100% | 100% | 0 | 2 | 5/5 | 15,553 |
+| correctness-tests | 2 | 93,290 | 8 | 8 | 100% | 100% | 1 | 0 | 8/8 | 11,661 |
+| docs-accuracy | 3 | 103,801 | 5 | 5 | 100% | 100% | 0 | 0 | 5/5 | 20,760 |
+| docs-completeness | 3 | 84,700 | 5 | 4 | 80% | 100% | 0 | 1 | 4/4 | 21,175 |
+| security | 2 | 43,465 | 2 | 2 | 100% | 100% | 1 | 0 | 2/2 | 21,732 |
 
-**Verifier**: 18 in · 17 confirmed · 0 disputed · 1 deflated · 77,975 tokens · agreement 100%
+**Verifier**: 22 in · 20 confirmed · 0 disputed · 2 deflated · 112,359 tokens · agreement 100%
 
 ## Repos
 
 | repo | runs | tokens | last run | plugin |
 |---|---|---|---|---|
-| so77id/agentic-workflow | 2 | 865,776 | 2026-08-10 | 0.4.0 |
+| so77id/agentic-workflow | 3 | 1,677,776 | 2026-08-10 | 0.5.0 |
 
 ## Contributors
 
 | user | runs | tokens | findings | last run |
 |---|---|---|---|---|
-| so77id | 2 | 865,776 | 28 | 2026-08-10 |
+| so77id | 3 | 1,677,776 | 40 | 2026-08-10 |
 
-**Modes**: docs-only: 1 · full: 1
-**Findings by area**: docs: 14 · infra: 10 · skills: 3 · templates: 1
+**Modes**: docs-only: 1 · full: 2
+**Findings by area**: docs: 19 · infra: 14 · skills: 6 · templates: 1
 
 ## Recent runs
 
@@ -37,3 +37,4 @@ Generated `2026-08-10T21:54:24Z` · **2 runs** (2026-08-07 → 2026-08-10) · 86
 |---|---|---|---|---|
 | agentic-workflow-26-2026-08-07 | 2026-08-07 | docs-only | 206,776 | 16 |
 | agentic-workflow-28-2026-08-10 | 2026-08-10 | full | 659,000 | 12 |
+| agentic-workflow-34-2026-08-10 | 2026-08-10 | full | 812,000 | 12 |
