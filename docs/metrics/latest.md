@@ -1,6 +1,6 @@
 # Pipeline Metrics — digest
 
-Generated `2026-08-11T02:03:43Z` · **3 runs** (2026-08-07 → 2026-08-10) · 1,677,776 tokens total
+Generated `2026-08-11T04:22:08Z` · **3 runs** (2026-08-07 → 2026-08-10) · 1,677,776 tokens total
 
 ## Lenses
 

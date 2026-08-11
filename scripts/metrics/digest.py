@@ -94,6 +94,16 @@ def render_digest(agg):
         lines.append(f"| {_cell(s['run_id'])} | {_cell(s['date'])} | {_cell(s['mode'])} "
                      f"| {_n(s['tokens'])} | {s['findings_unique']} |")
     lines.append("")
+    warnings = agg.get("warnings") or []
+    if warnings:
+        lines.append("## Data-quality warnings")
+        lines.append("")
+        lines.append("| run | kind | round | findings |")
+        lines.append("|---|---|---|---|")
+        for w in warnings:
+            lines.append(f"| {_cell(w['run_id'])} | {_cell(w['kind'])} "
+                         f"| {_cell(w['round_counts'])} | {_cell(w['finding_counts'])} |")
+        lines.append("")
     if agg.get("skipped_comments"):
         lines.append(f"⚠️ {agg['skipped_comments']} sink comment(s) skipped as unparseable.")
         lines.append("")
