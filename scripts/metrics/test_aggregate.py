@@ -181,5 +181,60 @@ class TestAggregate(unittest.TestCase):
             self.assertEqual(list(agg["users"]), ["unknown"], f"blank={blank!r}")
 
 
+class TestVerifierReconciliation(unittest.TestCase):  # issue #33
+    def _rec(self, run_id, round_v, findings):
+        return {"schema": 1, "run_id": run_id, "date": "2026-09-01",
+                "rounds": [{"round": "A", "verifier": round_v, "lenses": []}],
+                "findings": findings, "totals": {"tokens": 1}}
+
+    def test_fixtures_are_consistent(self):
+        agg = aggregate(*_fixture_records())
+        self.assertEqual(agg["warnings"], [])
+
+    def test_consistent_record_no_warning(self):
+        rec = self._rec("ok", {"in": 2, "confirmed": 1, "disputed": 0, "deflated": 1},
+                        [{"id": "A", "severity": "critical", "verifier_verdict": "confirmed"},
+                         {"id": "B", "severity": "important", "verifier_verdict": "deflated"}])
+        self.assertEqual(aggregate([rec], generated_at="t")["warnings"], [])
+
+    def test_round_vs_finding_mismatch_flagged(self):
+        # the run-28 class: round says 0 deflated, but a finding is deflated
+        rec = self._rec("bad", {"in": 2, "confirmed": 2, "disputed": 0, "deflated": 0},
+                        [{"id": "A", "severity": "critical", "verifier_verdict": "confirmed"},
+                         {"id": "B", "severity": "important", "verifier_verdict": "deflated"}])
+        w = aggregate([rec], generated_at="t")["warnings"]
+        self.assertEqual(len(w), 1)
+        self.assertEqual(w[0]["run_id"], "bad")
+        self.assertEqual(w[0]["kind"], "verifier-count-mismatch")
+        self.assertEqual(w[0]["round_counts"]["deflated"], 0)
+        self.assertEqual(w[0]["finding_counts"]["deflated"], 1)
+
+    def test_suggestions_and_patterns_excluded(self):
+        # suggestion/pattern findings have no verifier_verdict (P12) — must not
+        # count toward the finding tally, so this record reconciles.
+        rec = self._rec("mix", {"in": 1, "confirmed": 1, "disputed": 0, "deflated": 0},
+                        [{"id": "A", "severity": "important", "verifier_verdict": "confirmed"},
+                         {"id": "S", "severity": "suggestion"},
+                         {"id": "P", "severity": "pattern"}])
+        self.assertEqual(aggregate([rec], generated_at="t")["warnings"], [])
+
+    def test_missing_verifier_block_still_flags_findings(self):
+        # a record with a verdict'd finding but no round verifier block
+        rec = {"schema": 1, "run_id": "novblk", "date": "2026-09-01",
+               "rounds": [{"round": "A", "lenses": []}],
+               "findings": [{"id": "A", "severity": "critical", "verifier_verdict": "confirmed"}],
+               "totals": {"tokens": 1}}
+        w = aggregate([rec], generated_at="t")["warnings"]
+        self.assertEqual(len(w), 1)
+        self.assertEqual(w[0]["finding_counts"]["confirmed"], 1)
+        self.assertEqual(w[0]["round_counts"]["confirmed"], 0)
+
+
+def _fixture_records():
+    from aggregate import parse_marker_comments
+    records, _ = parse_marker_comments(load_fixture_bodies())
+    return records, "2026-08-15T00:00:00Z"
+
+
 if __name__ == "__main__":
     unittest.main()
