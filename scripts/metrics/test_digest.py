@@ -29,13 +29,15 @@ class TestDigestEdge(unittest.TestCase):
 
     def test_warnings_section_renders_mismatch(self):  # issue #33
         rec = {"schema": 1, "run_id": "bad|x", "date": "d", "totals": {"tokens": 1},
-               "rounds": [{"round": "A", "verifier": {"confirmed": 2, "deflated": 0}, "lenses": []}],
-               "findings": [{"id": "A", "severity": "critical", "verifier_verdict": "confirmed"},
-                            {"id": "B", "severity": "important", "verifier_verdict": "deflated"}]}
+               "rounds": [{"round": "A", "verifier": {"in": 2, "confirmed": 2, "deflated": 0}, "lenses": []}],
+               "findings": [{"id": "A", "severity": "critical", "round": "A", "verifier_verdict": "confirmed"},
+                            {"id": "B", "severity": "important", "round": "A", "verifier_verdict": "deflated"}]}
         md = render_digest(aggregate([rec], generated_at="t"))
         self.assertIn("Data-quality warnings", md)
         self.assertIn("verifier-count-mismatch", md)
-        self.assertIn(r"bad\|x", md)  # run_id escaped in the cell
+        self.assertIn(r"bad\|x", md)          # run_id escaped in the cell
+        self.assertIn("deflated 0", md)       # compact scalar counts, not a dict repr
+        self.assertNotIn("{'confirmed'", md)  # no raw Python dict leaked
 
 
 class TestDigest(unittest.TestCase):

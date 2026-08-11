@@ -9,6 +9,16 @@ import json
 import sys
 
 
+def _counts(d):
+    """Compact scalar rendering of a verdict-count dict for a table cell —
+    'confirmed N, disputed N, deflated N' (+ 'in N' when present)."""
+    s = (f"confirmed {d.get('confirmed', 0)}, disputed {d.get('disputed', 0)}, "
+         f"deflated {d.get('deflated', 0)}")
+    if "in" in d:
+        s += f", in {d['in']}"
+    return s
+
+
 def _cell(x):
     """Escape a value for a markdown table cell — untrusted strings (lens/repo/
     run_id/area) may contain `|` or newlines that would break table structure
@@ -98,11 +108,11 @@ def render_digest(agg):
     if warnings:
         lines.append("## Data-quality warnings")
         lines.append("")
-        lines.append("| run | kind | round | findings |")
-        lines.append("|---|---|---|---|")
+        lines.append("| run | round | kind | verifier | findings |")
+        lines.append("|---|---|---|---|---|")
         for w in warnings:
-            lines.append(f"| {_cell(w['run_id'])} | {_cell(w['kind'])} "
-                         f"| {_cell(w['round_counts'])} | {_cell(w['finding_counts'])} |")
+            lines.append(f"| {_cell(w['run_id'])} | {_cell(w.get('round'))} | {_cell(w['kind'])} "
+                         f"| {_cell(_counts(w['round_counts']))} | {_cell(_counts(w['finding_counts']))} |")
         lines.append("")
     if agg.get("skipped_comments"):
         lines.append(f"⚠️ {agg['skipped_comments']} sink comment(s) skipped as unparseable.")

@@ -182,9 +182,11 @@ class TestAggregate(unittest.TestCase):
 
 
 class TestVerifierReconciliation(unittest.TestCase):  # issue #33
-    def _rec(self, run_id, round_v, findings):
+    def _rec(self, run_id, round_v, findings, rl="A"):
+        for f in findings:
+            f.setdefault("round", rl)  # findings carry their round (schema)
         return {"schema": 1, "run_id": run_id, "date": "2026-09-01",
-                "rounds": [{"round": "A", "verifier": round_v, "lenses": []}],
+                "rounds": [{"round": rl, "verifier": round_v, "lenses": []}],
                 "findings": findings, "totals": {"tokens": 1}}
 
     def test_fixtures_are_consistent(self):
@@ -222,12 +224,47 @@ class TestVerifierReconciliation(unittest.TestCase):  # issue #33
         # a record with a verdict'd finding but no round verifier block
         rec = {"schema": 1, "run_id": "novblk", "date": "2026-09-01",
                "rounds": [{"round": "A", "lenses": []}],
-               "findings": [{"id": "A", "severity": "critical", "verifier_verdict": "confirmed"}],
+               "findings": [{"id": "A", "severity": "critical", "round": "A",
+                             "verifier_verdict": "confirmed"}],
                "totals": {"tokens": 1}}
         w = aggregate([rec], generated_at="t")["warnings"]
         self.assertEqual(len(w), 1)
         self.assertEqual(w[0]["finding_counts"]["confirmed"], 1)
         self.assertEqual(w[0]["round_counts"]["confirmed"], 0)
+
+    def test_missing_verdict_flagged_via_in(self):  # COR-2
+        # in=2 but only one finding carries a verdict — the triple still balances,
+        # so only the `in` check catches the silently-dropped verdict.
+        rec = self._rec("drop", {"in": 2, "confirmed": 1, "disputed": 0, "deflated": 0},
+                        [{"id": "A", "severity": "critical", "verifier_verdict": "confirmed"},
+                         {"id": "B", "severity": "critical"}])  # no verifier_verdict
+        w = aggregate([rec], generated_at="t")["warnings"]
+        self.assertEqual(len(w), 1)
+        self.assertEqual(w[0]["round_counts"]["in"], 2)
+        self.assertEqual(sum(w[0]["finding_counts"].values()), 1)
+
+    def test_disputed_axis(self):  # COR-3
+        ok = self._rec("d-ok", {"in": 1, "confirmed": 0, "disputed": 1, "deflated": 0},
+                       [{"id": "A", "severity": "important", "verifier_verdict": "disputed"}])
+        self.assertEqual(aggregate([ok], generated_at="t")["warnings"], [])
+        bad = self._rec("d-bad", {"in": 1, "confirmed": 1, "disputed": 0, "deflated": 0},
+                        [{"id": "A", "severity": "important", "verifier_verdict": "disputed"}])
+        w = aggregate([bad], generated_at="t")["warnings"]
+        self.assertEqual(len(w), 1)
+        self.assertEqual(w[0]["finding_counts"]["disputed"], 1)
+
+    def test_cross_round_mismatch_not_masked(self):  # COR-1
+        # a deflated finding in A offset by a deflated verdict in B: whole-record
+        # summing would cancel; per-round must flag BOTH rounds.
+        rec = {"schema": 1, "run_id": "xround", "date": "2026-09-01", "totals": {"tokens": 1},
+               "rounds": [
+                   {"round": "A", "verifier": {"in": 1, "confirmed": 1, "disputed": 0, "deflated": 0}, "lenses": []},
+                   {"round": "B", "verifier": {"in": 1, "confirmed": 0, "disputed": 0, "deflated": 1}, "lenses": []}],
+               "findings": [
+                   {"id": "A1", "severity": "critical", "round": "A", "verifier_verdict": "deflated"},
+                   {"id": "B1", "severity": "critical", "round": "B", "verifier_verdict": "confirmed"}]}
+        w = aggregate([rec], generated_at="t")["warnings"]
+        self.assertEqual({x["round"] for x in w}, {"A", "B"})  # both rounds flagged
 
 
 def _fixture_records():
