@@ -56,7 +56,7 @@ relevant section.
       live as Overrides in DocumentBuddy's bindings.)
 - [ ] **Metrics series — in flight** (#22 ✓ → #23 ✓ aggregation/alerts/dashboard
       → #24 ✓ interpretation (`/metrics-report`) ∥ #25 shadow mode; follow-ups
-      #30 authenticated-author attribution, #33 record self-consistency check):
+      #30 authenticated-author attribution, #33 ✓ record self-consistency check):
       every pipeline run emits a schema-v1 record (P25–P29); weekly Action +
       public dashboard live; the series exists to resolve P7 with data.
 - [ ] **Model tiering** (design P7): lenses on a mid-tier model, verifier on the

@@ -120,3 +120,32 @@ resolved across both rounds. First `pattern` finding in pipeline history
 
 **What changed**: this entry; the fixture-provenance rule recorded here;
 release 0.4.0 closing WP-M2 (#23).
+
+## L5 — 2026-08-11 · WP-M3/M4 followups — the reviewer reviewed the consistency-checker
+
+**What happened**: two small metrics WPs, both reviewed full-mode, showed the
+pattern sharpen. In WP-M3 (#24) the review found factual errors in the FIRST
+`/metrics-report` output itself — a missed cost alert and a self-inconsistent
+historical sink record (fixed by hand, then #33 filed to prevent the class).
+Then in #33 — the self-consistency check built to catch inconsistency — the
+correctness lens found the check had its own blind spots: it summed verifier
+counts across the WHOLE record (offsetting per-round mismatches cancelled) and
+never reconciled the `in` count (a finding that silently lost its verdict
+passed). Both were demonstrated by executed probes, not argued.
+
+**What it taught**:
+- **A checker needs the same adversarial review as the code it checks.** "It's
+  just a validation function" is exactly when a blind spot ships — the check
+  that guards correctness was itself incorrect until reviewed on its own diff.
+- **Interpretation must cite, never eyeball.** The M3 report's cost-line error
+  came from estimating instead of running `alerts.py`; the deterministic layer
+  had the right answer the whole time. The sample-size rule and "cite a field
+  or stay silent" rule in `/metrics-report` exist for exactly this.
+- **A fix that adds a dependency must document its new invariant.** #33's
+  per-round reconciliation made "every finding carries a matching `round`" a
+  load-bearing emitter contract; the docs panel caught that it lived only in
+  code and got it into `metrics-schema.md`.
+
+**What changed**: this entry; per-round reconciliation + `in`-sum check
+(aggregate.py); the `round` findings-field contract in metrics-schema.md; the
+`/metrics-report` skill surfaces `warnings`; release 0.5.1 closing #33.

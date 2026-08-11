@@ -9,6 +9,9 @@
   `warnings` field; the digest renders a "Data-quality warnings" section when
   non-empty. Catches the run-28 class of silent inconsistency fixed by hand in
   #24. Best-effort — surfaces, never crashes the sweep.
+- `docs/learnings.md` L5: a checker needs the same adversarial review as the
+  code it checks (the self-consistency check had its own blind spots, caught
+  reviewing its own diff).
 
 
 ## [0.5.0] — 2026-08-10

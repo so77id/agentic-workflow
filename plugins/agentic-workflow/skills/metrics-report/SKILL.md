@@ -18,7 +18,9 @@ sweeps no sink; it reads only committed artifacts.
   argument). Fields: `totals`, `repos`, `users`, `modes`, `plugin_versions`,
   `models` (`{session_model: count}`), `lenses` (per-lens precision /
   evidence_rate / deflated / tokens_per_accepted / recheck_resolution),
-  `verifier` (agreement), `areas`, `series`. These aggregate-output fields are
+  `verifier` (agreement), `areas`, `series`, `warnings` (per-round
+  verifier-count reconciliation failures, #33 — records whose numbers may be
+  unreliable). These aggregate-output fields are
   produced by `scripts/metrics/aggregate.py`; the per-run RECORD schema they are
   derived from (and metric-family meanings) is
   `${CLAUDE_PLUGIN_ROOT}/docs/metrics-schema.md`.
@@ -69,7 +71,10 @@ aggregate's `generated_at`; never fabricate a date). Sections:
 4. **Anomalies** — only claims backed by cited numbers: a lens whose precision
    dropped vs the baseline, cost drift, verifier agreement moving, unresolved
    rechecks, sink-failure or version-behind signals from the aggregate/alerts.
-   No number → not an anomaly.
+   No number → not an anomaly. **Any non-empty `warnings` entry MUST be
+   surfaced**: a `verifier-count-mismatch` means that run/round's verifier
+   metrics are internally inconsistent — flag it and caveat (or discount) any
+   verifier-agreement claim for the affected run until it is reconciled.
 5. **Candidate learnings** — zero or more entries in the EXACT `docs/learnings.md`
    L-format (`## L<n> — <date> · <title>` + What happened / What it taught /
    What changed), each citing the metric evidence that motivates it, ready to
