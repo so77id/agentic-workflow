@@ -56,6 +56,48 @@ def _int(x):
         return 0
 
 
+def reconcile_verifier_counts(records):
+    """Flag records whose PER-ROUND verifier tallies don't match their
+    per-finding verdicts (issue #33). Reconciliation is per round (findings and
+    verifier blocks both carry a `round`): whole-record summing would let a
+    mismatch in one round cancel against another (#33 review COR-1). For each
+    round: (a) the verifier triple {confirmed,disputed,deflated} must equal that
+    round's finding-verdict tally, and (b) `in` (findings sent to the verifier)
+    must equal that triple's sum, else a verdict-eligible finding silently lost
+    its verdict (COR-2). Only critical/important findings carry a verdict
+    (suggestions/patterns skip the verifier, P12). Never raises — surfaces, not
+    fatal.
+    """
+    verdicts = ("confirmed", "disputed", "deflated")
+    warnings = []
+    for rec in records:
+        finding_by_round = {}
+        for f in rec.get("findings", []):
+            fv = f.get("verifier_verdict")
+            if fv in verdicts:
+                rl = f.get("round")
+                finding_by_round.setdefault(rl, {v: 0 for v in verdicts})[fv] += 1
+        verifier_by_round = {}
+        for rnd in rec.get("rounds", []):
+            vr = rnd.get("verifier", {})
+            b = {v: _int(vr.get(v)) for v in verdicts}
+            b["in"] = _int(vr.get("in"))
+            verifier_by_round[rnd.get("round")] = b
+        for rl in set(finding_by_round) | set(verifier_by_round):
+            rc = verifier_by_round.get(rl, {v: 0 for v in verdicts} | {"in": 0})
+            fc = finding_by_round.get(rl, {v: 0 for v in verdicts})
+            triple = {v: rc[v] for v in verdicts}
+            if triple != fc or rc["in"] != sum(triple.values()):
+                warnings.append({
+                    "run_id": rec.get("run_id", "unknown"),
+                    "round": rl,
+                    "kind": "verifier-count-mismatch",
+                    "round_counts": {**triple, "in": rc["in"]},
+                    "finding_counts": fc,
+                })
+    return warnings
+
+
 def _lens_bucket(table, name):
     return table.setdefault(name, {
         "rounds": 0, "tokens": 0, "tool_uses": 0, "duration_ms": 0,
@@ -188,6 +230,7 @@ def aggregate(records, generated_at):
         "verifier": verifier,
         "areas": areas,
         "series": series,
+        "warnings": reconcile_verifier_counts(records),
     }
 
 

@@ -95,6 +95,12 @@ Top-level object, versioned by `schema`:
   exact billing figure.
 - `findings[]`: one row per UNIQUE (post-dedup) finding, plus one row per
   merged-away duplicate ONLY as `cross_lens` credit on the surviving row.
+  - `round`: the pipeline round this finding belongs to — matches one of
+    `rounds[].round` (`A`/`B`). REQUIRED on every finding. Per round, the
+    verifier triple `{confirmed, disputed, deflated}` must equal that round's
+    verdict-bearing finding tally and `verifier.in` must equal their sum;
+    violations surface as aggregate `warnings` (`kind: verifier-count-mismatch`,
+    #33) — non-fatal.
   - `dedup_group`: id of the dedup group the row survived from (equals `id`
     when the finding had no duplicates).
   - `area`: derived mechanically from `file` via the consumer bindings

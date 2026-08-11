@@ -82,6 +82,12 @@ the dated report and posts a linking comment — still nothing to `learnings.md`
 
 - **`skipped_comments` > 0 in the aggregate** — someone posted an unparseable
   marker comment; find it in the monthly issue and fix/delete it.
+- **"Data-quality warnings" section in `latest.md` (verifier-count-mismatch)** —
+  a run's per-round verifier tallies disagree with its per-finding verdicts, or
+  `verifier.in` ≠ the verdict sum (the run-28 class fixed by hand in #24, or a
+  finding missing/mismatching its `round`). Best-effort and non-fatal (never
+  crashes the sweep). Find that run's marker comment in the monthly sink issue
+  and reconcile the counts in the emitter's record.
 - **Dashboard stale** — check the publish step log; usually the missing/expired
   `METRICS_DASHBOARD_TOKEN`.
 - **Force a refresh now** — Actions → metrics-aggregate → Run workflow.

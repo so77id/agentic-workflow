@@ -1,5 +1,19 @@
 # Changelog
 
+## [0.5.1] — 2026-08-11
+
+### Added
+- Record self-consistency check (#33): `aggregate.py` reconciles each record's
+  round-level verifier counts against its per-finding `verifier_verdict` tally
+  (suggestions/patterns excluded) and lists mismatches in a new aggregate
+  `warnings` field; the digest renders a "Data-quality warnings" section when
+  non-empty. Catches the run-28 class of silent inconsistency fixed by hand in
+  #24. Best-effort — surfaces, never crashes the sweep.
+- `docs/learnings.md` L5: a checker needs the same adversarial review as the
+  code it checks (the self-consistency check had its own blind spots, caught
+  reviewing its own diff).
+
+
 ## [0.5.0] — 2026-08-10
 
 Closes WP-M3 (#24): metrics interpretation.

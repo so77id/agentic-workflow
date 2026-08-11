@@ -22,6 +22,23 @@ class TestDigestEdge(unittest.TestCase):
         self.assertNotIn("a|b\nc", md)     # raw newline never in a cell
         self.assertEqual(_cell("x|y\nz"), r"x\|y z")
 
+    def test_no_warnings_section_when_clean(self):  # issue #33
+        rec = {"schema": 1, "run_id": "ok", "date": "d", "totals": {"tokens": 1},
+               "rounds": [{"round": "A", "verifier": {}, "lenses": []}], "findings": []}
+        self.assertNotIn("Data-quality warnings", render_digest(aggregate([rec], generated_at="t")))
+
+    def test_warnings_section_renders_mismatch(self):  # issue #33
+        rec = {"schema": 1, "run_id": "bad|x", "date": "d", "totals": {"tokens": 1},
+               "rounds": [{"round": "A", "verifier": {"in": 2, "confirmed": 2, "deflated": 0}, "lenses": []}],
+               "findings": [{"id": "A", "severity": "critical", "round": "A", "verifier_verdict": "confirmed"},
+                            {"id": "B", "severity": "important", "round": "A", "verifier_verdict": "deflated"}]}
+        md = render_digest(aggregate([rec], generated_at="t"))
+        self.assertIn("Data-quality warnings", md)
+        self.assertIn("verifier-count-mismatch", md)
+        self.assertIn(r"bad\|x", md)          # run_id escaped in the cell
+        self.assertIn("deflated 0", md)       # compact scalar counts, not a dict repr
+        self.assertNotIn("{'confirmed'", md)  # no raw Python dict leaked
+
 
 class TestDigest(unittest.TestCase):
     @classmethod

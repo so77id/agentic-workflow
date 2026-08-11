@@ -5,7 +5,7 @@
     "skills": 6,
     "templates": 1
   },
-  "generated_at": "2026-08-11T02:03:43Z",
+  "generated_at": "2026-08-11T04:38:44Z",
   "lenses": {
     "adr-hunter": {
       "acted": 4,
@@ -269,5 +269,6 @@
     "in": 22,
     "judged": 22,
     "tokens": 112359
-  }
+  },
+  "warnings": []
 }
