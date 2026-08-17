@@ -17,7 +17,8 @@ legacy `.claude/workflow-bindings.md` (STOP + suggest the init-workflow skill
 if neither exists). Take: owner/repo, project number/ID, status field + Backlog
 option ID,
 Ideas category ID, area label set. Global rules (issue body structure, title
-format, label taxonomy): `${CLAUDE_PLUGIN_ROOT}/docs/defaults.md`.
+format, label taxonomy): `${KIMI_SKILL_DIR}/../docs/defaults.md` (Kimi) /
+`${CLAUDE_PLUGIN_ROOT}/docs/defaults.md` (Claude Code).
 
 ## Step 1 — Determine source
 

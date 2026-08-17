@@ -10,8 +10,11 @@ Configure the current repo as an `agentic-workflow` consumer: gather every
 binding, create what's missing, and write `.claude/workflow-bindings.md` from
 the plugin template. Conversational — propose everything, the human confirms.
 
-Template: `${CLAUDE_PLUGIN_ROOT}/templates/workflow-bindings.template.md`
-Globals reference: `${CLAUDE_PLUGIN_ROOT}/docs/defaults.md`
+Template: `${KIMI_SKILL_DIR}/../templates/workflow-bindings.template.md`
+(Kimi) / `${CLAUDE_PLUGIN_ROOT}/templates/workflow-bindings.template.md`
+(Claude Code)
+Globals reference: `${KIMI_SKILL_DIR}/../docs/defaults.md` (Kimi) /
+`${CLAUDE_PLUGIN_ROOT}/docs/defaults.md` (Claude Code)
 
 ## Step 0 — Preconditions
 
