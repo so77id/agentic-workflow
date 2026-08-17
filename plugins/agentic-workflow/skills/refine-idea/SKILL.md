@@ -15,10 +15,8 @@ WP** (see defaults.md "Issue body structure").
 Read the bindings file — `.agents/workflow-bindings.md`, falling back to
 legacy `.claude/workflow-bindings.md` (STOP + suggest the init-workflow skill
 if neither exists). Take: owner/repo, project number/ID, status field + Backlog
-option ID,
-Ideas category ID, area label set. Global rules (issue body structure, title
-format, label taxonomy): `${KIMI_SKILL_DIR}/../docs/defaults.md` (Kimi) /
-`${CLAUDE_PLUGIN_ROOT}/docs/defaults.md` (Claude Code).
+option ID, Ideas category ID, area label set. Global rules (issue body
+structure, title format, label taxonomy): `<plugin-root>/docs/defaults.md`.
 
 ## Step 1 — Determine source
 

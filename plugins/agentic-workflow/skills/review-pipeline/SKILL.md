@@ -99,11 +99,8 @@ Collect mechanically as the pipeline advances; never spawn an agent for this:
   (best-effort; `unknown` valid). NEVER copy claim or evidence text into the
   record — privacy invariant.
 
-At Closing, assemble ONE record per
-`${KIMI_SKILL_DIR}/../docs/metrics-schema.md` (Kimi) /
-`${CLAUDE_PLUGIN_ROOT}/docs/metrics-schema.md` (Claude Code) (schema v1) and
-validate it
-parses as JSON before emission.
+At Closing, assemble ONE record per `<plugin-root>/docs/metrics-schema.md`
+(schema v1) and validate it parses as JSON before emission.
 
 ## Closing
 
@@ -114,8 +111,7 @@ parses as JSON before emission.
    commits produced, patterns recorded. In integrated mode this feeds the PR
    body ("Reviews run" section).
 3. **Metrics emission** (when enabled): per the sink contract in
-   `${KIMI_SKILL_DIR}/../docs/metrics-schema.md` (Kimi) /
-   `${CLAUDE_PLUGIN_ROOT}/docs/metrics-schema.md` (Claude Code) —
+   `<plugin-root>/docs/metrics-schema.md` —
    - **Integrated mode: emit NOTHING here.** Hand the assembled record to
      develop-task, the SOLE emitter of ALL sinks — it completes `pr` +
      `run_id` and posts right after `gh pr create` (local first, central

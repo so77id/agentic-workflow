@@ -5,6 +5,19 @@ These rules are owned by the plugin and are identical in every consumer repo
 file (`workflow-bindings.md`). Skills cite this document instead of repeating
 these rules per repo.
 
+## Plugin-root paths
+
+Skills reference shared plugin files (docs, templates) by a `<plugin-root>`
+placeholder — resolve it for the active tool:
+
+- Claude Code: `${CLAUDE_PLUGIN_ROOT}`
+- Kimi Code CLI: `${KIMI_SKILL_DIR}/..` *(pending real-Kimi path validation —
+  WP-G #43)*
+
+So `<plugin-root>/docs/defaults.md` is this file, `<plugin-root>/docs/metrics-schema.md`
+the metrics schema, and `<plugin-root>/templates/…` the templates. Skills cite
+`<plugin-root>/…` instead of repeating the per-tool resolution inline.
+
 ## Kanban semantics
 
 | Column | Meaning |

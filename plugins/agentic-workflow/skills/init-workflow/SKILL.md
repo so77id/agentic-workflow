@@ -11,11 +11,8 @@ binding, create what's missing, and write the bindings file
 (`.agents/workflow-bindings.md`) from the plugin template. Conversational —
 propose everything, the human confirms.
 
-Template: `${KIMI_SKILL_DIR}/../templates/workflow-bindings.template.md`
-(Kimi) / `${CLAUDE_PLUGIN_ROOT}/templates/workflow-bindings.template.md`
-(Claude Code)
-Globals reference: `${KIMI_SKILL_DIR}/../docs/defaults.md` (Kimi) /
-`${CLAUDE_PLUGIN_ROOT}/docs/defaults.md` (Claude Code)
+Template: `<plugin-root>/templates/workflow-bindings.template.md`
+Globals reference: `<plugin-root>/docs/defaults.md`
 
 ## Step 0 — Preconditions
 

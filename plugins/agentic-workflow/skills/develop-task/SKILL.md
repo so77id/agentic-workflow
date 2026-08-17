@@ -14,10 +14,9 @@ squash merge. The user keeps manual verification, PR review, and merge.
 Read the bindings file — `.agents/workflow-bindings.md`, falling back to
 legacy `.claude/workflow-bindings.md` (STOP + suggest the init-workflow skill
 if neither exists). Take: owner/repo, project IDs + column option IDs,
-testing-protocols
-document path, review answer keys, tool registry. Global rules (branch/commit
-format, PR template, worktree, slice=commit): `${KIMI_SKILL_DIR}/../docs/defaults.md`
-(Kimi) / `${CLAUDE_PLUGIN_ROOT}/docs/defaults.md` (Claude Code).
+testing-protocols document path, review answer keys, tool registry. Global
+rules (branch/commit format, PR template, worktree, slice=commit):
+`<plugin-root>/docs/defaults.md`.
 
 ## Phase 1 — Setup
 
@@ -83,9 +82,7 @@ Then, still before the PR:
    bindings `Metrics` enabled): develop-task is the SOLE emitter in
    integrated mode. First complete the record — set `pr` and rebuild
    `run_id` from the new PR number — then emit per the sink contract in
-   `${KIMI_SKILL_DIR}/../docs/metrics-schema.md` (Kimi) /
-   `${CLAUDE_PLUGIN_ROOT}/docs/metrics-schema.md` (Claude Code): the marker
-   block as a PR
+   `<plugin-root>/docs/metrics-schema.md`: the marker block as a PR
    comment first, then the central `github-sink` monthly-issue comment (with
    `--repo`). Best-effort: sink failures never block the PR; report the sink
    status in the hand-back.

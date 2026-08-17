@@ -6,8 +6,9 @@
 - Neutral core: the 7 skills, docs, and template carry no Claude-specific
   mechanics — bindings resolution is `.agents/workflow-bindings.md` first with
   a legacy `.claude/` fallback (existing repos unchanged), plugin-root
-  references use the dual `${KIMI_SKILL_DIR}/../…` / `${CLAUDE_PLUGIN_ROOT}/…`
-  form, and trigger/spawn wording is tool-neutral.
+  references use a `<plugin-root>` placeholder resolved per tool in
+  `docs/defaults.md` (`${CLAUDE_PLUGIN_ROOT}` for Claude Code), and
+  trigger/spawn wording is tool-neutral.
 - init-workflow: writes the neutral bindings path for new repos; Step 10
   delegates per-tool enablement to the adapter matrix.
 - Consumer tool-dir admission rule generalized (`.claude/` → `.claude/`,
