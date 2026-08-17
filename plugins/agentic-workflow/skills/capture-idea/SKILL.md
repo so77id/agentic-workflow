@@ -16,7 +16,8 @@ legacy `.claude/workflow-bindings.md`. If neither exists, STOP: tell the user
 to run the init-workflow skill first. From it take: **owner/repo, repo node ID,
 Ideas category ID, area label set**. If the bindings record Discussions as
 `(disabled)`, refuse gracefully and suggest enabling Discussions or capturing in
-an issue draft instead. Global rules: `<plugin-root>/docs/defaults.md`.
+an issue draft instead. Global rules: `<plugin-root>/docs/defaults.md`
+(Claude Code: `${CLAUDE_PLUGIN_ROOT}`; see defaults.md → Plugin-root paths).
 
 ## When to invoke
 

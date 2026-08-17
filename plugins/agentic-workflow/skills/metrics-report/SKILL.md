@@ -23,7 +23,8 @@ sweeps no sink; it reads only committed artifacts.
   unreliable). These aggregate-output fields are
   produced by `scripts/metrics/aggregate.py`; the per-run RECORD schema they are
   derived from (and metric-family meanings) is
-  `<plugin-root>/docs/metrics-schema.md`.
+  `<plugin-root>/docs/metrics-schema.md` (Claude Code:
+  `${CLAUDE_PLUGIN_ROOT}`; see defaults.md → Plugin-root paths).
 - `docs/metrics/latest.md` — the rendered digest (human-readable numbers).
 - The previous report in `docs/metrics/reports/` (newest by filename), if any —
   the baseline for "what changed". If none, this is the first report.

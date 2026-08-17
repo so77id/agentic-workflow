@@ -41,6 +41,14 @@ releases (version bumps, P19) propagate on startup without manual updates.
 /plugin install agentic-workflow@agentic-workflow
 ```
 
+Alternatively, the vercel-labs skills CLI can discover and add the skills
+directly (no marketplace):
+
+```bash
+npx skills add so77id/agentic-workflow --list   # discover the 7 skills
+npx skills add so77id/agentic-workflow          # add them
+```
+
 Updates propagate when `version` is bumped in `plugin.json` + `marketplace.json`
 (kept in sync). Consumers with auto-update enabled for this marketplace receive
 them automatically; otherwise `/plugin marketplace update agentic-workflow` +

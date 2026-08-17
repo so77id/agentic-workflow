@@ -16,7 +16,8 @@ legacy `.claude/workflow-bindings.md` (STOP + suggest the init-workflow skill
 if neither exists). Take: owner/repo, project IDs + column option IDs,
 testing-protocols document path, review answer keys, tool registry. Global
 rules (branch/commit format, PR template, worktree, slice=commit):
-`<plugin-root>/docs/defaults.md`.
+`<plugin-root>/docs/defaults.md` (Claude Code: `${CLAUDE_PLUGIN_ROOT}`; see
+defaults.md → Plugin-root paths).
 
 ## Phase 1 — Setup
 

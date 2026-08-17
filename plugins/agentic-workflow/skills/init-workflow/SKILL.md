@@ -12,6 +12,7 @@ binding, create what's missing, and write the bindings file
 propose everything, the human confirms.
 
 Template: `<plugin-root>/templates/workflow-bindings.template.md`
+(Claude Code: `${CLAUDE_PLUGIN_ROOT}`; see defaults.md → Plugin-root paths)
 Globals reference: `<plugin-root>/docs/defaults.md`
 
 ## Step 0 — Preconditions
@@ -84,7 +85,8 @@ Fill the template with everything gathered → write
 ## Step 10 — Plugin enablement & verification
 
 1. Enable the plugins for the ACTIVE tool, per the per-tool enablement rows in
-   the plugin's `docs/tool-adapters.md`. Claude Code: the repo's
+   the plugin's `docs/tool-adapters.md` (the matrix lands with the Kimi adapter,
+   WP-G #43; until then use the Claude Code steps below). Claude Code: the repo's
    `.claude/settings.json` declares BOTH marketplaces and plugins
    (`extraKnownMarketplaces` / `enabledPlugins`): `agentic-workflow` (this
    workflow) AND `agent-skills` from `addyosmani/agent-skills` (the

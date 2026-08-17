@@ -14,7 +14,8 @@ prioritize, or impose criteria — those decisions belong to the user.
 Read the bindings file — `.agents/workflow-bindings.md`, falling back to
 legacy `.claude/workflow-bindings.md` (STOP + suggest the init-workflow skill
 if neither exists). Take: **owner, project number, project ID, status field ID,
-column option IDs**. Column semantics: `<plugin-root>/docs/defaults.md`.
+column option IDs**. Column semantics: `<plugin-root>/docs/defaults.md`
+(Claude Code: `${CLAUDE_PLUGIN_ROOT}`; see defaults.md → Plugin-root paths).
 
 ## Phase 1 — Fetch
 

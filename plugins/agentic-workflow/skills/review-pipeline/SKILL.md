@@ -100,6 +100,7 @@ Collect mechanically as the pipeline advances; never spawn an agent for this:
   record — privacy invariant.
 
 At Closing, assemble ONE record per `<plugin-root>/docs/metrics-schema.md`
+(Claude Code: `${CLAUDE_PLUGIN_ROOT}`; see defaults.md → Plugin-root paths)
 (schema v1) and validate it parses as JSON before emission.
 
 ## Closing
