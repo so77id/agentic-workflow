@@ -7,8 +7,9 @@ disable-model-invocation: true
 # init-workflow — consumer repo bootstrap
 
 Configure the current repo as an `agentic-workflow` consumer: gather every
-binding, create what's missing, and write `.claude/workflow-bindings.md` from
-the plugin template. Conversational — propose everything, the human confirms.
+binding, create what's missing, and write the bindings file
+(`.agents/workflow-bindings.md`) from the plugin template. Conversational —
+propose everything, the human confirms.
 
 Template: `${KIMI_SKILL_DIR}/../templates/workflow-bindings.template.md`
 (Kimi) / `${CLAUDE_PLUGIN_ROOT}/templates/workflow-bindings.template.md`
@@ -62,7 +63,8 @@ Record the path.
 ## Step 6 — Review answer keys
 
 Propose paths by inspection (documentation standard, code style docs, ADR dir +
-criteria, CLAUDE.md files). Confirm each with the human; record. Missing pieces
+criteria, agent instruction files — CLAUDE.md/AGENTS.md). Confirm each with the
+human; record. Missing pieces
 are recorded as `(none — lens degrades gracefully)` and reported.
 
 ## Step 7 — Tool registry
