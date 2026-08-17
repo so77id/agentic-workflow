@@ -69,8 +69,8 @@ Core rules: skills carry no tool-specific mechanics; plugin-root paths use a
 `<plugin-root>` placeholder resolved per tool in `docs/defaults.md`; bindings
 live in `.agents/workflow-bindings.md` for new
 consumer repos (the legacy `.claude/workflow-bindings.md` path keeps working).
-The per-tool enablement matrix (`docs/tool-adapters.md`) lands with the Kimi
-adapter (WP-G #43).
+The per-tool enablement matrix (plugin `docs/tool-adapters.md`) lands with the
+Kimi adapter (WP-G #43).
 
 ## Core design principles
 

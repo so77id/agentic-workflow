@@ -1,0 +1,10 @@
+{
+  "version": "2",
+  "plugins": [
+    {
+      "id": "agentic-workflow",
+      "displayName": "Agentic Workflow",
+      "source": "https://github.com/so77id/agentic-workflow"
+    }
+  ]
+}
