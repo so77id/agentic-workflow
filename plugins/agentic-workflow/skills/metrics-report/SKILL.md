@@ -1,6 +1,6 @@
 ---
 name: metrics-report
-description: Interpret the review-pipeline metrics — read the committed aggregate + digest and produce a judgment report (anomalies, lens ROI, trends, candidate learnings). Proposes; never auto-writes learnings. Triggers on /metrics-report or "interpreta las métricas".
+description: Interpret the review-pipeline metrics — read the committed aggregate + digest and produce a judgment report (anomalies, lens ROI, trends, candidate learnings). Proposes; never auto-writes learnings. Triggers on "interpreta las métricas" or an explicit invocation.
 disable-model-invocation: true
 argument-hint: "[optional: path to aggregate.json, defaults to docs/metrics/aggregate.json]"
 ---
@@ -23,7 +23,8 @@ sweeps no sink; it reads only committed artifacts.
   unreliable). These aggregate-output fields are
   produced by `scripts/metrics/aggregate.py`; the per-run RECORD schema they are
   derived from (and metric-family meanings) is
-  `${CLAUDE_PLUGIN_ROOT}/docs/metrics-schema.md`.
+  `<plugin-root>/docs/metrics-schema.md` (Claude Code:
+  `${CLAUDE_PLUGIN_ROOT}`; see defaults.md → Plugin-root paths).
 - `docs/metrics/latest.md` — the rendered digest (human-readable numbers).
 - The previous report in `docs/metrics/reports/` (newest by filename), if any —
   the baseline for "what changed". If none, this is the first report.
@@ -101,7 +102,7 @@ aggregate's `generated_at`; never fabricate a date). Sections:
 ## Optional: scheduled monthly run
 
 A monthly run is optional and cheap (one agent, bounded input). To arm it, the
-human schedules a cloud routine invoking `/metrics-report` (see
+human schedules a cloud routine invoking the metrics-report skill (see
 `docs/metrics/README.md` → Scheduling the monthly report). The routine writes
 the dated report and posts a comment linking it; it still writes nothing to
 learnings.md. Un-armed is the default — the skill is fully usable on demand.

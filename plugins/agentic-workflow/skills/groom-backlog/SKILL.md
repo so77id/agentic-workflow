@@ -1,6 +1,6 @@
 ---
 name: groom-backlog
-description: Promote issues from Backlog to Ready on the repo's GitHub Project board. Purely mechanical — lists, groups, filters, moves; never recommends what to promote. Triggers on `/groom-backlog`, `/groom`, "let's fill Ready", "vamos a llenar Ready".
+description: Promote issues from Backlog to Ready on the repo's GitHub Project board. Purely mechanical — lists, groups, filters, moves; never recommends what to promote. Triggers on "let's fill Ready", "vamos a llenar Ready", or an explicit invocation.
 ---
 
 # groom-backlog — Process D
@@ -11,9 +11,11 @@ prioritize, or impose criteria — those decisions belong to the user.
 
 ## Step 0 — Load bindings
 
-Read `.claude/workflow-bindings.md` (STOP + suggest `/init-workflow` if
-missing). Take: **owner, project number, project ID, status field ID, column
-option IDs**. Column semantics: `${CLAUDE_PLUGIN_ROOT}/docs/defaults.md`.
+Read the bindings file — `.agents/workflow-bindings.md`, falling back to
+legacy `.claude/workflow-bindings.md` (STOP + suggest the init-workflow skill
+if neither exists). Take: **owner, project number, project ID, status field ID,
+column option IDs**. Column semantics: `<plugin-root>/docs/defaults.md`
+(Claude Code: `${CLAUDE_PLUGIN_ROOT}`; see defaults.md → Plugin-root paths).
 
 ## Phase 1 — Fetch
 

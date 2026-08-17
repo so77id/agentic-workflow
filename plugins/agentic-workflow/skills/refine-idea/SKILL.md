@@ -1,6 +1,6 @@
 ---
 name: refine-idea
-description: Refine an idea into a well-formed GitHub Issue (WP) in the Backlog column of the repo's project board. Use to convert a Discussion, an audit finding, or a fresh idea into actionable work with spec, AC, and slices. Triggers on `/refine-idea`, `/create-task`, or "refine #N", "turn this into a WP".
+description: Refine an idea into a well-formed GitHub Issue (WP) in the Backlog column of the repo's project board. Use to convert a Discussion, an audit finding, or a fresh idea into actionable work with spec, AC, and slices. Triggers on "refine #N", "turn this into a WP", or an explicit invocation.
 ---
 
 # refine-idea — Process B
@@ -12,10 +12,12 @@ WP** (see defaults.md "Issue body structure").
 
 ## Step 0 — Load bindings
 
-Read `.claude/workflow-bindings.md` (STOP + suggest `/init-workflow` if
-missing). Take: owner/repo, project number/ID, status field + Backlog option ID,
-Ideas category ID, area label set. Global rules (issue body structure, title
-format, label taxonomy): `${CLAUDE_PLUGIN_ROOT}/docs/defaults.md`.
+Read the bindings file — `.agents/workflow-bindings.md`, falling back to
+legacy `.claude/workflow-bindings.md` (STOP + suggest the init-workflow skill
+if neither exists). Take: owner/repo, project number/ID, status field + Backlog
+option ID, Ideas category ID, area label set. Global rules (issue body
+structure, title format, label taxonomy): `<plugin-root>/docs/defaults.md`
+(Claude Code: `${CLAUDE_PLUGIN_ROOT}`; see defaults.md → Plugin-root paths).
 
 ## Step 1 — Determine source
 
@@ -29,7 +31,8 @@ format, label taxonomy): `${CLAUDE_PLUGIN_ROOT}/docs/defaults.md`.
 
 Invoke `context-engineering` (agent-skills guidance):
 
-- Root `CLAUDE.md` + any app/subdir `CLAUDE.md` matching the idea's area.
+- Root + app/subdir agent instruction files (CLAUDE.md in Claude Code,
+  AGENTS.md in Kimi) matching the idea's area.
 - Related ADRs (dir per bindings answer keys) and standards docs.
 - Related code areas mentioned by the idea.
 - Adjacent work: `gh issue list --state all --search '<keyword>' --limit 10`.

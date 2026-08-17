@@ -25,7 +25,8 @@ output contract, and evidence rules.
 ## Review (fallback summary)
 
 Walk the diff asking, per change: which row of the answer-key table does this
-trigger? New commands → app README/CLAUDE.md updated? New extension point →
+trigger? New commands → app README/instruction files (CLAUDE.md/AGENTS.md)
+updated? New extension point →
 integration guide registered? Behavior change → affected standard/README
 updated? New component → catalog entry? Architectural decision → (that's the
 adr-hunter's lens — skip, but flag overlaps in a note, not a finding).

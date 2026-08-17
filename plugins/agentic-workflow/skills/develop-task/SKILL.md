@@ -1,6 +1,6 @@
 ---
 name: develop-task
-description: Develop a GitHub Issue (WP) into a PR end-to-end — worktree + branch, TDD per slice, pre-PR review pipeline, PR with the standard template. Triggers on `/develop-task <N>`, `/develop <N>`, or "let's develop #N".
+description: Develop a GitHub Issue (WP) into a PR end-to-end — worktree + branch, TDD per slice, pre-PR review pipeline, PR with the standard template. Triggers when asked to develop an issue into a PR, e.g. "let's develop #N".
 ---
 
 # develop-task — Process C
@@ -11,10 +11,13 @@ squash merge. The user keeps manual verification, PR review, and merge.
 
 ## Step 0 — Load bindings
 
-Read `.claude/workflow-bindings.md` (STOP + suggest `/init-workflow` if
-missing). Take: owner/repo, project IDs + column option IDs, testing-protocols
-document path, review answer keys, tool registry. Global rules (branch/commit
-format, PR template, worktree, slice=commit): `${CLAUDE_PLUGIN_ROOT}/docs/defaults.md`.
+Read the bindings file — `.agents/workflow-bindings.md`, falling back to
+legacy `.claude/workflow-bindings.md` (STOP + suggest the init-workflow skill
+if neither exists). Take: owner/repo, project IDs + column option IDs,
+testing-protocols document path, review answer keys, tool registry. Global
+rules (branch/commit format, PR template, worktree, slice=commit):
+`<plugin-root>/docs/defaults.md` (Claude Code: `${CLAUDE_PLUGIN_ROOT}`; see
+defaults.md → Plugin-root paths).
 
 ## Phase 1 — Setup
 
@@ -25,8 +28,8 @@ format, PR template, worktree, slice=commit): `${CLAUDE_PLUGIN_ROOT}/docs/defaul
 2. **Kanban → In Progress** (option ID from bindings).
 3. **Branch**: `<type>/issue-<N>-<slug>` (type mapping in defaults.md).
 4. **Context** — invoke `context-engineering` (agent-skills guidance): root +
-   relevant app `CLAUDE.md`s, related ADRs/standards (answer keys), related
-   code, adjacent PRs.
+   relevant app instruction files (CLAUDE.md in Claude Code, AGENTS.md in
+   Kimi), related ADRs/standards (answer keys), related code, adjacent PRs.
 5. **Worktree**: `git worktree add -b <branch> ../<repo>-issue-<N> main`; install
    deps; copy `.env` if the repo uses one.
 6. **Comment on the issue**: started + branch + worktree.
@@ -80,7 +83,7 @@ Then, still before the PR:
    bindings `Metrics` enabled): develop-task is the SOLE emitter in
    integrated mode. First complete the record — set `pr` and rebuild
    `run_id` from the new PR number — then emit per the sink contract in
-   `${CLAUDE_PLUGIN_ROOT}/docs/metrics-schema.md`: the marker block as a PR
+   `<plugin-root>/docs/metrics-schema.md`: the marker block as a PR
    comment first, then the central `github-sink` monthly-issue comment (with
    `--repo`). Best-effort: sink failures never block the PR; report the sink
    status in the hand-back.

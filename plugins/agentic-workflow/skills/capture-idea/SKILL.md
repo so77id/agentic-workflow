@@ -1,6 +1,6 @@
 ---
 name: capture-idea
-description: Capture a raw idea as a GitHub Discussion in the repo's 💡 Ideas category. Use when the user wants to save an idea for later without working on it now. Triggers on `/capture-idea` or phrases like "I have an idea", "save this idea", "tengo una idea", "anótame esto".
+description: Capture a raw idea as a GitHub Discussion in the repo's 💡 Ideas category. Use when the user wants to save an idea for later without working on it now. Triggers on phrases like "I have an idea", "save this idea", "tengo una idea", "anótame esto".
 ---
 
 # capture-idea — Process A
@@ -11,17 +11,19 @@ Process B / refine-idea).
 
 ## Step 0 — Load bindings
 
-Read `.claude/workflow-bindings.md` at the repo root. If missing, STOP: tell the
-user to run `/init-workflow` first. From it take: **owner/repo, repo node ID,
+Read the bindings file — `.agents/workflow-bindings.md`, falling back to
+legacy `.claude/workflow-bindings.md`. If neither exists, STOP: tell the user
+to run the init-workflow skill first. From it take: **owner/repo, repo node ID,
 Ideas category ID, area label set**. If the bindings record Discussions as
 `(disabled)`, refuse gracefully and suggest enabling Discussions or capturing in
-an issue draft instead. Global rules: `${CLAUDE_PLUGIN_ROOT}/docs/defaults.md`.
+an issue draft instead. Global rules: `<plugin-root>/docs/defaults.md`
+(Claude Code: `${CLAUDE_PLUGIN_ROOT}`; see defaults.md → Plugin-root paths).
 
 ## When to invoke
 
-- `/capture-idea`, or natural-language triggers ("I have an idea", "tengo una
-  idea", "guárdame esto"). On natural language, ask once: "Want me to save this
-  as an idea?".
+- Invocation by name, or natural-language triggers ("I have an idea", "tengo
+  una idea", "guárdame esto"). On natural language, ask once: "Want me to save
+  this as an idea?".
 - NOT when the user wants to refine or develop — those are Processes B and C.
 
 ## Flow

@@ -1,23 +1,26 @@
 ---
 name: init-workflow
-description: Bootstrap the agentic-workflow plugin in a consumer repo — fetch board IDs, create labels, propose the full setup, and write .claude/workflow-bindings.md. Use when a repo adopts the workflow for the first time or its bindings need regeneration. Triggers on /init-workflow or "configura el workflow en este repo".
+description: Bootstrap the agentic-workflow plugin in a consumer repo — fetch board IDs, create labels, propose the full setup, and write the bindings file. Use when a repo adopts the workflow for the first time or its bindings need regeneration. Triggers on "configura el workflow en este repo" or an explicit invocation.
 disable-model-invocation: true
 ---
 
 # init-workflow — consumer repo bootstrap
 
 Configure the current repo as an `agentic-workflow` consumer: gather every
-binding, create what's missing, and write `.claude/workflow-bindings.md` from
-the plugin template. Conversational — propose everything, the human confirms.
+binding, create what's missing, and write the bindings file
+(`.agents/workflow-bindings.md`) from the plugin template. Conversational —
+propose everything, the human confirms.
 
-Template: `${CLAUDE_PLUGIN_ROOT}/templates/workflow-bindings.template.md`
-Globals reference: `${CLAUDE_PLUGIN_ROOT}/docs/defaults.md`
+Template: `<plugin-root>/templates/workflow-bindings.template.md`
+(Claude Code: `${CLAUDE_PLUGIN_ROOT}`; see defaults.md → Plugin-root paths)
+Globals reference: `<plugin-root>/docs/defaults.md`
 
 ## Step 0 — Preconditions
 
 - `gh auth status` OK; current directory is a git repo with a GitHub remote.
-- If `.claude/workflow-bindings.md` already exists: ask — regenerate (keeping
-  overrides + tool registry unless told otherwise) or abort.
+- If a bindings file already exists (`.agents/workflow-bindings.md`, or legacy
+  `.claude/workflow-bindings.md`): ask — regenerate (keeping overrides + tool
+  registry unless told otherwise) or abort.
 
 ## Step 1 — Repo identity
 
@@ -58,7 +61,8 @@ Record the path.
 ## Step 6 — Review answer keys
 
 Propose paths by inspection (documentation standard, code style docs, ADR dir +
-criteria, CLAUDE.md files). Confirm each with the human; record. Missing pieces
+criteria, agent instruction files — CLAUDE.md/AGENTS.md). Confirm each with the
+human; record. Missing pieces
 are recorded as `(none — lens degrades gracefully)` and reported.
 
 ## Step 7 — Tool registry
@@ -76,13 +80,16 @@ and that `enabled: false` opts out entirely. Record the human's choice.
 ## Step 9 — Write bindings
 
 Fill the template with everything gathered → write
-`.claude/workflow-bindings.md`. Show the full file to the human before saving.
+`.agents/workflow-bindings.md`. Show the full file to the human before saving.
 
 ## Step 10 — Plugin enablement & verification
 
-1. Ensure the repo's `.claude/settings.json` declares BOTH marketplaces and
-   plugins (`extraKnownMarketplaces` / `enabledPlugins`): `agentic-workflow`
-   (this workflow) AND `agent-skills` from `addyosmani/agent-skills` (the
+1. Enable the plugins for the ACTIVE tool, per the per-tool enablement rows in
+   the plugin's `docs/tool-adapters.md` (the matrix lands with the Kimi adapter,
+   WP-G #43; until then use the Claude Code steps below). Claude Code: the repo's
+   `.claude/settings.json` declares BOTH marketplaces and plugins
+   (`extraKnownMarketplaces` / `enabledPlugins`): `agentic-workflow` (this
+   workflow) AND `agent-skills` from `addyosmani/agent-skills` (the
    engineering doctrine the workflow invokes — P10/P23; a repo declaring only
    the workflow loses doctrine on fresh clones, learning L3). Show the diff
    before writing (settings changes require confirmation).
@@ -96,5 +103,5 @@ Fill the template with everything gathered → write
 - Never guess an ID — every value is fetched or confirmed.
 - Anything UI-only (board columns, Discussions) → precise instruction to the
   human, wait, re-verify.
-- The skill writes ONLY `.claude/workflow-bindings.md` and (with confirmation)
-  `.claude/settings.json` + labels/board via gh. Nothing else.
+- The skill writes ONLY `.agents/workflow-bindings.md` and (with confirmation)
+  the active tool's enablement file(s) + labels/board via gh. Nothing else.

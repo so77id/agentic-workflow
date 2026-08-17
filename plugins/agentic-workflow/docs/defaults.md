@@ -1,9 +1,22 @@
 # Plugin Defaults — the global workflow rules
 
 These rules are owned by the plugin and are identical in every consumer repo
-(P17). A repo deviates only through the `Overrides` section of its
-`.claude/workflow-bindings.md`. Skills cite this document instead of repeating
+(P17). A repo deviates only through the `Overrides` section of its bindings
+file (`workflow-bindings.md`). Skills cite this document instead of repeating
 these rules per repo.
+
+## Plugin-root paths
+
+Skills reference shared plugin files (docs, templates) by a `<plugin-root>`
+placeholder — resolve it for the active tool:
+
+- Claude Code: `${CLAUDE_PLUGIN_ROOT}`
+- Kimi Code CLI: `${KIMI_SKILL_DIR}/..` *(pending real-Kimi path validation —
+  WP-G #43)*
+
+So `<plugin-root>/docs/defaults.md` is this file, `<plugin-root>/docs/metrics-schema.md`
+the metrics schema, and `<plugin-root>/templates/…` the templates. Skills cite
+`<plugin-root>/…` instead of repeating the per-tool resolution inline.
 
 ## Kanban semantics
 
@@ -123,14 +136,15 @@ from the diff and decided by the human. Findings use the JSON contract
 (`{id, severity, lens, file, line, claim, evidence, suggested_fix}`; severity
 includes `pattern` → learnings lane).
 
-## Consumer `.claude/` admission rule
+## Consumer tool-dir admission rule
 
-A consumer repo's `.claude/` keeps ONLY what the workflow actually uses or what
-is irreducibly repo-specific: `workflow-bindings.md`, `settings.json` (plugin
-declarations, hooks, permissions), and repo-specific hooks. **If the workflow
-doesn't use it, delete it** — vendored skills and generic agents are heritage;
-their live versions belong to this plugin or the agent-skills set. (Rule coined
-during the Nalanda migration, learning L2.)
+A consumer repo's tool directories (`.claude/`, `.agents/`) keep ONLY what the
+workflow actually uses or what is irreducibly repo-specific: the bindings file
+(`workflow-bindings.md`), the tool's enablement file (`settings.json` for
+Claude Code — plugin declarations, hooks, permissions), and repo-specific
+hooks. **If the workflow doesn't use it, delete it** — vendored skills and
+generic agents are heritage; their live versions belong to this plugin or the
+agent-skills set. (Rule coined during the Nalanda migration, learning L2.)
 
 ## Pipeline metrics
 

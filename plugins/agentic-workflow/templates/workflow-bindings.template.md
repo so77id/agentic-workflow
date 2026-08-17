@@ -74,7 +74,7 @@ Documentation standard: <path>     # completeness lens (where each knowledge liv
 Code style docs:        <path(s)>  # arch&simplicity lens
 ADR directory:          <path>     # adr-hunter lens
 ADR criteria:           <path>     # what deserves an ADR in this repo
-Agent instructions:     CLAUDE.md + <app CLAUDE.md paths>   # agent-readability lens
+Agent instructions:     <root + app instruction files — CLAUDE.md in Claude Code, AGENTS.md in Kimi>  # agent-readability lens
 ```
 
 ## Tool registry

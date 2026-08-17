@@ -1,6 +1,6 @@
 ---
 name: review-pipeline
-description: Multi-agent review pipeline — two rounds (code first, docs last), parallel lens panels, adversarial verifier as advisor, human decision table. Invoked by develop-task pre-PR, or standalone via /review-pipeline [range|PR] on any diff.
+description: Multi-agent review pipeline — two rounds (code first, docs last), parallel lens panels, adversarial verifier as advisor, human decision table. Invoked by develop-task pre-PR, or standalone on any diff (optional range/PR argument).
 argument-hint: "[optional: diff range like main...HEAD, or a PR number]"
 ---
 
@@ -11,8 +11,10 @@ Run the full review pipeline over a diff. Design source: agentic-workflow
 
 ## Step 0 — Load bindings & scope
 
-1. Read `.claude/workflow-bindings.md` (STOP + suggest `/init-workflow` if
-   missing). Take: testing document path, review answer keys, tool registry,
+1. Read the bindings file — `.agents/workflow-bindings.md`, falling back to
+   legacy `.claude/workflow-bindings.md` (STOP + suggest the init-workflow
+   skill if neither exists). Take: testing document path, review answer keys,
+   tool registry,
    and the `Metrics` section (`enabled`, `sinks`, `anonymize`; missing section
    = metrics disabled, announce it once).
 2. Resolve the diff range: argument (`range` or PR number → fetch its branch),
@@ -36,17 +38,20 @@ Wait for the human's confirmation or override.
 1. **Mechanical gate (blocking)**: run the pre-PR protocol of every app the
    diff touches (from the testing document). Red → stop, report, nothing else
    runs.
-2. **Panel A (parallel)**: spawn `lens-correctness-tests`,
+2. **Panel A (parallel)**: dispatch `lens-correctness-tests`,
    `lens-arch-simplicity`, `lens-security` — plus `lens-performance` ONLY if
    the diff touches hot paths (render/compute loops, WASM, data-volume code) or
    the issue declares perf goals; announce the conditional decision. Each agent
    prompt includes: the diff range, the issue/WP context, its answer-key paths,
    its tool-registry entries (bindings), and its **doctrine content** — read the
    agent-skills doctrine skill(s) each lens declares (from the installed
-   agent-skills plugin; P23) and include them in the prompt; if the set is
-   unavailable, say so and the lens falls back to its built-in summary. Spawn
-   all in ONE message (concurrent), and **WITHOUT a `name` parameter** — named
-   agents become teammates requiring terminal-pane setup (learning L2).
+   agent-skills set, in the tool's skill locations; P23) and include them in
+   the prompt; if the set is unavailable, say so and the lens falls back to its
+   built-in summary. Dispatch all in ONE message (concurrent), as plain
+   parallel sub-agents — no named/persistent teammates. Per-tool note: in
+   Claude Code omit the `name` parameter (named agents become teammates
+   requiring terminal-pane setup — learning L2); in Kimi dispatch each lens by
+   type with the Agent tool.
 3. **Merge + dedup (mechanical, no agents)**: collect the JSON arrays; drop
    exact duplicates; merge near-duplicates (same file±3 lines + same claim
    essence) keeping the strongest evidence; findings without evidence →
@@ -94,9 +99,9 @@ Collect mechanically as the pipeline advances; never spawn an agent for this:
   (best-effort; `unknown` valid). NEVER copy claim or evidence text into the
   record — privacy invariant.
 
-At Closing, assemble ONE record per
-`${CLAUDE_PLUGIN_ROOT}/docs/metrics-schema.md` (schema v1) and validate it
-parses as JSON before emission.
+At Closing, assemble ONE record per `<plugin-root>/docs/metrics-schema.md`
+(Claude Code: `${CLAUDE_PLUGIN_ROOT}`; see defaults.md → Plugin-root paths)
+(schema v1) and validate it parses as JSON before emission.
 
 ## Closing
 
@@ -107,7 +112,7 @@ parses as JSON before emission.
    commits produced, patterns recorded. In integrated mode this feeds the PR
    body ("Reviews run" section).
 3. **Metrics emission** (when enabled): per the sink contract in
-   `${CLAUDE_PLUGIN_ROOT}/docs/metrics-schema.md` —
+   `<plugin-root>/docs/metrics-schema.md` —
    - **Integrated mode: emit NOTHING here.** Hand the assembled record to
      develop-task, the SOLE emitter of ALL sinks — it completes `pr` +
      `run_id` and posts right after `gh pr create` (local first, central

@@ -149,3 +149,37 @@ passed). Both were demonstrated by executed probes, not argued.
 **What changed**: this entry; per-round reconciliation + `in`-sum check
 (aggregate.py); the `round` findings-field contract in metrics-schema.md; the
 `/metrics-report` skill surfaces `warnings`; release 0.5.1 closing #33.
+
+## L6 — 2026-08-17 · WP-F (#42) neutralization — the pipeline reviewed a cross-tool refactor
+
+**What happened**: standalone `/review-pipeline` ran full mode (A+B) on WP-F,
+the multi-tool neutralization of the plugin core, developed from Kimi Code CLI.
+Round A (code-as-markdown): 3 lenses → 3 findings; the correctness lens flagged
+a latent bug (COR-1) — the new `${KIMI_SKILL_DIR}/../…` plugin-root paths
+resolve nowhere under Kimi, and the verifier, checking Moonshot's docs, found
+Kimi documents no such variable at all. Deferred to WP-G #43 as a hard
+validation gate. The arch lens flagged the same paths duplicated 10× against
+the P17 single-source rule (ARQ-1); the accepted fix centralized them into a
+`<plugin-root>` placeholder owned by `defaults.md`. Round B (docs) then caught
+that the ARQ-1 fix ITSELF introduced a bootstrap regression (AGR-1: the
+placeholder was defined only inside the file skills reach via the placeholder)
+and that the multi-tool decisions were never recorded in the design log (P30–P34
+missing; P31 silently contradicted the closed P16). All accepted; fixed here.
+
+**What it taught**:
+- **A DRY cleanup can regress operability — and a different lens catches it.**
+  Round B's agent-readability lens reviewed Round A's own fixer and found the
+  centralization broke bootstrap resolvability. Same "pipeline reviews its own
+  fixes" effect as L2, now across rounds. The fix keeps the DRY win AND one
+  self-resolving anchor per skill — both lenses satisfied.
+- **Verify tool assumptions against the tool's real docs, not the PR's.** COR-1
+  looked like an off-by-one `../`; the verifier's read of Moonshot's docs showed
+  the whole `KIMI_SKILL_DIR` convention is unattested. A confident-looking path
+  written from one tool is unvalidated for another until run there.
+- **When the product IS documentation, the decision log is load-bearing.** P31
+  shipped a change that made the CLOSED P16 misstate current behavior; an
+  unrecorded amendment in a rationale artifact is a live defect, not a TODO.
+
+**What changed**: this entry; the `<plugin-root>` centralization + bootstrap
+anchor; P30–P34 recorded in the design log (P31 amends P16); COR-1 carried into
+WP-G #43 as a Kimi path-resolution gate.
