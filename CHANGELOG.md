@@ -15,6 +15,12 @@
 - Marketplace declares `skills` — the vercel-labs skills CLI discovers the 7
   skills (`npx skills add so77id/agentic-workflow --list`).
 
+### Added
+- Kimi Code CLI adapter (WP-G #43): `kimi.plugin.json` +
+  `kimi-marketplace.json`, `docs/kimi-setup.md` (three install paths: native
+  plugin per-user / committed `.agents/` / `extra_skill_dirs`), and the
+  per-tool adapter matrix (plugin `docs/tool-adapters.md`).
+
 
 ## [0.5.1] — 2026-08-11
 
