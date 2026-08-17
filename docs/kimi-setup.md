@@ -22,6 +22,11 @@ Browse via marketplace instead:
 /plugins marketplace https://raw.githubusercontent.com/so77id/agentic-workflow/main/kimi-marketplace.json
 ```
 
+Note: this URL is pinned to `main` (trust-on-first-use — the manifest can change
+under `main`); prefer a tagged/release ref once one exists. A `raw.github...`
+fetch also won't resolve for a private repo without auth — use Option 1's
+`/plugins install` (which uses your git credentials) for the private-repo case.
+
 ## Option 2 — Committed to the consumer repo (shared with the team)
 
 Skills via the vercel-labs skills CLI — it installs into `.agents/skills/`,
@@ -35,6 +40,11 @@ cp -r <path-to-clone>/plugins/agentic-workflow/agents .agents/agents
 npx skills add addyosmani/agent-skills --copy -a kimi-code-cli
 ```
 
+`addyosmani/agent-skills` is a third-party repo whose skills run with tool
+access; `npx skills add` copies its default branch unpinned. Review the copied
+`.agents/skills/` before committing, and pin to a reviewed commit/tag (or vendor
+it) if your team needs reproducible doctrine.
+
 Commit `.agents/` — the whole team gets the workflow with the repo.
 
 ## Option 3 — Local clone + config.toml
@@ -45,11 +55,19 @@ extra_skill_dirs = ["~/code/agentic-workflow/plugins/agentic-workflow/skills"]
 extra_agent_dirs = ["~/code/agentic-workflow/plugins/agentic-workflow/agents"]
 ```
 
-This is the robust option for cross-skill paths: skills resolve the plugin's
-`docs/` and `templates/` via `${KIMI_SKILL_DIR}/../…`, which only exists when
-the whole plugin directory is present (plugin install or a clone). A flat
-`.agents/skills/` copy does NOT carry `docs/`/`templates/` — the skills
-degrade gracefully but lose those references.
+This keeps the whole plugin directory present, so the plugin's `docs/` and
+`templates/` sit on disk next to the skills (a flat `.agents/skills/` copy —
+Option 2 — does not carry them at all). Point `extra_skill_dirs`/`extra_agent_dirs`
+at a **user-owned** clone path, not a shared/world-writable one — Kimi executes
+whatever skills/agents live there.
+
+Caveat (known limitation): even with the full directory on disk, a Kimi skill
+cannot address the plugin's sibling `docs/`/`templates/` at runtime — Kimi
+exposes no skill-visible plugin-root variable, and `${KIMI_SKILL_DIR}/..` does
+not exist. Skills fall back to their built-in summaries for `docs/defaults.md` /
+`docs/metrics-schema.md`; the consumer-repo bindings file (`.agents/`) is
+unaffected. See the plugin's `docs/tool-adapters.md` → "Kimi plugin-root
+resolution". A first-class fix is pending validation on a live Kimi run (WP-G #43).
 
 ## Bindings
 

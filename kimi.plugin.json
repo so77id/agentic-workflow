@@ -3,7 +3,8 @@
   "version": "0.5.1",
   "description": "Idea → issue → develop → multi-agent review → PR lifecycle, parameterized per consumer repo",
   "author": {
-    "name": "Miguel Rodriguez"
+    "name": "Miguel Rodriguez",
+    "email": "m.rodriguezs1990@gmail.com"
   },
   "skills": "./plugins/agentic-workflow/skills/",
   "agents": "./plugins/agentic-workflow/agents/",
