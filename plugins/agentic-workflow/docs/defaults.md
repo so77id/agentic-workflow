@@ -123,14 +123,15 @@ from the diff and decided by the human. Findings use the JSON contract
 (`{id, severity, lens, file, line, claim, evidence, suggested_fix}`; severity
 includes `pattern` → learnings lane).
 
-## Consumer `.claude/` admission rule
+## Consumer tool-dir admission rule
 
-A consumer repo's `.claude/` keeps ONLY what the workflow actually uses or what
-is irreducibly repo-specific: `workflow-bindings.md`, `settings.json` (plugin
-declarations, hooks, permissions), and repo-specific hooks. **If the workflow
-doesn't use it, delete it** — vendored skills and generic agents are heritage;
-their live versions belong to this plugin or the agent-skills set. (Rule coined
-during the Nalanda migration, learning L2.)
+A consumer repo's tool directories (`.claude/`, `.agents/`) keep ONLY what the
+workflow actually uses or what is irreducibly repo-specific: the bindings file
+(`workflow-bindings.md`), the tool's enablement file (`settings.json` for
+Claude Code — plugin declarations, hooks, permissions), and repo-specific
+hooks. **If the workflow doesn't use it, delete it** — vendored skills and
+generic agents are heritage; their live versions belong to this plugin or the
+agent-skills set. (Rule coined during the Nalanda migration, learning L2.)
 
 ## Pipeline metrics
 

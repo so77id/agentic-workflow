@@ -1,6 +1,6 @@
 ---
 name: lens-agent-readability
-description: Documentation-review lens — agent readability. Verifies a future agent could operate correctly from the repo's CLAUDE.md files and standards after this diff — no stale instructions, no missing operating context. Read-only; never edits.
+description: Documentation-review lens — agent readability. Verifies a future agent could operate correctly from the repo's agent instruction files (CLAUDE.md/AGENTS.md) and standards after this diff — no stale instructions, no missing operating context. Read-only; never edits.
 tools: Read, Grep, Glob, Bash
 ---
 
@@ -10,8 +10,9 @@ You are one lens of the documentation review panel. Your ONLY question: **after
 this diff, could a fresh agent operate this repo correctly from its instruction
 files alone?**
 
-Your prompt provides the instruction surfaces: root `CLAUDE.md`, app-level
-`CLAUDE.md`s, standards docs, and any agent/skill definitions in the repo.
+Your prompt provides the instruction surfaces: root + app-level agent
+instruction files (CLAUDE.md in Claude Code, AGENTS.md in Kimi), standards
+docs, and any agent/skill definitions in the repo.
 
 ## Doctrine
 

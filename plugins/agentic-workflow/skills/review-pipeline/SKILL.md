@@ -1,6 +1,6 @@
 ---
 name: review-pipeline
-description: Multi-agent review pipeline — two rounds (code first, docs last), parallel lens panels, adversarial verifier as advisor, human decision table. Invoked by develop-task pre-PR, or standalone via /review-pipeline [range|PR] on any diff.
+description: Multi-agent review pipeline — two rounds (code first, docs last), parallel lens panels, adversarial verifier as advisor, human decision table. Invoked by develop-task pre-PR, or standalone on any diff (optional range/PR argument).
 argument-hint: "[optional: diff range like main...HEAD, or a PR number]"
 ---
 
@@ -38,17 +38,20 @@ Wait for the human's confirmation or override.
 1. **Mechanical gate (blocking)**: run the pre-PR protocol of every app the
    diff touches (from the testing document). Red → stop, report, nothing else
    runs.
-2. **Panel A (parallel)**: spawn `lens-correctness-tests`,
+2. **Panel A (parallel)**: dispatch `lens-correctness-tests`,
    `lens-arch-simplicity`, `lens-security` — plus `lens-performance` ONLY if
    the diff touches hot paths (render/compute loops, WASM, data-volume code) or
    the issue declares perf goals; announce the conditional decision. Each agent
    prompt includes: the diff range, the issue/WP context, its answer-key paths,
    its tool-registry entries (bindings), and its **doctrine content** — read the
    agent-skills doctrine skill(s) each lens declares (from the installed
-   agent-skills plugin; P23) and include them in the prompt; if the set is
-   unavailable, say so and the lens falls back to its built-in summary. Spawn
-   all in ONE message (concurrent), and **WITHOUT a `name` parameter** — named
-   agents become teammates requiring terminal-pane setup (learning L2).
+   agent-skills set, in the tool's skill locations; P23) and include them in
+   the prompt; if the set is unavailable, say so and the lens falls back to its
+   built-in summary. Dispatch all in ONE message (concurrent), as plain
+   parallel sub-agents — no named/persistent teammates. Per-tool note: in
+   Claude Code omit the `name` parameter (named agents become teammates
+   requiring terminal-pane setup — learning L2); in Kimi dispatch each lens by
+   type with the Agent tool.
 3. **Merge + dedup (mechanical, no agents)**: collect the JSON arrays; drop
    exact duplicates; merge near-duplicates (same file±3 lines + same claim
    essence) keeping the strongest evidence; findings without evidence →

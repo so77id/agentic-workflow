@@ -1,6 +1,6 @@
 ---
 name: init-workflow
-description: Bootstrap the agentic-workflow plugin in a consumer repo — fetch board IDs, create labels, propose the full setup, and write .claude/workflow-bindings.md. Use when a repo adopts the workflow for the first time or its bindings need regeneration. Triggers on /init-workflow or "configura el workflow en este repo".
+description: Bootstrap the agentic-workflow plugin in a consumer repo — fetch board IDs, create labels, propose the full setup, and write the bindings file. Use when a repo adopts the workflow for the first time or its bindings need regeneration. Triggers on "configura el workflow en este repo" or an explicit invocation.
 disable-model-invocation: true
 ---
 
@@ -84,9 +84,11 @@ Fill the template with everything gathered → write
 
 ## Step 10 — Plugin enablement & verification
 
-1. Ensure the repo's `.claude/settings.json` declares BOTH marketplaces and
-   plugins (`extraKnownMarketplaces` / `enabledPlugins`): `agentic-workflow`
-   (this workflow) AND `agent-skills` from `addyosmani/agent-skills` (the
+1. Enable the plugins for the ACTIVE tool, per the per-tool enablement rows in
+   the plugin's `docs/tool-adapters.md`. Claude Code: the repo's
+   `.claude/settings.json` declares BOTH marketplaces and plugins
+   (`extraKnownMarketplaces` / `enabledPlugins`): `agentic-workflow` (this
+   workflow) AND `agent-skills` from `addyosmani/agent-skills` (the
    engineering doctrine the workflow invokes — P10/P23; a repo declaring only
    the workflow loses doctrine on fresh clones, learning L3). Show the diff
    before writing (settings changes require confirmation).
@@ -100,5 +102,5 @@ Fill the template with everything gathered → write
 - Never guess an ID — every value is fetched or confirmed.
 - Anything UI-only (board columns, Discussions) → precise instruction to the
   human, wait, re-verify.
-- The skill writes ONLY `.claude/workflow-bindings.md` and (with confirmation)
-  `.claude/settings.json` + labels/board via gh. Nothing else.
+- The skill writes ONLY `.agents/workflow-bindings.md` and (with confirmation)
+  the active tool's enablement file(s) + labels/board via gh. Nothing else.

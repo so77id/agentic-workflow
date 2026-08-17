@@ -1,6 +1,6 @@
 ---
 name: groom-backlog
-description: Promote issues from Backlog to Ready on the repo's GitHub Project board. Purely mechanical — lists, groups, filters, moves; never recommends what to promote. Triggers on `/groom-backlog`, `/groom`, "let's fill Ready", "vamos a llenar Ready".
+description: Promote issues from Backlog to Ready on the repo's GitHub Project board. Purely mechanical — lists, groups, filters, moves; never recommends what to promote. Triggers on "let's fill Ready", "vamos a llenar Ready", or an explicit invocation.
 ---
 
 # groom-backlog — Process D

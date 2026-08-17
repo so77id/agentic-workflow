@@ -1,6 +1,6 @@
 ---
 name: refine-idea
-description: Refine an idea into a well-formed GitHub Issue (WP) in the Backlog column of the repo's project board. Use to convert a Discussion, an audit finding, or a fresh idea into actionable work with spec, AC, and slices. Triggers on `/refine-idea`, `/create-task`, or "refine #N", "turn this into a WP".
+description: Refine an idea into a well-formed GitHub Issue (WP) in the Backlog column of the repo's project board. Use to convert a Discussion, an audit finding, or a fresh idea into actionable work with spec, AC, and slices. Triggers on "refine #N", "turn this into a WP", or an explicit invocation.
 ---
 
 # refine-idea — Process B
@@ -32,7 +32,8 @@ format, label taxonomy): `${KIMI_SKILL_DIR}/../docs/defaults.md` (Kimi) /
 
 Invoke `context-engineering` (agent-skills guidance):
 
-- Root `CLAUDE.md` + any app/subdir `CLAUDE.md` matching the idea's area.
+- Root + app/subdir agent instruction files (CLAUDE.md in Claude Code,
+  AGENTS.md in Kimi) matching the idea's area.
 - Related ADRs (dir per bindings answer keys) and standards docs.
 - Related code areas mentioned by the idea.
 - Adjacent work: `gh issue list --state all --search '<keyword>' --limit 10`.

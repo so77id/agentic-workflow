@@ -1,6 +1,6 @@
 ---
 name: capture-idea
-description: Capture a raw idea as a GitHub Discussion in the repo's 💡 Ideas category. Use when the user wants to save an idea for later without working on it now. Triggers on `/capture-idea` or phrases like "I have an idea", "save this idea", "tengo una idea", "anótame esto".
+description: Capture a raw idea as a GitHub Discussion in the repo's 💡 Ideas category. Use when the user wants to save an idea for later without working on it now. Triggers on phrases like "I have an idea", "save this idea", "tengo una idea", "anótame esto".
 ---
 
 # capture-idea — Process A
@@ -21,9 +21,9 @@ an issue draft instead. Global rules: `${KIMI_SKILL_DIR}/../docs/defaults.md`
 
 ## When to invoke
 
-- `/capture-idea`, or natural-language triggers ("I have an idea", "tengo una
-  idea", "guárdame esto"). On natural language, ask once: "Want me to save this
-  as an idea?".
+- Invocation by name, or natural-language triggers ("I have an idea", "tengo
+  una idea", "guárdame esto"). On natural language, ask once: "Want me to save
+  this as an idea?".
 - NOT when the user wants to refine or develop — those are Processes B and C.
 
 ## Flow

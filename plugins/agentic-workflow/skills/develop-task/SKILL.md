@@ -1,6 +1,6 @@
 ---
 name: develop-task
-description: Develop a GitHub Issue (WP) into a PR end-to-end — worktree + branch, TDD per slice, pre-PR review pipeline, PR with the standard template. Triggers on `/develop-task <N>`, `/develop <N>`, or "let's develop #N".
+description: Develop a GitHub Issue (WP) into a PR end-to-end — worktree + branch, TDD per slice, pre-PR review pipeline, PR with the standard template. Triggers when asked to develop an issue into a PR, e.g. "let's develop #N".
 ---
 
 # develop-task — Process C
@@ -28,8 +28,8 @@ format, PR template, worktree, slice=commit): `${KIMI_SKILL_DIR}/../docs/default
 2. **Kanban → In Progress** (option ID from bindings).
 3. **Branch**: `<type>/issue-<N>-<slug>` (type mapping in defaults.md).
 4. **Context** — invoke `context-engineering` (agent-skills guidance): root +
-   relevant app `CLAUDE.md`s, related ADRs/standards (answer keys), related
-   code, adjacent PRs.
+   relevant app instruction files (CLAUDE.md in Claude Code, AGENTS.md in
+   Kimi), related ADRs/standards (answer keys), related code, adjacent PRs.
 5. **Worktree**: `git worktree add -b <branch> ../<repo>-issue-<N> main`; install
    deps; copy `.env` if the repo uses one.
 6. **Comment on the issue**: started + branch + worktree.
