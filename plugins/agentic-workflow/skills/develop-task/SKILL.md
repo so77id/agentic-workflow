@@ -11,8 +11,10 @@ squash merge. The user keeps manual verification, PR review, and merge.
 
 ## Step 0 — Load bindings
 
-Read `.claude/workflow-bindings.md` (STOP + suggest `/init-workflow` if
-missing). Take: owner/repo, project IDs + column option IDs, testing-protocols
+Read the bindings file — `.agents/workflow-bindings.md`, falling back to
+legacy `.claude/workflow-bindings.md` (STOP + suggest the init-workflow skill
+if neither exists). Take: owner/repo, project IDs + column option IDs,
+testing-protocols
 document path, review answer keys, tool registry. Global rules (branch/commit
 format, PR template, worktree, slice=commit): `${CLAUDE_PLUGIN_ROOT}/docs/defaults.md`.
 

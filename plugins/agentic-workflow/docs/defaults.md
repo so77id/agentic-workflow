@@ -1,8 +1,8 @@
 # Plugin Defaults — the global workflow rules
 
 These rules are owned by the plugin and are identical in every consumer repo
-(P17). A repo deviates only through the `Overrides` section of its
-`.claude/workflow-bindings.md`. Skills cite this document instead of repeating
+(P17). A repo deviates only through the `Overrides` section of its bindings
+file (`workflow-bindings.md`). Skills cite this document instead of repeating
 these rules per repo.
 
 ## Kanban semantics

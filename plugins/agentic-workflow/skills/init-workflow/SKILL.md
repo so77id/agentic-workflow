@@ -16,8 +16,9 @@ Globals reference: `${CLAUDE_PLUGIN_ROOT}/docs/defaults.md`
 ## Step 0 — Preconditions
 
 - `gh auth status` OK; current directory is a git repo with a GitHub remote.
-- If `.claude/workflow-bindings.md` already exists: ask — regenerate (keeping
-  overrides + tool registry unless told otherwise) or abort.
+- If a bindings file already exists (`.agents/workflow-bindings.md`, or legacy
+  `.claude/workflow-bindings.md`): ask — regenerate (keeping overrides + tool
+  registry unless told otherwise) or abort.
 
 ## Step 1 — Repo identity
 
@@ -76,7 +77,7 @@ and that `enabled: false` opts out entirely. Record the human's choice.
 ## Step 9 — Write bindings
 
 Fill the template with everything gathered → write
-`.claude/workflow-bindings.md`. Show the full file to the human before saving.
+`.agents/workflow-bindings.md`. Show the full file to the human before saving.
 
 ## Step 10 — Plugin enablement & verification
 

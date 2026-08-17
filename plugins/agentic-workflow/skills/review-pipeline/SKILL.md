@@ -11,8 +11,10 @@ Run the full review pipeline over a diff. Design source: agentic-workflow
 
 ## Step 0 — Load bindings & scope
 
-1. Read `.claude/workflow-bindings.md` (STOP + suggest `/init-workflow` if
-   missing). Take: testing document path, review answer keys, tool registry,
+1. Read the bindings file — `.agents/workflow-bindings.md`, falling back to
+   legacy `.claude/workflow-bindings.md` (STOP + suggest the init-workflow
+   skill if neither exists). Take: testing document path, review answer keys,
+   tool registry,
    and the `Metrics` section (`enabled`, `sinks`, `anonymize`; missing section
    = metrics disabled, announce it once).
 2. Resolve the diff range: argument (`range` or PR number → fetch its branch),

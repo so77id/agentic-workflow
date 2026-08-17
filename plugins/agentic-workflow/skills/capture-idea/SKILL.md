@@ -11,8 +11,9 @@ Process B / refine-idea).
 
 ## Step 0 — Load bindings
 
-Read `.claude/workflow-bindings.md` at the repo root. If missing, STOP: tell the
-user to run `/init-workflow` first. From it take: **owner/repo, repo node ID,
+Read the bindings file — `.agents/workflow-bindings.md`, falling back to
+legacy `.claude/workflow-bindings.md`. If neither exists, STOP: tell the user
+to run the init-workflow skill first. From it take: **owner/repo, repo node ID,
 Ideas category ID, area label set**. If the bindings record Discussions as
 `(disabled)`, refuse gracefully and suggest enabling Discussions or capturing in
 an issue draft instead. Global rules: `${CLAUDE_PLUGIN_ROOT}/docs/defaults.md`.

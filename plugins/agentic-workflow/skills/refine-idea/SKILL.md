@@ -12,8 +12,10 @@ WP** (see defaults.md "Issue body structure").
 
 ## Step 0 — Load bindings
 
-Read `.claude/workflow-bindings.md` (STOP + suggest `/init-workflow` if
-missing). Take: owner/repo, project number/ID, status field + Backlog option ID,
+Read the bindings file — `.agents/workflow-bindings.md`, falling back to
+legacy `.claude/workflow-bindings.md` (STOP + suggest the init-workflow skill
+if neither exists). Take: owner/repo, project number/ID, status field + Backlog
+option ID,
 Ideas category ID, area label set. Global rules (issue body structure, title
 format, label taxonomy): `${CLAUDE_PLUGIN_ROOT}/docs/defaults.md`.
 

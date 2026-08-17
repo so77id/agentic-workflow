@@ -11,8 +11,10 @@ prioritize, or impose criteria — those decisions belong to the user.
 
 ## Step 0 — Load bindings
 
-Read `.claude/workflow-bindings.md` (STOP + suggest `/init-workflow` if
-missing). Take: **owner, project number, project ID, status field ID, column
+Read the bindings file — `.agents/workflow-bindings.md`, falling back to
+legacy `.claude/workflow-bindings.md` (STOP + suggest the init-workflow skill
+if neither exists). Take: **owner, project number, project ID, status field ID,
+column
 option IDs**. Column semantics: `${CLAUDE_PLUGIN_ROOT}/docs/defaults.md`.
 
 ## Phase 1 — Fetch
