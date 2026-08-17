@@ -1,7 +1,8 @@
 # agentic-workflow
 
-Reusable agentic development workflow for Claude Code, packaged as a plugin and
-distributed through this repo's own marketplace. One process, many repos: the
+Reusable agentic development workflow, packaged as a plugin and distributed
+through this repo's own marketplace. One process, many repos, multiple tools
+(Claude Code today; Kimi Code CLI from 0.6.0): the
 skills that run the idea → issue → develop → review → PR lifecycle live here,
 versioned; each consumer repo provides only its own bindings (board IDs, labels,
 test protocols, tools).
@@ -44,6 +45,23 @@ Updates propagate when `version` is bumped in `plugin.json` + `marketplace.json`
 (kept in sync). Consumers with auto-update enabled for this marketplace receive
 them automatically; otherwise `/plugin marketplace update agentic-workflow` +
 reinstall.
+
+## Multi-tool support (0.6.0)
+
+The plugin core — `skills/`, `agents/`, `docs/`, `templates/` — is
+tool-neutral; each tool gets a thin adapter (manifests + setup docs) at the
+repo root:
+
+| Tool | Adapter | Status |
+|---|---|---|
+| Claude Code | `.claude-plugin/` + marketplace | shipped (v0) |
+| Kimi Code CLI | `kimi.plugin.json` + `docs/kimi-setup.md` | in flight (WP-G #43) |
+
+Core rules: skills carry no tool-specific mechanics; plugin-root paths use a
+dual inline form; bindings live in `.agents/workflow-bindings.md` for new
+consumer repos (the legacy `.claude/workflow-bindings.md` path keeps working).
+The per-tool enablement matrix (`docs/tool-adapters.md`) lands with the Kimi
+adapter (WP-G #43).
 
 ## Core design principles
 
