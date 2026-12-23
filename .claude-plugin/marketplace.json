@@ -10,10 +10,26 @@
       "name": "agentic-workflow",
       "source": "./plugins/agentic-workflow",
       "description": "Idea → issue → develop → multi-agent review → PR lifecycle, parameterized per consumer repo",
-      "version": "0.5.1",
+      "version": "0.5.2",
       "author": {
         "name": "Miguel Rodriguez"
       }
+    },
+    {
+      "name": "agent-skills",
+      "source": {
+        "source": "github",
+        "repo": "addyosmani/agent-skills",
+        "ref": "0.6.21",
+        "sha": "702dac3bb2282d8c88c003acb15070e21331cd08"
+      },
+      "description": "Engineering doctrine the workflow invokes (P23), pinned to a reviewed upstream release",
+      "version": "0.6.21",
+      "author": {
+        "name": "Addy Osmani"
+      },
+      "homepage": "https://github.com/addyosmani/agent-skills",
+      "license": "MIT"
     }
   ]
 }

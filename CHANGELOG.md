@@ -1,5 +1,16 @@
 # Changelog
 
+## [0.5.2] — 2026-12-23
+
+### Added
+- The marketplace lists `agent-skills`, pinned to upstream release `0.6.21`
+  (`ref` and its commit `sha`). Its own marketplace declares the plugin with a
+  `github` source and no `ref`, so pinning that marketplace still installs
+  upstream's default branch. Listing it here lets a consumer pin both plugins
+  with one `ref` on this marketplace. Additive: a consumer that keeps
+  `agent-skills@addy-agent-skills` is unaffected. Bumping it is an edit to this
+  entry and a new release.
+
 ## [0.5.1] — 2026-08-11
 
 ### Added

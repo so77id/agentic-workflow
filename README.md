@@ -40,6 +40,12 @@ releases (version bumps, P19) propagate on startup without manual updates.
 /plugin install agentic-workflow@agentic-workflow
 ```
 
+The marketplace also lists `agent-skills`, pinned to a reviewed upstream release
+(`ref` + `sha`), for a consumer that wants both plugins at fixed versions: it
+pins this marketplace's `ref` to a release tag and enables
+`agent-skills@agentic-workflow`. Upstream's own marketplace declares the plugin
+with no `ref`, so pinning that one does not pin the plugin.
+
 Updates propagate when `version` is bumped in `plugin.json` + `marketplace.json`
 (kept in sync). Consumers with auto-update enabled for this marketplace receive
 them automatically; otherwise `/plugin marketplace update agentic-workflow` +
